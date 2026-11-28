@@ -39,7 +39,7 @@ jobs:
       run: dotnet build --no-restore
 
     - name: Install Playwright browsers
-      run: pwsh test/Bison.PlaywrightTests/bin/Debug/net8.0/playwright.ps1 install --with-dep
+      run: pwsh test/Bison.PlaywrightTests/bin/Debug/net8.0/playwright.ps1 install --with-deps
       
     - name: Test
       run: |
