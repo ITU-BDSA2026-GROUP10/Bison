@@ -14,6 +14,9 @@
                         <strong>
                             <a href="/obs/@obs.Author">@obs.Author</a>
                         </strong>
+                        @if (obs.type == typeof(Proposal)){
+                            <p>I think this is a @obs.taxon</p>
+                        }
                         @obs.Message
                         <small>&mdash; @obs.Timestamp</small>
                         @if (obs.type == typeof(Observation))
@@ -35,6 +38,7 @@
                         } else if (obs.type == typeof(Proposal))
                         {
                              <small>&mdash; Proposal</small>
+                             <small>(@obs.taxon)</small>
                         }
                     </p>
                     </div>

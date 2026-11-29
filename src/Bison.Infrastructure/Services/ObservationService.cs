@@ -1,11 +1,12 @@
 using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
 using System.Transactions;
+using Bison.Core.DTOs;
 using Bison.Core.Models;
 using Bison.Infrastructure.Repositories;
 
 namespace Bison.Infrastructure.Services;
-public record ObservationViewModel(string Author, string Message, string Timestamp, int? PostId, Type? type, string? License);
+public record ObservationViewModel(string Author, string Message, string Timestamp, int? PostId, Type? type, string? License, string? taxon);
 
 
 public interface IObservationService
@@ -23,7 +24,7 @@ public interface IObservationService
 
     public Task AddCommentPost(Author author, string text, int obID);
 
-    public Task AddProposalPost(Author author, string text, int obId, int taxonId);
+    public Task AddProposalPost(Author author, string? text, int obId, string taxonName);
     public Task<Author> SetAuthor(string name, string email);
 
     public Task AddFavorites(Author author, int id);
@@ -48,12 +49,13 @@ public class ObservationService : IObservationService
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await postRepository.ReadPosts(page);
 
-        foreach (var DTO in observationDTOs)
+        /*foreach (var DTO in observationDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp, DTO.PostID, typeof(Observation), DTO.License));
         }
 
-        return observations;
+        return observations;*/
+        return GetObservationViewModels(observationDTOs);
     } 
 
     public async Task<List<ObservationViewModel>> ReadCommentsWithID(int obID, int page)
@@ -63,12 +65,13 @@ public class ObservationService : IObservationService
         List<ObservationViewModel> comments = new List<ObservationViewModel>();
         var commentDTOs = await postRepository.ReadCommentsWithID(obID);
         
-       foreach (var DTO in commentDTOs)
+        /*foreach (var DTO in commentDTOs)
         {
-            //comments.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp));
+            comments.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp));
         }
         
-        return comments;
+        return comments;*/
+        return GetObservationViewModels(commentDTOs);
     }
 
     public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
@@ -80,12 +83,13 @@ public class ObservationService : IObservationService
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await postRepository.ReadPostsByAuthor(author, page);
 
-        foreach (var DTO in observationDTOs)
+        /*foreach (var DTO in observationDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp, DTO.PostID, typeof(Observation), DTO.License));
         }
 
-        return observations;
+        return observations;*/
+        return GetObservationViewModels(observationDTOs);
     }
 
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
@@ -101,21 +105,25 @@ public class ObservationService : IObservationService
 
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await postRepository.ReadPostWithID(id);
-        foreach (var DTO in observationDTOs)
+        /*foreach (var DTO in observationDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
-        }
+        }*/
+        observations = GetObservationViewModels(observationDTOs);
+        
         var commentDTOs = await postRepository.ReadCommentsWithID(id);
         
-        foreach (var DTO in commentDTOs)
+        /*foreach (var DTO in commentDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Comment), null));
-        }
+        }*/
+        observations.AddRange(GetObservationViewModels(commentDTOs));
         var proposalDTOs = await postRepository.ReadProposalsWithID(id);
-        foreach (var DTO in proposalDTOs)
+        /*foreach (var DTO in proposalDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Proposal), null));
-        }
+        }*/
+        observations.AddRange(GetObservationViewModels(proposalDTOs));
         return observations; 
     }
 
@@ -126,12 +134,13 @@ public class ObservationService : IObservationService
 
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
-        foreach (var DTO in observationDTOs)
+        /*foreach (var DTO in observationDTOs)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
         }
         
-        return observations; 
+        return observations; */
+        return GetObservationViewModels(observationDTOs);
     }
 
     public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author)
@@ -141,12 +150,13 @@ public class ObservationService : IObservationService
         //var observationDTOs = author.FavoritePosts;//await postRepository.GetFavoritesFromAuthor(author);
 
         var observationDTOs = await postRepository.GetFavoritesFromAuthor(author);
-        foreach(var DTO in observationDTOs)
+        /*foreach(var DTO in observationDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
         }
-        return observations;
+        return observations;*/
+        return GetObservationViewModels(observationDTOs);
     }
     
     public int AddObservationPost(Author author, string text)
@@ -179,6 +189,33 @@ public class ObservationService : IObservationService
         postRepository.AddPost(obs);
         return postid;
     }
+    public async Task AddProposalPost (Author author, string? text, int obId, string taxonName)
+    {
+        int postid = postRepository.GetMaxPostId() + 1;
+        // author = await postRepository.GetAuthorFromDatabase
+        Observation observation = postRepository.ReadObservationWithID(obId);
+        //call a method that gets us a taxon or a taxon id.
+        Taxon tax;
+        if (taxonName.Contains(":"))
+        {
+            tax = postRepository.ReadTaxFromDWCName(taxonName);
+        } else
+        {
+            tax = postRepository.ReadTaxFromVernacularName(taxonName);
+        }
+
+        Proposal p = new Proposal
+        {
+            Author = author,
+            Observation = observation,
+            Text = text,
+            Taxon = tax,
+            PostId = postid,
+            TimeStamp = DateTime.Now
+        };
+        
+        await postRepository.AddProposals(p);
+    }
     
     public async Task AddCommentPost(Author author, string text, int obId)
     {
@@ -194,25 +231,6 @@ public class ObservationService : IObservationService
         };
         
         await postRepository.AddComments(c);
-    }
-    
-    public async Task AddProposalPost (Author author, string text, int obId, int taxonId)
-    {
-        int postid = postRepository.GetMaxPostId() + 1;
-        Observation observation = postRepository.ReadObservationWithID(obId);
-        Taxon tax = postRepository.ReadTaxonWithID(taxonId);
-        
-        Proposal p = new Proposal
-        {
-            Author = author,
-            Observation = observation,
-            Text = text,
-            Taxon = tax,
-            PostId = postid,
-            TimeStamp = DateTime.Now
-        };
-        
-        await postRepository.AddProposals(p);
     }
     
     public async Task AddFavorites(Author author, int id)
@@ -258,4 +276,36 @@ public class ObservationService : IObservationService
         return page;
     }
 
+    public List<ObservationViewModel> GetObservationViewModels (List<ObservationDTO> observationDTOs)
+    {
+        var ObservationViewModels = new List<ObservationViewModel>();
+        foreach(var DTO in observationDTOs)
+        {
+            //var post = await postRepository.ReadPostWithID();
+            ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
+        }
+        return ObservationViewModels;
+    }
+
+    public List<ObservationViewModel> GetObservationViewModels (List<CommentDTO> commentDTOs)
+    {
+        var ObservationViewModels = new List<ObservationViewModel>();
+        foreach(var DTO in commentDTOs)
+        {
+            //var post = await postRepository.ReadPostWithID();
+            ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Comment), null, null));
+        }
+        return ObservationViewModels;
+    }
+
+    public List<ObservationViewModel> GetObservationViewModels (List<ProposalDTO> commentDTOs)
+    {
+        var ObservationViewModels = new List<ObservationViewModel>();
+        foreach(var DTO in commentDTOs)
+        {
+            //var post = await postRepository.ReadPostWithID();
+            ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Proposal), null, DTO.Taxon));
+        }
+        return ObservationViewModels;
+    }
 }
