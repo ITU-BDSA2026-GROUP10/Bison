@@ -65,7 +65,7 @@ public class TaxonService : ITaxonService
                     if(ob.Taxon.dwc_TaxonID.Equals(id)) {
                         filteredObservations.Add(ob);
                     } else {
-                        if (ob.Taxon.Parent != null && (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){
+                        if (ob.Taxon.Parent != null && (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){
                         {
                             Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent name:" + ob.Taxon.Parent.dwc_TaxonID);
                             Console.WriteLine("!!!!!!!!!!!!!!!!!!My name:" + ob.Taxon.dwc_TaxonID);
