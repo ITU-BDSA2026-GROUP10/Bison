@@ -29,8 +29,11 @@
                                     <button>Save</button>
                                 </form>
                             }
-                            <a href="/ob?id=@obs.PostId">See comments and proposals</a>
-                            
+                            @if(obs.License != "" && obs.License !="---" && obs.License != null)
+                            {
+                                <small>License: @obs.License</small>
+                            }
+                            <div><a href="/ob?id=@obs.PostId">See comments and proposals</a></div>
                         }
                         @if (obs.type == typeof(Comment))
                         {

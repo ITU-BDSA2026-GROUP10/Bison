@@ -43,7 +43,7 @@ public class ObIdModel : PageModel
     {
         Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my taxon id is: " + taxonId);
         Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my obid is: " + id);
-        Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my proposal is: " + proposal);
+        //Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my proposal is: " + proposal);
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database
         //start by making a observation and then call repos method addPost()

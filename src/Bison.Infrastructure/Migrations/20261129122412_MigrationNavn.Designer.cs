@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bison.Infrastructure.Migrations
 {
     [DbContext(typeof(BisonDBContext))]
-    [Migration("20261127120228_Proposal")]
-    partial class Proposal
+    [Migration("20261129122412_MigrationNavn")]
+    partial class MigrationNavn
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -307,6 +307,10 @@ namespace Bison.Infrastructure.Migrations
             modelBuilder.Entity("Bison.Core.Models.Observation", b =>
                 {
                     b.HasBaseType("Bison.Core.Models.Post");
+
+                    b.Property<string>("License")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.Property<int?>("TaxonId")
                         .HasColumnType("INTEGER");
