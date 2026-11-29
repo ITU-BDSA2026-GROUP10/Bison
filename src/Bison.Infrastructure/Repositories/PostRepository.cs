@@ -35,6 +35,7 @@ public interface IPostRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Taxon ReadTaxFromVernacularName(string VernacularName);
     public Taxon ReadTaxFromDWCName(string TaxonDWC);
+    public Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId);
     //public ObservationDTO GetObservationsFromId(Observation obs);
 }
 public class PostRepositoryClass : IPostRepository
@@ -440,5 +441,35 @@ comment.Author.Posts?.Add(comment);
             observationDTOs.Add(post);
         }
         return observationDTOs;
+    }
+
+    public async Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId)
+    {
+        int numberOfObs = 32;
+
+        Taxon tax;
+        if (TaxonId.Contains(":"))
+        {
+            tax = ReadTaxFromDWCName(TaxonId);
+        } else
+        {
+            tax = ReadTaxFromVernacularName(TaxonId);
+        }        
+
+        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
+        var query = _context.Observations
+            .Include(obs => obs.Author)
+            .Include(obs => obs.Taxon)
+            .Where(obs => obs.Taxon.dwc_TaxonID == TaxonId 
+                || obs.Taxon.VernacularName == TaxonId
+                /*|| obs.Taxon.isSubTaxon(tax)
+                || obs.Taxon.isSubTaxon(tax)*/)
+            .OrderByDescending(observation => observation.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+        
+        // Execute the query and store the results
+        var result = await query.ToListAsync();
+       
+        return GetObservationDTO(result);
     }
 }

@@ -31,15 +31,30 @@ public class TaxonService : ITaxonService
         foreach(var ob in observations){
             if(ob.Taxon != null)
             {
+                if(ob.Taxon.Parent != null)
+                {
+                    Console.WriteLine("I HAVE A PARENT!!!!!!!!!!");
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!My Vernacular name:" + ob.Taxon.VernacularName);
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent Vernacular name:" + ob.Taxon.Parent.VernacularName);
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!My dwc_TaxonID name:" + ob.Taxon.dwc_TaxonID);
+                    Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent dwc_TaxonID name:" + ob.Taxon.Parent.dwc_TaxonID);
+                }
+
+
                 if(ob.Taxon.VernacularName != null)
                 {
+                    
                     if(ob.Taxon.VernacularName.Equals(id)) {
                         filteredObservations.Add(ob);
-                    } else {
+                    } else if (ob.Taxon.Parent != null && (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){
+                        filteredObservations.Add(ob);
+                        Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent name:" + ob.Taxon.Parent.VernacularName);
+                        Console.WriteLine("!!!!!!!!!!!!!!!!!!My name:" + ob.Taxon.VernacularName);
+                        
                         if(ob.Taxon.Children != null)
                         {
                             foreach (var child in ob.Taxon.Children){
-                                if(child.Parent.VernacularName.Equals(id)){
+                                if(child.VernacularName.Equals(id)){
                                     filteredObservations.Add(ob);
                                 }
                             }
@@ -50,20 +65,25 @@ public class TaxonService : ITaxonService
                     if(ob.Taxon.dwc_TaxonID.Equals(id)) {
                         filteredObservations.Add(ob);
                     } else {
+                        if (ob.Taxon.Parent != null && (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){
+                        {
+                            Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent name:" + ob.Taxon.Parent.dwc_TaxonID);
+                            Console.WriteLine("!!!!!!!!!!!!!!!!!!My name:" + ob.Taxon.dwc_TaxonID);
+                        
+                            filteredObservations.Add(ob);
+                        }
                         if(ob.Taxon.Children != null)
                         {
                             foreach (var child in ob.Taxon.Children){
-                                //if(child.dwc_TaxonID.Equals(id)){
+                                if(child.dwc_TaxonID.Equals(id)){
                                     filteredObservations.Add(ob);
-                                //}
+                                }
                             }
                         }
-                        
                     }
                 }
-                
+                } 
             }
-            
         }
         return filteredObservations;
     }
@@ -77,6 +97,7 @@ public class TaxonService : ITaxonService
         var observationDTOs = await postRepository.ReadPosts();
 
         List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
+        //List<ObservationDTO> filteredObservations = await postRepository.FilterByTaxon(page, id);
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
         foreach (var DTO in filteredObservations)
