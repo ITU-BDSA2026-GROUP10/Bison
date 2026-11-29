@@ -27,6 +27,7 @@ public class EndToEndTests : PageTest
     }
 
     [Test]
+    [Ignore("Requires a seperate test database")]
     public async Task UserCanCreateObservationWithCorrectAuthor()
     {
         await Page.GotoAsync("http://localhost:5273");
