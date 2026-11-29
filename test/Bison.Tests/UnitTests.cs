@@ -162,6 +162,11 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+    
+    public Observation ReadObservationWithID(int id)
+    {
+        return null;
+    }
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
     {
         throw new NotImplementedException();
@@ -176,10 +181,16 @@ public class EmptyPostRepository : IPostRepository
     }
 
     public int GetMaxPostId() { return 0;}
-    public Task<int> AddPost (Observation observation)
+    public Task<int> AddPost(Observation observation)
     {
         throw new NotImplementedException();
     }
+
+    public Taxon ReadTaxonWithID(int id)
+    {
+        throw new NotImplementedException();
+    }
+    
     public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
     public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
     public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
@@ -188,7 +199,11 @@ public class EmptyPostRepository : IPostRepository
     public Task<int> AddAuthor(Author author, int authorId) {return null;}
     
     public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null;}
+    public Task<int> AddProposals(Proposal proposal) { return null; }
+
+    public Task<int> AddFavorites(Author author, int id) { return null; }
+
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
 }
 
 public class SinglePostRepository : IPostRepository
@@ -228,6 +243,11 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+    
+    public Observation ReadObservationWithID(int id)
+    {
+        return null;
+    }
     public async Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
@@ -238,7 +258,11 @@ public class SinglePostRepository : IPostRepository
     }
 
     public int GetMaxPostId() { return 0;}
-    public Task<int> AddPost (Observation observation)
+    public Task<int> AddPost(Observation observation)
+    {
+        throw new NotImplementedException();
+    }
+    public Taxon ReadTaxonWithID(int id)
     {
         throw new NotImplementedException();
     }
@@ -249,7 +273,10 @@ public class SinglePostRepository : IPostRepository
     
     public Task<int> AddAuthor(Author author, int authorId){return null;}
      public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null;}
+    public Task<int> AddProposals(Proposal proposal) { return null; }
+    
+    public Task<int> AddFavorites(Author author, int id) { return null;}
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
 }
 
 
@@ -297,9 +324,17 @@ public class FakePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
+    public Observation ReadObservationWithID(int id)
     {
-         throw new NotImplementedException();
+        return null;
+    }
+    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
+    {
+        throw new NotImplementedException();
+    }
+    public Taxon ReadTaxonWithID(int id)
+    {
+        throw new NotImplementedException();
     }
     //The following are simply not written yet:
     public async Task<List<ProposalDTO>> ReadProposalsWithID(int p){ return null;}
@@ -326,4 +361,7 @@ public class FakePostRepository : IPostRepository
     public Task<int> AddAuthor(Author author, int authorId){return null;}
      public Task<int> AddComments(Comment comment) { return null;}
     public Task<int> AddProposals(Proposal proposal) { return null;}
+    public Task<int> AddFavorites(Author author, int id) { return null;}
+
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
 }

@@ -1,29 +1,53 @@
 @page "/ob"
 @model Bison.Web.Pages.ObIdModel
+@using Bison.Core.Models
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@inject SignInManager<ApplicationUser> SignInManager
 @{
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
     //var routeName = HttpContext.GetRouteValue("page");
 }
-
 <div>
-    <h2> Public Timeline </h2>
+    <h2> Observation Details </h2>
 
     @if (Model.Observations.Any())
     {
         <ul id="messagelist" class="observations">
+            <partial name ="_posts.cshtml">
             @foreach (var ob in Model.Observations)
             {
-                <li>
-                    <p>
-                        <strong>
-                            <a href="/obs/@ob.Author">@ob.Author</a>
-                        </strong>
-                        @ob.Message
-                        <small>&mdash; @ob.Timestamp</small>
-                    </p>
-                </li>
-            }
+                @if(SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)))
+                {   
+                    <form asp-page="ObId" method="post" asp-page-handler="Comment" asp-route-id="@ob.PostId">
+                    <fieldset name="writeComment">
+                    <legend>Add Comment</legend>
+                    <div>
+                        <label for="Com">Write your comment here: </label>
+                        <input type="text" name="comment" value="" />
+                        @Html.ValidationMessage("Comment")
+                    </div>
+                    <div>
+                        <input type="submit" value="Share Comment">
+                    </div>
+                        </fieldset>
+                    </form>
+                    
+                    <form asp-page="ObId" method="post" asp-page-handler="Proposal" asp-route-id="@ob.PostId">
+                    <fieldset name="writeProposal">
+                    <legend>Add Proposal</legend>
+                    <div>
+                        <label for="Pro">Write your proposal here: </label>
+                        <input type="text" name="proposal" value="" />
+                        @Html.ValidationMessage("proposal")
+                    </div>
+                    <div>
+                        <input type="submit" value="Share Proposal">
+                    </div>
+                        </fieldset>
+                    </form>
+                }
+            } 
         </ul>
     }
     else

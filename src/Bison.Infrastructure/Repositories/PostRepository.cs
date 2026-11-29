@@ -13,9 +13,11 @@ public interface IPostRepository
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadPosts(int page);
     public Task<List<ObservationDTO>> ReadPostWithID(int ID);
+    public Observation ReadObservationWithID(int ID);
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
     public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page);
     public Task<List<ObservationDTO>> ReadPosts();
+    public Taxon ReadTaxonWithID(int id);
     public int GetMaxPostId();
     public Task<int> AddPost(Observation observation);
     public Task<Author> GetAuthorFromDatabase(string name, string email);
@@ -23,9 +25,14 @@ public interface IPostRepository
     public Task<int> GetAuthorIdFromAuthor(Author author);
     public int GetMaxAuthorId();
     public Task<int> AddComments(Comment comment);
-    // public Task<int> AddProposals(Proposal proposal);
+    public Task<int> AddProposals(Proposal proposal);
+
+    public Task <int> AddFavorites(Author author, int id);
 
     public Task<int> AddAuthor(Author author, int authorId);
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
+
+    //public ObservationDTO GetObservationsFromId(Observation obs);
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -79,6 +86,17 @@ public class PostRepositoryClass : IPostRepository
         return GetObservationDTO(result);
     }
 
+    public async Task<ObservationDTO> ReadOnePostWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = await observationQuery.ToListAsync();
+        
+        return GetObservationsFromId(result.FirstOrDefault());
+    }
+
     public async Task<List<CommentDTO>> ReadCommentsWithID(int ID)
     {
     
@@ -101,6 +119,17 @@ public class PostRepositoryClass : IPostRepository
         return GetProposalDTOs(result);
     }
 
+    public Taxon ReadTaxonWithID(int id)
+    {
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.TaxonId == id);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }
+
     private List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
@@ -118,6 +147,33 @@ public class PostRepositoryClass : IPostRepository
             });
         }
         return posts;
+    }
+
+    private ObservationDTO GetObservationsFromId(Observation obs)
+    {
+        var posts = new ObservationDTO
+            {
+                PostID = obs.PostId,
+                AuthorID = obs.Author.AuthorId,
+                AuthorName = obs.Author.Name,
+                Text = obs.Text,
+                TimeStamp = obs.TimeStamp.ToString(),
+                Taxon = obs.Taxon
+            };
+        
+        return posts;
+    }
+    
+    public Observation ReadObservationWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = observationQuery.ToList();
+        var obs = result.FirstOrDefault();
+        
+        return obs;
     }
     
     private List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
@@ -204,7 +260,7 @@ public class PostRepositoryClass : IPostRepository
         return author;
     }
 
-    author = new Author(name, email);
+    author = new Author{Name = name, Email = email};
 
     _context.Authors.Add(author);
     await _context.SaveChangesAsync();
@@ -214,7 +270,7 @@ public class PostRepositoryClass : IPostRepository
     
     public int GetMaxPostId()
     {
-        int max = _context.Observations.Max(row => row.PostId);
+        int max = _context.Posts.Max(row => row.PostId);
         
         return max;
     }
@@ -242,11 +298,9 @@ public class PostRepositoryClass : IPostRepository
             
             var result = await query.ToListAsync();
             var auth = result.FirstOrDefault();
-            Console.WriteLine("Author exists");
             return author.AuthorId;
         } else
         {
-            Console.WriteLine("Author doesn't exist");
             return GetMaxAuthorId() + 1;
         }
     }
@@ -269,16 +323,16 @@ public class PostRepositoryClass : IPostRepository
     //--- comments and proposals -----
      public async Task<int> AddComments(Comment comment)
     {
-        //comment.Author.Posts.Add(comment);
-        comment.Observation.Comments.Add(comment);
-       //_context.Posts.Add(comment);
-       _context.Comments.Add(comment);
+        comment.Author.Posts?.Add(comment);
+        comment.Observation.Comments?.Add(comment);
+        await _context.Posts.AddAsync(comment);
+        await _context.Comments.AddAsync(comment);
         // _context.Add(comment);
         await _context.SaveChangesAsync();
         return comment.PostId;
     } 
     
-     /*public async Task<int> AddProposals(Proposal proposal)
+     public async Task<int> AddProposals(Proposal proposal)
     {
         proposal.Author.Posts.Add(proposal);
         proposal.Observation.Proposals.Add(proposal);
@@ -287,6 +341,37 @@ public class PostRepositoryClass : IPostRepository
         // _context.Add(comment);
         await _context.SaveChangesAsync();
         return proposal.PostId;
-    } */
+    } 
     
+    public async Task<int> AddFavorites(Author author, int id)
+    {
+        if(author.FavoritePosts == null)
+        {
+            author.FavoritePosts = new List<int>();
+        } 
+        if (!author.FavoritePosts.Contains(id))
+        {
+            author.FavoritePosts.Add(id);
+            await _context.SaveChangesAsync();
+            return id;
+        }
+       return id;
+    }
+
+    public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    {
+        List<ObservationDTO> observationDTOs = new List<ObservationDTO>();
+        if (author.FavoritePosts == null)
+        {
+            author.FavoritePosts = new List<int>();
+        }
+        var ids = author.FavoritePosts;
+         foreach (var id in ids)
+        {
+            var post = await ReadOnePostWithID(id);
+            
+            observationDTOs.Add(post);
+        }
+        return observationDTOs;
+    }
 }
