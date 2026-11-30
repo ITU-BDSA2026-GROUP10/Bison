@@ -8,7 +8,10 @@ For dafny:
 
 'dotnet tool install dafny'
 
-## How to run
+## Azure site
+Link: https://bdsagroup10bison2026.azurewebsites.net/
+
+## How to run on localhost
 in the terminal
 > dotnet run
 
