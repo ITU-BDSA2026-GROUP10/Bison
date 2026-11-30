@@ -137,6 +137,87 @@ public class UnitTests
 
 
     }
+
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
+    {
+        //Arrange
+        var TestObservationDTO = new ObservationDTO(){PostID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
+        var ObservationDTOList = new List<ObservationDTO> { TestObservationDTO };
+
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(ObservationDTOList);
+        
+        //Assert
+        Assert.Equal(ObservationDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < ObservationDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = ObservationDTOList[i];
+            Assert.Equal(DTO.PostID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Observation), ObservationViewModel.type);
+            Assert.Equal(DTO.License, ObservationViewModel.License);
+            Assert.Null(ObservationViewModel.taxon);
+        }
+    }
+
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromCommentDTO()
+    {
+        //Arrange
+        var TestCommentDTO = new CommentDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
+        var CommentDTOList = new List<CommentDTO>{ TestCommentDTO };
+
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(CommentDTOList);
+        
+        //Assert
+        Assert.Equal(CommentDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < CommentDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = CommentDTOList[i];
+            Assert.Equal(DTO.ObservationID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Comment), ObservationViewModel.type);
+            Assert.Null(ObservationViewModel.License);
+            Assert.Null(ObservationViewModel.taxon);
+        }
+    }
+
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromProposalDTO()
+    {
+        //Arrange
+        var TestProposalDTO = new ProposalDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
+        var ProposalDTOList = new List<ProposalDTO>{ TestProposalDTO };
+
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(ProposalDTOList);
+        
+        //Assert
+        Assert.Equal(ProposalDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < ProposalDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = ProposalDTOList[i];
+            Assert.Equal(DTO.ObservationID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Proposal), ObservationViewModel.type);
+            Assert.Null(ObservationViewModel.License);
+            Assert.Equal(DTO.Taxon, ObservationViewModel.taxon);
+        }
+    }
 }
 
 public class EmptyPostRepository : IPostRepository
