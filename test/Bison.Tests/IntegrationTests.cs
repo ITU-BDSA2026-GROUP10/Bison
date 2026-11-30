@@ -69,8 +69,8 @@ public class ObservationServiceIntegrationTest : IClassFixture<WebApplicationFac
         ObservationService service = new ObservationService(repository);
         
         //Act
-        var result_One = await service.GetObservations(1);
-        var result_Zero = await service.GetObservations(0);
+        var result_One = await service.GetObservations(one);
+        var result_Zero = await service.GetObservations(zero);
         
         //Assert
         Assert.Equal(result_One, result_Zero);

@@ -61,7 +61,7 @@ public class UnitTests
         //Arrange 
         EmptyPostRepository repository = new EmptyPostRepository();
         ObservationService service = new ObservationService(repository);
-        String author = "Raamin";
+        string author = "Raamin";
 
         //Act
         var result = await service.GetObservationsFromAuthor(author, 1);
@@ -77,7 +77,7 @@ public class UnitTests
         //Arrange 
         SinglePostRepository repository = new SinglePostRepository();
         ObservationService service = new ObservationService(repository);
-        String author = "Raamin";
+        string author = "Raamin";
 
         //Act
         var result = await service.GetObservationsFromAuthor(author, 1);
@@ -98,11 +98,9 @@ public class UnitTests
         SinglePostRepository repository = new SinglePostRepository();
         ObservationService service = new ObservationService(repository);
 
-
         //Act
         var result = await service.GetObservations(1);
         var observation = result[0];
-
 
         //Assert
         Assert.Equal(1, result.Count);
@@ -111,13 +109,11 @@ public class UnitTests
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
     }
 
-
-
-    [Fact]
+    /*[Fact]
     public async Task MessageRepositoryUnitTest1()
     {
         // Arrange
-        /*using var connection = new SqliteConnection("Filename=:memory:");
+        using var connection = new SqliteConnection("Filename=:memory:");
         await connection.OpenAsync();
         BisonDBContext _context;
         var builder = _context.UseSqlite(connection);
@@ -125,18 +121,15 @@ public class UnitTests
         await context.Database.EnsureCreatedAsync(); // Applies the schema to the database
         IPostRepository repository = new FakePostRepository(context);
         IObservationService service = new ObservationService(repository);
-        int nr = 4;*/
-
+        int nr = 4;
 
         // Act
-        //var result = repository.ReadPosts(nr);
-        //var task = service.GetObservations(nr);
+        var result = repository.ReadPosts(nr);
+        var task = service.GetObservations(nr);
 
         //Assert
-        //Assert.NotNull(result);
-
-
-    }
+        Assert.NotNull(result);
+    }*/
 
     [Fact]
     public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
