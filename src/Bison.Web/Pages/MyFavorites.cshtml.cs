@@ -34,4 +34,12 @@ public class MyFavoritesModel : PageModel
         
         return Page();
     }
+
+    public async Task<ActionResult> OnPostDisLike([FromQuery] int id)
+    {
+        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+        await _service.RemoveFavorites(auth, id);
+        //return RedirectToPage("Public");
+        return Page();
+    }
 }

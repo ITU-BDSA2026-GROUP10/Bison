@@ -1,4 +1,9 @@
 @using Bison.Core.Models
+@using Bison.Web.Pages
+@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.Razor.Language.Intermediate
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -6,8 +11,10 @@
         <title>Post Page</title>
     </head>
     <body>
+        <p>@typeof(Model)</p>
         @foreach (var obs in Model.Observations)
             {
+                
                 <li>
                     <div>
                     <p>
@@ -27,6 +34,12 @@
                                 <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
                                     <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
                                     <button>Save</button>
+                                </form>
+                            } else if (HttpRequest.RouteValues.Contains("h"))
+                            {
+                                <form asp-page="MyFavorites" method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
+                                    <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
+                                    <button>Unsave</button>
                                 </form>
                             }
                             @if(obs.License != "" && obs.License !="---" && obs.License != null)

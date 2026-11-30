@@ -32,6 +32,7 @@ public class PublicModel : PageModel
         counter++;
         await _service.AddFavorites(auth, id);
         return RedirectToPage("Public");
+        //return Page();
     }
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
