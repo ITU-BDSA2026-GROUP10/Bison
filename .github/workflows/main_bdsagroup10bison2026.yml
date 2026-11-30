@@ -21,7 +21,7 @@ jobs:
       - name: Set up .NET Core
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '8.x'
 
       - name: Build with dotnet
         run: dotnet build src/Bison.Web/ --configuration Release
@@ -62,7 +62,7 @@ jobs:
           app-name: 'bdsagroup10bison2026'
           slot-name: 'Production'
           package: .
-          startup-command: 'dotnet Bison.Razor.dll'
+          startup-command: 'dotnet Bison.Web.dll'
           clean: true
 
       - name: logout
