@@ -13,11 +13,53 @@
 <div>
     <h2> @routeName's favorites </h2>
 </div>
-<div>
+<div>                       
     @if (Model.Observations != null && Model.Observations.Any())
     {
         <ul id="messagelist" class="observations">
-            <partial name ="_posts.cshtml">
+            @foreach (var obs in Model.Observations)
+            {
+                
+                <li>
+                    <div>
+                    <p>
+                        <strong>
+                            <a href="/obs/@obs.Author">@obs.Author</a>
+                        </strong>
+                        @if (obs.type == typeof(Proposal)){
+                            <p>I think this is a @obs.taxon</p>
+                        }
+                        @obs.Message
+                        <small>&mdash; @obs.Timestamp</small>
+                        @if (obs.type == typeof(Observation))
+                        {
+                            <img src="/uploads/@{@obs.PostId}.png" onerror="this.onerror=null; this.remove();" alt="picture" style="float:right;max-height:50px; max-width:330px; height: auto; width: auto; padding: 0 10px 0 0;"/>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <form asp-page="MyFavorites" method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
+                                    <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
+                                    <button>Unsave</button>
+                                </form>
+                            } 
+                            @if(obs.License != "" && obs.License !="---" && obs.License != null)
+                            {
+                                <small>License: @obs.License</small>
+                            }
+                            <div><a href="/ob?id=@obs.PostId">See comments and proposals</a></div>
+                        }
+                        @if (obs.type == typeof(Comment))
+                        {
+                            <small>&mdash; Comment</small>
+                        } else if (obs.type == typeof(Proposal))
+                        {
+                             <small>&mdash; Proposal</small>
+                             <small>(@obs.taxon)</small>
+                        }
+                    </p>
+                    </div>
+                </li>
+            }
+                
         </ul>
     }
     else
@@ -25,7 +67,10 @@
         <em>There are no observations so far.</em>
     }
     @{
-        ViewData["ObservationCount"] = Model.Observations.Count;
+        @if (Model.Observations is not null && Model.Observations.Count() > 0)
+        {
+            ViewData["ObservationCount"] = Model.Observations.Count;
+            <partial name="_PaginationPartial" model="Model.CurrentPage" />
+        }
     }
-    <partial name="_PaginationPartial" model="Model.CurrentPage" />
 </div>
