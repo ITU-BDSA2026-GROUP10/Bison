@@ -1,0 +1,41 @@
+@page "/about/{author}"
+@model Bison.Web.Pages.MyFavoritesModel
+@using Microsoft.AspNetCore.Identity
+@using Bison.Core.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Bison";
+    Layout = "Shared/_Layout";
+    var routeName = HttpContext.GetRouteValue("author");
+}
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
+{
+    
+<div>
+    <h2> About Me </h2>
+</div>
+<div>
+    <hr />
+    <h3> Personal Information </h3>
+        <p> <b>Name: </b> @routeName </p>
+        <p> <b>Email: </b> @routeName </p>
+</div>
+<div>
+    <hr />
+    <h3> My Observations </h3>
+</div>
+<div>
+    <hr />
+    <h3> My Comments </h3>
+</div>
+<div>
+    <hr />
+    <h3> My Proposals </h3>
+</div>
+    <div>@{
+        ViewData["ObservationCount"] = Model.Observations.Count;
+    }
+    <partial name="_PaginationPartial" model="Model.CurrentPage" />
+</div>
+}
