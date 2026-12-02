@@ -18,9 +18,8 @@ public class UnitTests
     [InlineData(-1)]
     public void ReturnsPageOne(int page)
     {
-
         //Act
-        int result = ObservationService.ValidPageNumber(page);
+        int result = PostService.ValidPageNumber(page);
 
         //Assert
         Assert.Equal(1, result);
@@ -110,55 +109,14 @@ public class UnitTests
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
     }
-
-
-
-    [Fact]
-    public async Task MessageRepositoryUnitTest1()
-    {
-        // Arrange
-        /*using var connection = new SqliteConnection("Filename=:memory:");
-        await connection.OpenAsync();
-        BisonDBContext _context;
-        var builder = _context.UseSqlite(connection);
-        using var context = new BisonDBcontext(builder.Options);
-        await context.Database.EnsureCreatedAsync(); // Applies the schema to the database
-        IPostRepository repository = new FakePostRepository(context);
-        IObservationService service = new ObservationService(repository);
-        int nr = 4;*/
-
-
-        // Act
-        //var result = repository.ReadPosts(nr);
-        //var task = service.GetObservations(nr);
-
-        //Assert
-        //Assert.NotNull(result);
-
-
-    }
 }
 
 public class EmptyPostRepository : IPostRepository
 {
-    public Task<List<ObservationDTO>> ReadPosts(int page) 
-    {
-        //https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.fromresult?view=net-10.0
-        //This line returns an already completed task containing an empty list 
-        return Task.FromResult(new List<ObservationDTO>());
-    }
 
     //The methods cannot be left empty becuase error CS0161: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors
     //Instead use this exception: https://learn.microsoft.com/en-us/dotnet/api/system.notimplementedexception?view=net-10.0
     public Task<List<CommentDTO>> ReadCommentsWithID(int ID)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
-    {
-        return Task.FromResult(new List<ObservationDTO>());
-    }
-    public Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
         throw new NotImplementedException();
     }
@@ -171,10 +129,6 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
-    {
-         throw new NotImplementedException();
-    }
      public async Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
@@ -185,29 +139,15 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-
-    public Taxon ReadTaxonWithID(int id)
-    {
-        throw new NotImplementedException();
-    }
     
     public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
     public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
     public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
     public int GetMaxAuthorId() { return 0;}
-    
     public Task<int> AddAuthor(Author author, int authorId) {return null;}
-    
-    public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null; }
-
     public Task<int> AddFavorites(Author author, int id) { return null; }
 
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
-    public Task<List<TaxonDTO>> GetAllTaxons (){return null;}
-
-    public Taxon ReadTaxFromVernacularName(string VernacularName){return null;}
-    public Taxon ReadTaxFromDWCName(string TaxonDWC){return null;}
 }
 
 public class SinglePostRepository : IPostRepository
@@ -229,20 +169,6 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
-    {
-         ObservationDTO observation = new ObservationDTO 
-        {
-            AuthorName = author,
-            Text = "I saw a penguin",
-            TimeStamp = "10/25/26 12:00:00",
-        }; 
-        return Task.FromResult(new List<ObservationDTO>{observation});
-    }
-    public Task<List<ObservationDTO>> ReadPostWithID(int ID)
-    {
-        throw new NotImplementedException();
-    }
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
     {
         throw new NotImplementedException();
@@ -256,17 +182,9 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
-    {
-         throw new NotImplementedException();
-    }
 
     public int GetMaxPostId() { return 0;}
     public Task<int> AddPost(Observation observation)
-    {
-        throw new NotImplementedException();
-    }
-    public Taxon ReadTaxonWithID(int id)
     {
         throw new NotImplementedException();
     }
@@ -276,16 +194,16 @@ public class SinglePostRepository : IPostRepository
     public int GetMaxAuthorId() { return 0;}
     
     public Task<int> AddAuthor(Author author, int authorId){return null;}
-     public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null; }
-    
     public Task<int> AddFavorites(Author author, int id) { return null;}
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
+}
 
-     public Task<List<TaxonDTO>> GetAllTaxons (){return null;}
-
-    public Taxon ReadTaxFromVernacularName(string VernacularName){return null;}
-    public Taxon ReadTaxFromDWCName(string TaxonDWC){return null;}
+public class SignleObservationRepository : IObservationRepository
+{
+    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { return null;}
+    public Task<List<ObservationDTO>> ReadPosts(int page) {return null;}
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) {return null;}
+    public Task<List<ObservationDTO>> ReadPostWithID(int ID) {return null;}
 }
 
 

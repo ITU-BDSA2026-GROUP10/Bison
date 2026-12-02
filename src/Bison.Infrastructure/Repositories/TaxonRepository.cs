@@ -10,12 +10,14 @@ namespace Bison.Infrastructure.Repositories;
 public interface ITaxonRepository
 {
     public Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId);
+    public Taxon ReadTaxonWithID(int id);
+    public Task<List<TaxonDTO>> GetAllTaxons ();
 }
-public class TaxonRepositoryClass : ITaxonRepository
+public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 {
     private readonly BisonDBContext _context;
 
-    public TaxonRepositoryClass(BisonDBContext context)
+    public TaxonRepositoryClass(BisonDBContext context) : base(context)
     {
         _context = context;
     }
@@ -38,4 +40,31 @@ public class TaxonRepositoryClass : ITaxonRepository
         //return GetObservationDTO(result);
         return null;
     }
+    public Taxon ReadTaxonWithID(int id)
+    {
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.TaxonId == id);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }
+    
+    public async Task<List<TaxonDTO>> GetAllTaxons ()
+    {
+        var query = _context.Taxons;
+
+        var queryResult = await query.ToListAsync();
+        var taxons = new List<TaxonDTO>();
+        foreach (var taxon in queryResult)
+        {
+            taxons.Add(new TaxonDTO
+            {
+                VernacularName = taxon.VernacularName,
+                dwc_TaxonID = taxon.dwc_TaxonID
+            });
+        }
+        return taxons;
+    }   
 }

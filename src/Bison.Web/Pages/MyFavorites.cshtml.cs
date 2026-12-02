@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
@@ -9,7 +10,8 @@ namespace Bison.Web.Pages;
 
 public class MyFavoritesModel : PageModel
 {
-    private readonly IObservationService _service;
+    private readonly IObservationService observationService;
+    private readonly IPostService postService;
     // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
@@ -18,16 +20,17 @@ public class MyFavoritesModel : PageModel
 
     public string Author {get; set;}
 
-    public MyFavoritesModel(IObservationService service)
+    public MyFavoritesModel(IObservationService observationService,IPostService postService)
     {
-        _service = service;
+        this.observationService = observationService;
+        this.postService = postService;
     }
     
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
-        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); 
-        CurrentPage = ObservationService.ValidPageNumber(page);
-        Observations = await _service.GetFavoritesFromAuthor(auth);
+        var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); 
+        CurrentPage = postService.ValidPageNumber(page);
+        Observations = await postService.GetFavoritesFromAuthor(auth);
 
         /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
         Observations =  obsTask;*/

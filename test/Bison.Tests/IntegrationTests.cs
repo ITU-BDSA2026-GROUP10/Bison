@@ -66,11 +66,13 @@ public class ObservationServiceIntegrationTest : IClassFixture<WebApplicationFac
         int one = 1;
         int zero = 0;
         IPostRepository repository = new SinglePostRepository();
-        ObservationService service = new ObservationService(repository);
+        IObservationRepository observationRepository = new SignleObservationRepository();
+        PostService service = new PostService(repository);
+        ObservationService observationService = new ObservationService(observationRepository, repository);
         
         //Act
-        var result_One = await service.GetObservations(1);
-        var result_Zero = await service.GetObservations(0);
+        var result_One = await observationService.GetObservations(1);
+        var result_Zero = await observationService.GetObservations(0);
         
         //Assert
         Assert.Equal(result_One, result_Zero);

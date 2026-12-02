@@ -1,25 +1,33 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
 using Bison.Core.DTOs;
+using Bison.Infrastructure.Servies;
 
 namespace Bison.Web.Pages;
 
 public class ObIdModel : PageModel
 {
-    private readonly IObservationService _service;
-    private readonly ITaxonService _taxonService;
+    private readonly IPostService postService;
+    private readonly ITaxonService taxonService;
+    private readonly ICommentService commentService;
+    private readonly IProposalService proposalService;
+    private readonly IObservationService observationService;
     public List<ObservationViewModel> Observations { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
 
     public int CurrentPage { get; set; }
 
-    public ObIdModel(IObservationService service, ITaxonService Taxonservice)
+    public ObIdModel(IPostService postService, ITaxonService taxonService, ICommentService commentService, IProposalService proposalService, IObservationService observationService)
     {
-        _service = service;
-        _taxonService = Taxonservice;
+        this.postService = postService;
+        this.taxonService = taxonService;
+        this.commentService = commentService;
+        this.proposalService = proposalService;
+        this.observationService = observationService;
     }
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
@@ -28,8 +36,8 @@ public class ObIdModel : PageModel
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-            await _service.AddCommentPost(auth, comment, id);
+            var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            await commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
@@ -49,8 +57,8 @@ public class ObIdModel : PageModel
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-            await _service.AddProposalPost(auth, proposal, id, taxonId);
+            var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            await proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
@@ -68,9 +76,9 @@ public class ObIdModel : PageModel
 
     public async Task<ActionResult> OnGetAsync ([FromQuery] int id, [FromQuery] int page)
     {
-        CurrentPage = ObservationService.ValidPageNumber(page);
-        Observations = await _service.GetObservationFromID(id, page);
-        Taxons = await _taxonService.GetAllTaxons();
+        CurrentPage = postService.ValidPageNumber(page);
+        Observations = await observationService.GetObservationFromID(id, page);
+        Taxons = await taxonService.GetAllTaxons();
         return Page();
         //return RedirectToPage("/ObId", new { id = id });
     }

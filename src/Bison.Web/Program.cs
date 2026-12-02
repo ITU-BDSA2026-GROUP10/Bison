@@ -5,7 +5,8 @@ using Bison.Core.Models;
 using Bison.Infrastructure.Context;
 using Bison.Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Authentication.Cookies; //please work
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Bison.Infrastructure.Servies; //please work
 
 
 
@@ -14,7 +15,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+builder.Services.AddScoped<ICommentService, CommentService>();
 builder.Services.AddScoped<IObservationService, ObservationService>();
+builder.Services.AddScoped<IPostService, PostService>();
+builder.Services.AddScoped<IProposalService, ProposalService>();
 builder.Services.AddScoped<ITaxonService, TaxonService>();
 
 string? connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -33,7 +37,11 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 })
 .AddEntityFrameworkStores<BisonDBContext>() ;
 
+builder.Services.AddScoped<ICommentRepository, CommentRepositoryClass>();
+builder.Services.AddScoped<IObservationRepository, ObservationRepositoryClass>();
 builder.Services.AddScoped<IPostRepository, PostRepositoryClass>();
+builder.Services.AddScoped<IProposalRepository, ProposalRepositoryClass>();
+builder.Services.AddScoped<ITaxonRepository, TaxonRepositoryClass>();
 
 builder.Services.AddSession(options =>
 {

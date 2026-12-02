@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Bison.Web.Pages;
@@ -21,15 +22,6 @@ public class FormModel : PageModel
     {
         [Display (Name = "Description")]
         public string Text { get; set; } = "";
-        /*[Display (Name = "Taxon")]
-        public int TaxonId { get; set; }*/
         public IFormFile? Photo { get; set; } // optional
     }
-/*
-    public async Task<ActionResult> OnPost(string description)
-    {
-        //do something with text
-        return await RedirectToPage("/{obs?}"); //after a post
-       
-    }*/
 }
