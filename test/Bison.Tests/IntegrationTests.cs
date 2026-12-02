@@ -15,14 +15,14 @@ namespace Bison.Tests;
     the sut is observationservice.
     */
 
-public class IntegrationTestsBasic : IClassFixture<WebApplicationFactory<Program>>
+public class IntegrationTestsBasic : IClassFixture<CustomWebApplicationFactory<Program>>
 {
     //See: https://github.com/dotnet/AspNetCore.Docs.Samples/blob/main/test/integration-tests/10.x/IntegrationTestsSample/tests/RazorPagesProject.Tests/IntegrationTests/BasicTests.cs
     //From: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0&pivots=xunit
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly CustomWebApplicationFactory<Program> _factory;
 
-    public IntegrationTestsBasic(WebApplicationFactory<Program> factory)
+    public IntegrationTestsBasic(CustomWebApplicationFactory<Program> factory)
     {
         _factory = factory;
     }
