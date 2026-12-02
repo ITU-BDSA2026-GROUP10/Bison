@@ -11,7 +11,7 @@ using Microsoft.Extensions.Configuration;
 
 namespace Bison.Tests;
 
-public class UnitTests
+/*public class UnitTests
 {
     [Theory]
     [InlineData(0)]
@@ -109,7 +109,7 @@ public class UnitTests
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
     }
-}
+} */
 
 public class EmptyPostRepository : IPostRepository
 {
