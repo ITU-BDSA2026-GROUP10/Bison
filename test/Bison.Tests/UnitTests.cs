@@ -141,7 +141,7 @@ public class UnitTests
 
 public class EmptyPostRepository : IPostRepository
 {
-    public Task<List<ObservationDTO>> ReadPosts(int page) 
+    public Task<List<ObservationDTO>> ReadPosts(int page)
     {
         //https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.fromresult?view=net-10.0
         //This line returns an already completed task containing an empty list 
@@ -162,7 +162,7 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    
+
     public Observation ReadObservationWithID(int id)
     {
         return null;
@@ -171,16 +171,16 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
+    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
-         throw new NotImplementedException();
+        throw new NotImplementedException();
     }
-     public async Task<List<ObservationDTO>> ReadPosts()
+    public async Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
     }
 
-    public int GetMaxPostId() { return 0;}
+    public int GetMaxPostId() { return 0; }
     public Task<int> AddPost(Observation observation)
     {
         throw new NotImplementedException();
@@ -190,37 +190,75 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    
-    public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
-    public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
-    public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
-    public int GetMaxAuthorId() { return 0;}
-    
-    public Task<int> AddAuthor(Author author, int authorId) {return null;}
-    
-    public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null; }
 
-    public Task<int> AddFavorites(Author author, int id) { return null; }
+    public Task<Boolean> DoesThisAuthorExist(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> GetAuthorIdFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<Author> GetAuthorFromDatabase(string name, string email)
+    {
+        throw new NotImplementedException();
+    }
+    public int GetMaxAuthorId() { return 0; }
 
-    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
-    public Task<List<TaxonDTO>> GetAllTaxons (){return null;}
+    public Task<int> AddAuthor(Author author, int authorId)
+    {
+        throw new NotImplementedException();
+    }
 
-    public Taxon ReadTaxFromVernacularName(string VernacularName){return null;}
-    public Taxon ReadTaxFromDWCName(string TaxonDWC){return null;}
+    public Task<int> AddComments(Comment comment)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddProposals(Proposal proposal)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> AddFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<TaxonDTO>> GetAllTaxons()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Taxon ReadTaxFromVernacularName(string VernacularName)
+    {
+        throw new NotImplementedException();
+    }
+    public Taxon ReadTaxFromDWCName(string TaxonDWC)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> RemoveFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 public class SinglePostRepository : IPostRepository
 {
-    public Task<List<ObservationDTO>> ReadPosts(int page) 
+    public Task<List<ObservationDTO>> ReadPosts(int page)
     {
-        ObservationDTO observation = new ObservationDTO 
+        ObservationDTO observation = new ObservationDTO
         {
             AuthorName = "Raamin",
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
         };
-        return Task.FromResult(new List<ObservationDTO>{observation});
+        return Task.FromResult(new List<ObservationDTO> { observation });
     }
 
     //The methods cannot be left empty becuase error CS0161: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/jump-statement-errors
@@ -231,13 +269,13 @@ public class SinglePostRepository : IPostRepository
     }
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
     {
-         ObservationDTO observation = new ObservationDTO 
+        ObservationDTO observation = new ObservationDTO
         {
             AuthorName = author,
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
-        }; 
-        return Task.FromResult(new List<ObservationDTO>{observation});
+        };
+        return Task.FromResult(new List<ObservationDTO> { observation });
     }
     public Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
@@ -247,7 +285,7 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    
+
     public Observation ReadObservationWithID(int id)
     {
         return null;
@@ -256,12 +294,12 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
+    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
-         throw new NotImplementedException();
+        throw new NotImplementedException();
     }
 
-    public int GetMaxPostId() { return 0;}
+    public int GetMaxPostId() { return 0; }
     public Task<int> AddPost(Observation observation)
     {
         throw new NotImplementedException();
@@ -270,22 +308,60 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
-    public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
-    public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
-    public int GetMaxAuthorId() { return 0;}
-    
-    public Task<int> AddAuthor(Author author, int authorId){return null;}
-     public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null; }
-    
-    public Task<int> AddFavorites(Author author, int id) { return null;}
-    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
+    public Task<Boolean> DoesThisAuthorExist(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> GetAuthorIdFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<Author> GetAuthorFromDatabase(string name, string email)
+    {
+        throw new NotImplementedException();
+    }
+    public int GetMaxAuthorId() { return 0; }
 
-     public Task<List<TaxonDTO>> GetAllTaxons (){return null;}
+    public Task<int> AddAuthor(Author author, int authorId)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddComments(Comment comment)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddProposals(Proposal proposal)
+    {
+        throw new NotImplementedException();
+    }
 
-    public Taxon ReadTaxFromVernacularName(string VernacularName){return null;}
-    public Taxon ReadTaxFromDWCName(string TaxonDWC){return null;}
+    public Task<int> AddFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<TaxonDTO>> GetAllTaxons()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Taxon ReadTaxFromVernacularName(string VernacularName)
+    {
+        throw new NotImplementedException();
+    }
+    public Taxon ReadTaxFromDWCName(string TaxonDWC)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> RemoveFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 
@@ -301,16 +377,16 @@ public class FakePostRepository : IPostRepository
     public async Task<List<ObservationDTO>> ReadPosts(int page)
     {
         int numberOfObs = 32;
-        
+
         // Define the query - with our setup, EF Core translates this to an SQLite query in the background
         var query = _context.Observations
             .Include(obs => obs.Author)
             .OrderByDescending(observation => observation.TimeStamp)
-            .Skip((page-1) * numberOfObs).Take(numberOfObs);
-        
+            .Skip((page - 1) * numberOfObs).Take(numberOfObs);
+
         // Execute the query and store the results
         var result = await query.ToListAsync();
-       
+
         return GetObservationDTO(result);
     }
     private List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
@@ -335,7 +411,7 @@ public class FakePostRepository : IPostRepository
     }
     public Observation ReadObservationWithID(int id)
     {
-        return null;
+        throw new NotImplementedException();
     }
     public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
@@ -346,36 +422,86 @@ public class FakePostRepository : IPostRepository
         throw new NotImplementedException();
     }
     //The following are simply not written yet:
-    public async Task<List<ProposalDTO>> ReadProposalsWithID(int p){ return null;}
-    
-    public async Task<List<ObservationDTO>> ReadPostWithID(int p) {return null;}
-    
-    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int p){return null;}
-    
-    public async Task<List<CommentDTO>> ReadCommentsWithID(int p){return null;}
-
-    public int GetMaxPostId() { return 0;}
-    public Task<int> AddPost (Observation obs)
+    public async Task<List<ProposalDTO>> ReadProposalsWithID(int p)
     {
         throw new NotImplementedException();
     }
-    public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
-    public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
-    
-    public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
 
-    public int GetMaxAuthorId() { return 0;}
-    
-    
-    public Task<int> AddAuthor(Author author, int authorId){return null;}
-     public Task<int> AddComments(Comment comment) { return null;}
-    public Task<int> AddProposals(Proposal proposal) { return null;}
-    public Task<int> AddFavorites(Author author, int id) { return null;}
+    public async Task<List<ObservationDTO>> ReadPostWithID(int p)
+    {
+        throw new NotImplementedException();
+    }
 
-    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
+    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int p)
+    {
+        throw new NotImplementedException();
+    }
 
-     public Task<List<TaxonDTO>> GetAllTaxons (){return null;}
+    public async Task<List<CommentDTO>> ReadCommentsWithID(int p)
+    {
+        throw new NotImplementedException();
+    }
 
-    public Taxon ReadTaxFromVernacularName(string VernacularName){return null;}
-    public Taxon ReadTaxFromDWCName(string TaxonDWC){return null;}
+    public int GetMaxPostId() { return 0; }
+    public Task<int> AddPost(Observation obs)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<Boolean> DoesThisAuthorExist(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> GetAuthorIdFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Author> GetAuthorFromDatabase(string name, string email)
+    {
+        throw new NotImplementedException();
+    }
+
+    public int GetMaxAuthorId() { return 0; }
+
+
+    public Task<int> AddAuthor(Author author, int authorId)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddComments(Comment comment)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddProposals(Proposal proposal)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<int> AddFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<List<TaxonDTO>> GetAllTaxons()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Taxon ReadTaxFromVernacularName(string VernacularName)
+    {
+        throw new NotImplementedException();
+    }
+    public Taxon ReadTaxFromDWCName(string TaxonDWC)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<int> RemoveFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
 }

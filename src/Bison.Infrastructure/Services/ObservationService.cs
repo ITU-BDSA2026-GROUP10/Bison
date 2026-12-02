@@ -26,8 +26,8 @@ public interface IObservationService
 
     public Task AddProposalPost(Author author, string? text, int obId, string taxonName);
     public Task<Author> SetAuthor(string name, string email);
-
     public Task AddFavorites(Author author, int id);
+    public Task RemoveFavorites(Author author, int id);
     public Task<Author> GetAuthor(string name, string email);
 }
 
@@ -237,6 +237,12 @@ public class ObservationService : IObservationService
     {
         await postRepository.AddFavorites(author, id);
     }
+
+    public async Task RemoveFavorites(Author author, int id)
+    {
+        await postRepository.RemoveFavorites(author, id);
+    }
+
     public async Task<Author> SetAuthor(string name, string email)
     {
         Author author = new Author{Name = name, Email = email};
