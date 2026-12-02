@@ -150,6 +150,11 @@ public class EmptyPostRepository : IPostRepository
     public Task<int> AddFavorites(Author author, int id) { return null; }
 
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
+
+    public async Task<List<ObservationDTO>> ReadPosts()
+    {
+        throw new NotImplementedException();
+    }
 }
 
 public class SinglePostRepository : IPostRepository
