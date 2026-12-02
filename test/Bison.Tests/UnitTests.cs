@@ -129,9 +129,11 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-     public async Task<List<ObservationDTO>> ReadPosts()
+    public Task<List<ObservationDTO>> ReadPosts(int page) 
     {
-        throw new NotImplementedException();
+        //https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task.fromresult?view=net-10.0
+        //This line returns an already completed task containing an empty list 
+        return Task.FromResult(new List<ObservationDTO>());
     }
 
     public int GetMaxPostId() { return 0;}
