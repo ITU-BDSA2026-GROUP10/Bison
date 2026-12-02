@@ -6,7 +6,7 @@ name: Build and deploy ASP.Net Core app to Azure Web App - bdsagroup10bison2026
 on:
   push:
     branches:
-      - 'main'
+      - 'beforeDeployment'
   workflow_dispatch:
 
 jobs:
