@@ -14,18 +14,18 @@
     string @email = routeName.ToString();
     string[] parts = email.Split('@');
     string @name = parts[0];
-<div>
-    <h2> About Me </h2>
-</div>
-<div>
-    <hr />
-    <h3> Personal Information </h3>
+    <div>
+        <h2> About Me </h2>
+    </div>
+    <div>
+        <hr>
+        <h3> Personal Information </h3>
         <p> <b>Name: </b> @name </p>
         <p> <b>Email: </b> @email </p>
-</div>
-<div>
-    <hr />
-    <h3> My Observations </h3>
+    </div>
+    <div>
+        <hr>
+        <h3> My Observations </h3>
         @if (Model.Observations != null && Model.Observations.Any())
         {
             <ul id="messagelist" class="observations">
@@ -33,22 +33,23 @@
                 </ul>
     
             }
-    else
+            else
             {
                 <em>There are no observations so far.</em>
             }
-</div>
-<div>
-    <hr />
-    <h3> My Comments </h3>
-</div>
-<div>
-    <hr />
-    <h3> My Proposals </h3>
-</div>
-    <div>@{
-        ViewData["ObservationCount"] = Model.Observations.Count;
-    }
-    <partial name="_PaginationPartial" model="Model.CurrentPage" />
-</div>
+        </div>
+        <div>
+            <hr>
+            <h3> My Comments </h3>
+
+        </div>
+        <div>
+            <hr>
+            <h3> My Proposals </h3>
+        </div>
+        <div>@{
+            ViewData["ObservationCount"] = Model.Observations.Count;
+        }
+        <partial name="_PaginationPartial" model="Model.CurrentPage" />
+    </div>
 }
