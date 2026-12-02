@@ -1,5 +1,5 @@
 @page "/about/{author}"
-@model Bison.Web.Pages.MyFavoritesModel
+@model Bison.Web.Pages.AboutMeModel
 @using Microsoft.AspNetCore.Identity
 @using Bison.Core.Models
 @inject SignInManager<ApplicationUser> SignInManager
@@ -26,6 +26,17 @@
 <div>
     <hr />
     <h3> My Observations </h3>
+        @if (Model.Observations != null && Model.Observations.Any())
+        {
+            <ul id="messagelist" class="observations">
+                <partial name="_posts.cshtml">
+                </ul>
+    
+            }
+    else
+            {
+                <em>There are no observations so far.</em>
+            }
 </div>
 <div>
     <hr />
