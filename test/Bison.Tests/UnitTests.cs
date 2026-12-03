@@ -61,7 +61,7 @@ public class UnitTests
         //Arrange 
         EmptyPostRepository repository = new EmptyPostRepository();
         ObservationService service = new ObservationService(repository);
-        String author = "Raamin";
+        string author = "Raamin";
 
         //Act
         var result = await service.GetObservationsFromAuthor(author, 1);
@@ -77,7 +77,7 @@ public class UnitTests
         //Arrange 
         SinglePostRepository repository = new SinglePostRepository();
         ObservationService service = new ObservationService(repository);
-        String author = "Raamin";
+        string author = "Raamin";
 
         //Act
         var result = await service.GetObservationsFromAuthor(author, 1);
@@ -98,26 +98,22 @@ public class UnitTests
         SinglePostRepository repository = new SinglePostRepository();
         ObservationService service = new ObservationService(repository);
 
-
         //Act
         var result = await service.GetObservations(1);
         var observation = result[0];
 
-
         //Assert
-        Assert.Equal(1, result.Count);
+        Assert.Single(result);
         Assert.Equal("Raamin", observation.Author);
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
     }
 
-
-
-    [Fact]
+    /*[Fact]
     public async Task MessageRepositoryUnitTest1()
     {
         // Arrange
-        /*using var connection = new SqliteConnection("Filename=:memory:");
+        using var connection = new SqliteConnection("Filename=:memory:");
         await connection.OpenAsync();
         BisonDBContext _context;
         var builder = _context.UseSqlite(connection);
@@ -125,17 +121,95 @@ public class UnitTests
         await context.Database.EnsureCreatedAsync(); // Applies the schema to the database
         IPostRepository repository = new FakePostRepository(context);
         IObservationService service = new ObservationService(repository);
-        int nr = 4;*/
-
+        int nr = 4;
 
         // Act
-        //var result = repository.ReadPosts(nr);
-        //var task = service.GetObservations(nr);
+        var result = repository.ReadPosts(nr);
+        var task = service.GetObservations(nr);
 
         //Assert
-        //Assert.NotNull(result);
+        Assert.NotNull(result);
+    }*/
 
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
+    {
+        //Arrange
+        var TestObservationDTO = new ObservationDTO(){PostID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
+        var ObservationDTOList = new List<ObservationDTO> { TestObservationDTO };
 
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(ObservationDTOList);
+        
+        //Assert
+        Assert.Equal(ObservationDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < ObservationDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = ObservationDTOList[i];
+            Assert.Equal(DTO.PostID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Observation), ObservationViewModel.type);
+            Assert.Equal(DTO.License, ObservationViewModel.License);
+            Assert.Null(ObservationViewModel.taxon);
+        }
+    }
+
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromCommentDTO()
+    {
+        //Arrange
+        var TestCommentDTO = new CommentDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
+        var CommentDTOList = new List<CommentDTO>{ TestCommentDTO };
+
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(CommentDTOList);
+        
+        //Assert
+        Assert.Equal(CommentDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < CommentDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = CommentDTOList[i];
+            Assert.Equal(DTO.ObservationID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Comment), ObservationViewModel.type);
+            Assert.Null(ObservationViewModel.License);
+            Assert.Null(ObservationViewModel.taxon);
+        }
+    }
+
+    [Fact]
+    public void GetObservationViewModelsConvertCorrectlyFromProposalDTO()
+    {
+        //Arrange
+        var TestProposalDTO = new ProposalDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
+        var ProposalDTOList = new List<ProposalDTO>{ TestProposalDTO };
+
+        //Act
+        var ObservationService = new ObservationService(null);
+        var ObservationViewModels = ObservationService.GetObservationViewModels(ProposalDTOList);
+        
+        //Assert
+        Assert.Equal(ProposalDTOList.Count(), ObservationViewModels.Count());
+        for(int i = 0; i < ProposalDTOList.Count(); i++)
+        {
+            var ObservationViewModel = ObservationViewModels[i];
+            var DTO = ProposalDTOList[i];
+            Assert.Equal(DTO.ObservationID, ObservationViewModel.PostId);
+            Assert.Equal(DTO.AuthorName, ObservationViewModel.Author);
+            Assert.Equal(DTO.Text, ObservationViewModel.Message);
+            Assert.Equal(DTO.TimeStamp, ObservationViewModel.Timestamp);
+            Assert.Equal(typeof(Proposal), ObservationViewModel.type);
+            Assert.Null(ObservationViewModel.License);
+            Assert.Equal(DTO.Taxon, ObservationViewModel.taxon);
+        }
     }
 }
 
