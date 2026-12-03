@@ -12,6 +12,8 @@ public class ObIdModel : PageModel
     private readonly IObservationService _service;
     private readonly ITaxonService _taxonService;
     public List<ObservationViewModel> Observations { get; set; }
+    public List<ObservationViewModel> Comments { get; set; }
+    public List<ObservationViewModel> Proposals { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
 
     public int CurrentPage { get; set; }
@@ -41,9 +43,6 @@ public class ObIdModel : PageModel
 
     public async Task<ActionResult> OnPostProposal([FromForm] string proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
-        Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my taxon id is: " + taxonId);
-        Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my obid is: " + id);
-        //Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my proposal is: " + proposal);
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database
         //start by making a observation and then call repos method addPost()
@@ -71,6 +70,8 @@ public class ObIdModel : PageModel
         CurrentPage = ObservationService.ValidPageNumber(page);
         Observations = await _service.GetObservationFromID(id, page);
         Taxons = await _taxonService.GetAllTaxons();
+        Comments = await _service.GetCommentsFromObID(id, page);
+        Proposals = await _service.GetProposalsFromObID(id, page);
         return Page();
         //return RedirectToPage("/ObId", new { id = id });
     }
