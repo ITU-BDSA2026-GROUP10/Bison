@@ -13,6 +13,7 @@ public interface IPostService
     public int AddObservationPostWithPicture(Author author, string text, string license);
     public Task<Author> SetAuthor(string name, string email);
     public Task AddFavorites(Author author, int id);
+    public Task RemoveFavorites(Author author, int id);
     public Task<Author> GetAuthor(string name, string email);
 }
 
@@ -103,6 +104,11 @@ public class PostService : IPostService
     public async Task AddFavorites(Author author, int id)
     {
         await postRepository.AddFavorites(author, id);
+    }
+
+    public async Task RemoveFavorites(Author author, int id)
+    {
+        await postRepository.RemoveFavorites(author, id);
     }
 
     public async Task<Author> GetAuthor(string name, string email)

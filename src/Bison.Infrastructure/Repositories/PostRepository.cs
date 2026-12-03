@@ -17,7 +17,7 @@ public interface IPostRepository
     public int GetMaxAuthorId();
 
     public Task <int> AddFavorites(Author author, int id);
-
+    public Task<int> RemoveFavorites(Author author, int id);
     public Task<int> AddAuthor(Author author, int authorId);
 
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
@@ -120,6 +120,16 @@ public class PostRepositoryClass : IPostRepository
         if (!author.FavoritePosts.Contains(id))
         {
             author.FavoritePosts.Add(id);
+            await _context.SaveChangesAsync();
+            return id;
+        }
+       return id;
+    }
+
+    public async Task<int> RemoveFavorites(Author author, int id){
+        if (author.FavoritePosts.Contains(id))
+        {
+            author.FavoritePosts.Remove(id);
             await _context.SaveChangesAsync();
             return id;
         }

@@ -1,4 +1,10 @@
 @using Bison.Core.Models
+@using Bison.Web.Pages
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.Razor.Language.Intermediate
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -8,6 +14,7 @@
     <body>
         @foreach (var obs in Model.Observations)
             {
+                
                 <li>
                     <div>
                     <p>
@@ -26,9 +33,9 @@
                             {
                                 <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
                                     <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
-                                    <button>Save</button>
+                                    <button type="toggle">Save</button>
                                 </form>
-                            }
+                            } 
                             @if(obs.License != "" && obs.License !="---" && obs.License != null)
                             {
                                 <small>License: @obs.License</small>
