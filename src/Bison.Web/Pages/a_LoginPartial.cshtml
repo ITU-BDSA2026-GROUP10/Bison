@@ -9,7 +9,13 @@
     {
         <li class="nav-item">
             <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
-                Hello @User.Identity.Name!</a>
+            @{
+                string @email = User.Identity.Name;
+                var parts = email.Split('@');
+                string @name = parts[0];
+        
+            }
+                Hello @name!</a>
         </li>
 }
     else

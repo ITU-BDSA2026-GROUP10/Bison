@@ -28,7 +28,11 @@ public class ObIdModel : PageModel
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+        
+            var auth = await _service.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
             await _service.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
@@ -49,7 +53,11 @@ public class ObIdModel : PageModel
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+        
+            var auth = await _service.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
             await _service.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to

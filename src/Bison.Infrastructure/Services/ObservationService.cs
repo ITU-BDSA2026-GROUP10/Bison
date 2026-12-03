@@ -21,9 +21,7 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
     public int AddObservationPost(Author author, string text);
     public int AddObservationPostWithPicture(Author author, string text, string license);
-
     public Task AddCommentPost(Author author, string text, int obID);
-
     public Task AddProposalPost(Author author, string? text, int obId, string taxonName);
     public Task<Author> SetAuthor(string name, string email);
     public Task AddFavorites(Author author, int id);
