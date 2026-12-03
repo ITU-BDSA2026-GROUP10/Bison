@@ -103,7 +103,7 @@ public class UnitTests
         var observation = result[0];
 
         //Assert
-        Assert.Equal(1, result.Count);
+        Assert.Single(result);
         Assert.Equal("Raamin", observation.Author);
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
