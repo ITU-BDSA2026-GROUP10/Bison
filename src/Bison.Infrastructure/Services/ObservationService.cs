@@ -15,9 +15,10 @@ public interface IObservationService
 
     public Task<List<ObservationViewModel>> ReadCommentsWithID(int obID, int page);
     public Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page);
+    public Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page);
+    public Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetObservationFromID(int id, int page);
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
-    
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
     public int AddObservationPost(Author author, string text);
     public int AddObservationPostWithPicture(Author author, string text, string license);
@@ -77,19 +78,22 @@ public class ObservationService : IObservationService
     public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
     {
         // filter by the provided author name
-
-       page = ValidPageNumber(page);
-
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
+        page = ValidPageNumber(page);
         var observationDTOs = await postRepository.ReadPostsByAuthor(author, page);
-
-        /*foreach (var DTO in observationDTOs)
-        {
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp, DTO.PostID, typeof(Observation), DTO.License));
-        }
-
-        return observations;*/
         return GetObservationViewModels(observationDTOs);
+    }
+
+    public async Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page)
+    {
+        page = ValidPageNumber(page);
+        var commentDTOs = await postRepository.ReadCommentsByAuthor(author, page);
+        return GetObservationViewModels(commentDTOs);
+    }
+    public async Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page)
+    {
+        page = ValidPageNumber(page);
+        var proposalDTOs = await postRepository.ReadProposalsByAuthor(author, page);
+        return GetObservationViewModels(proposalDTOs);
     }
 
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)

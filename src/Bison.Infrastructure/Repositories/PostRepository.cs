@@ -11,6 +11,8 @@ public interface IPostRepository
 {
     public Task<List<CommentDTO>> ReadCommentsWithID(int ID);
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page);
+    public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page);
+    public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadPosts(int page);
     public Task<List<ObservationDTO>> ReadPostWithID(int ID);
     public Observation ReadObservationWithID(int ID);
@@ -68,7 +70,7 @@ public class PostRepositoryClass : IPostRepository
         int numberOfObs = 32;
 
         var query = _context.Observations
-            .Include(observation => observation.Author) //maybe this needs to be changed idk
+            .Include(observation => observation.Author)
             .Where(observation => observation.Author.Name == author)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
@@ -76,6 +78,37 @@ public class PostRepositoryClass : IPostRepository
         var result = await query.ToListAsync();
 
         return GetObservationDTO(result);
+    }
+
+    public async Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Comments
+            .Include(comment => comment.Author)
+            .Where(comment => comment.Author.Name == author)
+            .OrderByDescending(comment => comment.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetCommentDTOs(result);
+    }
+
+    public async Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Author.Name == author)
+            .OrderByDescending(proposal => proposal.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetProposalDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
@@ -102,10 +135,9 @@ public class PostRepositoryClass : IPostRepository
 
     public async Task<List<CommentDTO>> ReadCommentsWithID(int ID)
     {
-    
         var commentQuery = _context.Comments
-        .Include(comment => comment.Author)
-        .Where(comment => comment.Observation.PostId == ID);
+            .Include(comment => comment.Author)
+            .Where(comment => comment.Observation.PostId == ID);
 
         var result = await commentQuery.ToListAsync();
 
@@ -115,9 +147,9 @@ public class PostRepositoryClass : IPostRepository
     public async Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
     {
         var proposalQuery = _context.Proposals
-        .Include(proposal => proposal.Author)
-        .Include(proposal => proposal.Taxon)
-        .Where(proposal => proposal.Observation.PostId == ID);
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Observation.PostId == ID);
         var result = await proposalQuery.ToListAsync();
 
         return GetProposalDTOs(result);
