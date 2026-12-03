@@ -15,14 +15,14 @@ namespace Bison.Tests;
     the sut is observationservice.
     */
 
-public class IntegrationTestsBasic : IClassFixture<WebApplicationFactory<Program>>
+public class IntegrationTestsBasic : IClassFixture<CustomWebApplicationFactory<Program>>
 {
     //See: https://github.com/dotnet/AspNetCore.Docs.Samples/blob/main/test/integration-tests/10.x/IntegrationTestsSample/tests/RazorPagesProject.Tests/IntegrationTests/BasicTests.cs
     //From: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0&pivots=xunit
 
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly CustomWebApplicationFactory<Program> _factory;
 
-    public IntegrationTestsBasic(WebApplicationFactory<Program> factory)
+    public IntegrationTestsBasic(CustomWebApplicationFactory<Program> factory)
     {
         _factory = factory;
     }
@@ -43,7 +43,7 @@ public class IntegrationTestsBasic : IClassFixture<WebApplicationFactory<Program
         // Assert
         response.EnsureSuccessStatusCode(); // Status Code 200-299
         Assert.Equal("text/html; charset=utf-8",
-            response.Content.Headers.ContentType.ToString());
+            response.Content.Headers.ContentType?.ToString());
     }
 }
 
@@ -69,8 +69,8 @@ public class ObservationServiceIntegrationTest : IClassFixture<WebApplicationFac
         ObservationService service = new ObservationService(repository);
         
         //Act
-        var result_One = await service.GetObservations(1);
-        var result_Zero = await service.GetObservations(0);
+        var result_One = await service.GetObservations(one);
+        var result_Zero = await service.GetObservations(zero);
         
         //Assert
         Assert.Equal(result_One, result_Zero);
