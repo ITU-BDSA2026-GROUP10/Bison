@@ -15,20 +15,16 @@ public class SingleObservationRepository : IObservationRepository
     // new BisonDBContext(Configuration.ConnectionStrings["FakeRepoTest"].ConnectionString);
 
     public SingleObservationRepository(){ }
-    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { return null;}
+    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { 
+        ObservationDTO observation = new ObservationDTO
+        {
+            AuthorName = author,
+            Text = "I saw a penguin",
+            TimeStamp = "10/25/26 12:00:00",
+        };
+        return Task.FromResult(new List<ObservationDTO> { observation });
+    }
     public async Task<List<ObservationDTO>> ReadPosts(int page) {
-        /*int numberOfObs = 32;
-
-        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
-        var query = _context.Observations
-            .Include(obs => obs.Author)
-            .OrderByDescending(observation => observation.TimeStamp)
-            .Skip((page - 1) * numberOfObs).Take(numberOfObs);
-
-        // Execute the query and store the results
-        var result = await query.ToListAsync();
-
-        return GetObservationDTO(result);*/
         ObservationDTO observation = new ObservationDTO
         {
             AuthorName = "Raamin",
