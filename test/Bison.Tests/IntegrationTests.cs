@@ -7,6 +7,7 @@ using Bison.Infrastructure.Repositories;
 using System.Net;
 using Bison.Core.Models;
 using System.Net.Http.Json;
+using Bison.Tests.MocksAndStubs;
 using Microsoft.AspNetCore.Authorization;
 
 namespace Bison.Tests;
@@ -67,7 +68,7 @@ public class ObservationServiceIntegrationTest : IClassFixture<CustomWebApplicat
     {
         //Arrange
         IPostRepository repository = new SinglePostRepository();
-        IObservationRepository observationRepository = new SignleObservationRepository();
+        IObservationRepository observationRepository = new SingleObservationRepository();
         PostService service = new PostService(repository);
         ObservationService observationService = new ObservationService(observationRepository, repository);
         
