@@ -49,7 +49,7 @@ public class SinglePostRepository : IPostRepository
 
     public Observation ReadObservationWithID(int id)
     {
-        return null;
+        throw new NotImplementedException();
     }
     public async Task<List<ObservationDTO>> ReadPosts()
     {
@@ -65,15 +65,27 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<Boolean> DoesThisAuthorExist (Author author) { return null;}
-    public Task<int> GetAuthorIdFromAuthor (Author author) { return null;}
-    public Task <Author> GetAuthorFromDatabase(string name, string email) {return null;}
+    public Task<Boolean> DoesThisAuthorExist (Author author) { 
+        throw new NotImplementedException();
+    }
+    public Task<int> GetAuthorIdFromAuthor (Author author) { 
+        throw new NotImplementedException();
+    }
+    public Task <Author> GetAuthorFromDatabase(string name, string email) {
+        throw new NotImplementedException();
+    }
     public int GetMaxAuthorId() { return 0;}
     
-    public Task<int> AddAuthor(Author author, int authorId){return null;}
-    public Task<int> AddFavorites(Author author, int id) { return null;}
+    public Task<int> AddAuthor(Author author, int authorId){
+        throw new NotImplementedException();
+    }
+    public Task<int> AddFavorites(Author author, int id) { 
+        throw new NotImplementedException();
+    }
     public Task<int> RemoveFavorites(Author author, int id){
         throw new NotImplementedException();
     }
-    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {return null;}
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {
+        throw new NotImplementedException();
+    }
 }

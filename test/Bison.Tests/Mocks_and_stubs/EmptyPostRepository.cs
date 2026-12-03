@@ -29,7 +29,7 @@ public class EmptyPostRepository : IPostRepository
 
     public Observation ReadObservationWithID(int id)
     {
-        return null;
+        throw new NotImplementedException();
     }
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
     {

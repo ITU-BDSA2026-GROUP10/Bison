@@ -33,8 +33,14 @@ public class SingleObservationRepository : IObservationRepository
         };
         return await Task.FromResult(new List<ObservationDTO> { observation });
     }
-    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) {return null;}
-    public Task<List<ObservationDTO>> ReadPostWithID(int ID) {return null;}
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<ObservationDTO>> ReadPostWithID(int ID)
+    {
+        throw new NotImplementedException();
+    }
     
     public Taxon ReadTaxonWithID(int id)
     {
