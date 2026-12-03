@@ -41,7 +41,7 @@ public class ObIdModel : PageModel
         }
     }
 
-    public async Task<ActionResult> OnPostProposal([FromForm] string proposal, [FromQuery] int id, [FromForm] string taxonId)
+    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database

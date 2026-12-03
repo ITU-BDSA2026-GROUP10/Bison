@@ -21,9 +21,16 @@
                         <strong>
                             <a href="/obs/@proposal.Author">@proposal.Author</a>
                         </strong>
-                        I think this is a @proposal.taxon
-                        @proposal.Message
+                        @if(proposal.Message == null)
+                        {
+                            <p>I think this is a @proposal.taxon</p>
+                        }
+                        else
+                        {
+                            @proposal.Message
+                        }
                         <small>&mdash; @proposal.Timestamp</small>
+                        <small><a href="/filter?id=@proposal.taxon">@proposal.taxon</a></small>
                     </p>
                     </div>
                 </li>
