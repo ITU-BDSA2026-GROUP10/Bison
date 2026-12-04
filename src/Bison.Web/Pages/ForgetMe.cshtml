@@ -20,10 +20,10 @@
     </div>
     <div>
     <p> Would you like to make all your posts anonymous?</p>
-        <form asp-page="AboutMe" method="forget" asp-page-handler="ForgetAuthor">
+        <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAuthor">
             <button>Yes, keep my posts</button>
         </form>
-        <form asp-page="AboutMe" method="forget" asp-page-handler="ForgetAll">
+        <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAll">
             <button >No, delete my posts</button>
         </form>
     </div>
