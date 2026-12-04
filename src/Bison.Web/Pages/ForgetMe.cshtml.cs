@@ -33,7 +33,12 @@ public class ForgetMeModel : PageModel
         _proposalService = proposalService;
     }
 
-   
+   /// <summary>
+   /// Sets the relevant posts field isDeleted to true.
+   /// </summary>
+   /// <param name="author">this person</param>
+   /// <param name="page">the page number for pagination</param>
+   /// <returns>new page</returns>
     public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
@@ -44,8 +49,7 @@ public class ForgetMeModel : PageModel
             await _commentService.DeleteCommentsByAuthor(auth.Name, page);
             await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
             await _postService.DeleteAuthor(auth);
-            Console.WriteLine("***********************************************You are deleting a user");
-            //HERE we assign every relevant value to be true for bool isDeleted and in other pages we check that something isnt true for that same bool
+            //SignInManager.SignOutAsync(User);
             return RedirectToPage("Public");
         }
         else

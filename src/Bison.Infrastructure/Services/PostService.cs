@@ -62,6 +62,10 @@ public class PostService : IPostService
         foreach(var DTO in observationDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
+            if (DTO == null)
+            {
+                continue;
+            }
             ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
         }
         return ObservationViewModels;
@@ -73,6 +77,10 @@ public class PostService : IPostService
         foreach(var DTO in commentDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
+            if (DTO == null)
+            {
+                continue;
+            }
             ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Comment), null, null));
         }
         return ObservationViewModels;
@@ -84,6 +92,10 @@ public class PostService : IPostService
         foreach (var DTO in commentDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
+            if (DTO == null)
+            {
+                continue;
+            }
             ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Proposal), null, DTO.Taxon));
         }
         return ObservationViewModels;

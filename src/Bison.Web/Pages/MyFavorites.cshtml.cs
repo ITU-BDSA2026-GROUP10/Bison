@@ -12,7 +12,6 @@ public class MyFavoritesModel : PageModel
 {
     private readonly IObservationService _observationService;
     private readonly IPostService _postService;
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
     public int CurrentPage { get; set; }
