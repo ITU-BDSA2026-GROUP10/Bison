@@ -33,7 +33,7 @@ public class FakePostRepository : IPostRepository
 
         return GetObservationDTO(result);
     }
-    private List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
@@ -48,6 +48,14 @@ public class FakePostRepository : IPostRepository
             });
         }
         return posts;
+    }
+    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    {
+        throw new NotImplementedException();
+    }
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    {
+        throw new NotImplementedException();
     }
     public async Task<List<ObservationDTO>> ReadPosts()
     {

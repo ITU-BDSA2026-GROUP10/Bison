@@ -36,6 +36,9 @@ public class IntegrationTestsBasic : IClassFixture<CustomWebApplicationFactory<P
     [InlineData("/obs")]
     [InlineData("/ob?id=3")]
     [InlineData("/obs?page=1")]
+    [InlineData("/obs/Nathan%20Sirmon")]
+    [InlineData("/obs/Nathan%20Sirmon?page=2")]
+    [InlineData("/filter?id=MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea")]
     public async Task Get_EndpointsReturnSuccessAndCorrectContentType(string url)
     {
         // Arrange
@@ -132,13 +135,14 @@ public class UserTests : IClassFixture<CustomWebApplicationFactory<Program>>
         // act
         var response = await _client.PostAsJsonAsync("/obs",observation);
 
-
         // assert
         Assert.NotEqual(HttpStatusCode.OK, response.StatusCode);
     }
 
-    [Fact]
-    public async Task UsersNotLoggedInHaveLogInButton ()
+    [Theory]
+    [InlineData("Register")]
+    [InlineData("Login")]
+    public async Task UsersNotLoggedInHaveLogInButton (string LoginElement)
     {
         // act
         var response = await _client.GetAsync("/");
@@ -146,11 +150,11 @@ public class UserTests : IClassFixture<CustomWebApplicationFactory<Program>>
         // assert
         response.EnsureSuccessStatusCode();
         var element = await response.Content.ReadAsStringAsync();
-        Assert.Contains("Register",element);
-        Assert.Contains("Login",element);
+
+        Assert.Contains(LoginElement,element);
     }
 
-    [Fact]
+    /*[Fact]
     public async Task UsersNotLoggedInCannotLogOut ()
     {
         // act
@@ -160,6 +164,23 @@ public class UserTests : IClassFixture<CustomWebApplicationFactory<Program>>
         response.EnsureSuccessStatusCode();
         var element = await response.Content.ReadAsStringAsync();
         Assert.DoesNotContain("Logout",element);
+    }*/
+
+    [Theory]
+    [InlineData("Logout")]
+    [InlineData("About Me")]
+    [InlineData("My Favorites")]
+    [InlineData("Save")]
+    [InlineData("My Observations")]
+    public async Task UsersNotLoggedInCannotClickUnaccessableStuff (string UnaccessableStuff)
+    {
+        // act
+        var response = await _client.GetAsync("/");
+
+        // assert
+        response.EnsureSuccessStatusCode();
+        var element = await response.Content.ReadAsStringAsync();
+        Assert.DoesNotContain(UnaccessableStuff,element);
     }
 }
 

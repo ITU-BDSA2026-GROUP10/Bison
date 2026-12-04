@@ -28,7 +28,6 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
         comment.Observation.Comments?.Add(comment);
         await _context.Posts.AddAsync(comment);
         await _context.Comments.AddAsync(comment);
-        // _context.Add(comment);
         await _context.SaveChangesAsync();
         return comment.PostId;
     } 
