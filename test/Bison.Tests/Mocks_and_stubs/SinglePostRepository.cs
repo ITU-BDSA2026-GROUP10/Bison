@@ -88,7 +88,7 @@ public class SinglePostRepository : IPostRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {
         throw new NotImplementedException();
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         throw new NotImplementedException();
     }

@@ -20,7 +20,7 @@ public interface IPostRepository
 
     public Task<List<ObservationDTO>> ReadPosts();
 
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult);
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
     public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);
 }
@@ -104,7 +104,7 @@ public class PostRepositoryClass : IPostRepository
         return author.AuthorId;
     }
 
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
@@ -134,7 +134,7 @@ public class PostRepositoryClass : IPostRepository
         // Execute the query and store the results
         var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
@@ -155,6 +155,7 @@ public class PostRepositoryClass : IPostRepository
 
         return comments;
     }
+
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         var proposals = new List<ProposalDTO>();

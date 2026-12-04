@@ -31,9 +31,9 @@ public class FakePostRepository : IPostRepository
         // Execute the query and store the results
         var result = await query.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)

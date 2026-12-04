@@ -51,7 +51,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await query.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPosts(int page)
@@ -68,7 +68,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         // Execute the query and store the results
         var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
@@ -80,7 +80,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         .Where(observation => observation.Taxon.dwc_TaxonID == id);
         var result = await observationQuery.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
@@ -91,7 +91,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await observationQuery.ToListAsync();
         
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {

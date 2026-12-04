@@ -37,7 +37,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         // Execute the query and store the results
         var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
     public Taxon ReadTaxonWithID(int id)
     {

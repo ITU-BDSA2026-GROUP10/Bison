@@ -43,7 +43,7 @@ public class SingleObservationRepository : IObservationRepository
         .Where(observation => observation.Taxon.dwc_TaxonID == id);
         var result = await observationQuery.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
@@ -114,7 +114,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)

@@ -110,7 +110,7 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         throw new NotImplementedException();
     }
