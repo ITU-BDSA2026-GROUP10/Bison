@@ -320,6 +320,14 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+    public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int id)
+    {
+        throw new NotImplementedException();
+    }
 }
 
 public class SinglePostRepository : IPostRepository
@@ -433,6 +441,14 @@ public class SinglePostRepository : IPostRepository
     }
 
     public Task<int> RemoveFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int id)
     {
         throw new NotImplementedException();
     }
@@ -575,6 +591,14 @@ public class FakePostRepository : IPostRepository
     }
 
     public Task<int> RemoveFavorites(Author author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int id)
+    {
+        throw new NotImplementedException();
+    }
+    public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int id)
     {
         throw new NotImplementedException();
     }
