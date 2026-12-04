@@ -80,4 +80,20 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
 
         return GetProposalDTOs(result);
     }
+    public async Task DeleteProposalsByAuthor(string author, int page)
+    {
+        var proposals = await ReadProposalsByAuthor(author, page);
+        
+        foreach (var proposal in proposals)
+        {
+            var proposalid = proposal.PostId;
+            var p = await _context.Posts.FindAsync(proposalid);
+            if (p is null) {
+                throw new Exception("Unable to find the proposal");
+            }
+            p.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
 }

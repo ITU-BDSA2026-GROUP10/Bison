@@ -39,7 +39,9 @@ public class ForgetMeModel : PageModel
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
             var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
-            await _postService.DeletePostsByAuthor(auth);
+            await _observationService.DeleteObservationsByAuthor(auth);
+            await _commentService.DeleteCommentsByAuthor(auth);
+            await _proposalService.DeleteProposalsByAuthor(auth);
             await _postService.DeleteAuthor(auth);
             Console.WriteLine("You are deleting a user");
             //HERE we assign every relevant value to be true for bool isDeleted and in other pages we check that something isnt true for that same bool

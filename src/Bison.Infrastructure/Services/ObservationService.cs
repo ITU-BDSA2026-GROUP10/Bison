@@ -20,6 +20,7 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
+    public Task DeleteObservationsByAuthor(string author, int page);
 }
 
 public class ObservationService : PostService, IObservationService
@@ -145,5 +146,9 @@ public class ObservationService : PostService, IObservationService
         }
         return observations;*/
         return GetObservationViewModels(observationDTOs);
+    }
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        await observationRepository.DeleteObservationsByAuthor(author, page);
     }
 }

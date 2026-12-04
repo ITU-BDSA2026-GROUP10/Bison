@@ -75,4 +75,21 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
 
         return GetCommentDTOs(result);
     }
+
+    public async Task DeleteCommentsByAuthor(string author, int page)
+    {
+        var comments = await ReadCommentsByAuthor(author, page);
+        
+        foreach (var comment in comments)
+        {
+            var commentid = comment.PostId;
+            var com = await _context.Posts.FindAsync(commentid);
+            if (com is null) {
+                throw new Exception("Unable to find the comment");
+            }
+            com.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
 }

@@ -169,4 +169,21 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         return obs;
     }
+
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        var observations = await ReadPostsByAuthor(author, page);
+        
+        foreach (var ob in observations)
+        {
+            var obid = ob.PostId;
+            var obs = await _context.Posts.FindAsync(obid);
+            if (obs is null) {
+                throw new Exception("Unable to find the observation");
+            }
+            obs.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
 }

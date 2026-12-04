@@ -10,6 +10,7 @@ public interface IProposalService
     public Task AddProposalPost(Author author, string? text, int obId, string taxonName);
     public Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page);
+    public Task DeleteProposalsByAuthor(string author, int page);
 }
 
 public class ProposalService : PostService, IProposalService
@@ -71,6 +72,11 @@ public class ProposalService : PostService, IProposalService
         }
         var proposalDTOs = await proposalRepository.ReadProposalsWithID(id);
         return GetObservationViewModels(proposalDTOs);
+    }
+
+    public async Task DeleteProposalsByAuthor(string author, int page)
+    {
+        await proposalRepository.DeleteProposalsByAuthor(author, page);
     }
 
 }

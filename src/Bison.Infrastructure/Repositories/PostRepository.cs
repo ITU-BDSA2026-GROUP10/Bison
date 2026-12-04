@@ -182,25 +182,6 @@ public class PostRepositoryClass : IPostRepository
         return proposals;
     }
 
-    public async Task DeletePostsByAuthor(Author author)
-    {
-        var proposals = new List<ProposalDTO>();
-        var comments = new List<CommentDTO>();
-        var observations = new List<ObservationDTO>();
-        
-        foreach (var post in author.Posts)
-        {
-            var postid = post.PostId;
-            var p = await _context.Posts.FindAsync (postid);
-            if (p is null) {
-                throw new Exception("Unable to find the post");
-            }
-            p.IsDeleted = true;
-        }
-
-        await _context.SaveChangesAsync();
-    }
-
     public async Task DeleteAuthor(Author author)
     {
         var authid = author.AuthorId;

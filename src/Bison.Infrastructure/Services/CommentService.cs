@@ -68,4 +68,9 @@ public class CommentService : PostService, ICommentService
         var commentDTOs = await commentRepository.ReadCommentsWithID(id);
         return GetObservationViewModels(commentDTOs); 
     }
+
+    public async Task DeleteCommentsByAuthor(string author, int page)
+    {
+        await commentRepository.DeleteCommentsByAuthor(author, page);
+    }
 }

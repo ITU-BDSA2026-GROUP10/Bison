@@ -90,11 +90,6 @@ public class PostService : IPostService
         return ObservationViewModels;
     }
 
-    public async Task DeletePostsByAuthor(Author author)
-    {
-        await postRepository.DeletePostsByAuthor(author);
-    }
-
     public async Task DeleteAuthor(Author author)
     {
         await postRepository.DeleteAuthor(author);
