@@ -158,5 +158,15 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         }
        return id;
     }
-    public Observation ReadObservationWithID(int ID) {return null;}
+    public Observation ReadObservationWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = observationQuery.ToList();
+        var obs = result.FirstOrDefault();
+
+        return obs;
+    }
 }
