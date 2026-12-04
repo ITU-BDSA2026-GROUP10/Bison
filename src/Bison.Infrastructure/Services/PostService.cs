@@ -10,6 +10,9 @@ public interface IPostService
     public int ValidPageNumber(int page);
     public Task<Author> SetAuthor(string name, string email);
     public Task<Author> GetAuthor(string name, string email);
+    public Task DeletePostsByAuthor(Author author);
+    public Task DeleteAuthor(Author author);
+
 }
 
 public class PostService : IPostService
@@ -76,14 +79,24 @@ public class PostService : IPostService
         return ObservationViewModels;
     }
 
-    public List<ObservationViewModel> GetObservationViewModels (List<ProposalDTO> commentDTOs)
+    public List<ObservationViewModel> GetObservationViewModels(List<ProposalDTO> commentDTOs)
     {
         var ObservationViewModels = new List<ObservationViewModel>();
-        foreach(var DTO in commentDTOs)
+        foreach (var DTO in commentDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
             ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Proposal), null, DTO.Taxon));
         }
         return ObservationViewModels;
+    }
+
+    public async Task DeletePostsByAuthor(Author author)
+    {
+        await postRepository.DeletePostsByAuthor(author);
+    }
+
+    public async Task DeleteAuthor(Author author)
+    {
+        await postRepository.DeleteAuthor(author);
     }
 }

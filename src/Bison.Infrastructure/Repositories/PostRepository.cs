@@ -4,6 +4,7 @@ using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 namespace Bison.Infrastructure.Repositories;
 
@@ -17,6 +18,8 @@ public interface IPostRepository
 
     public Task<int> AddAuthor(Author author, int authorId);
     public Task<List<ObservationDTO>> ReadPosts();
+    public Task DeletePostsByAuthor(Author author);
+    public Task DeleteAuthor(Author author);
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -155,14 +158,15 @@ public class PostRepositoryClass : IPostRepository
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         var proposals = new List<ProposalDTO>();
-        
+
         foreach (var proposal in queryResult)
-        { 
+        {
             string t;
             if (proposal.Taxon.VernacularName == null)
             {
                 t = proposal.Taxon.dwc_TaxonID;
-            } else
+            }
+            else
             {
                 t = proposal.Taxon.VernacularName;
             }
@@ -176,5 +180,35 @@ public class PostRepositoryClass : IPostRepository
         }
 
         return proposals;
+    }
+
+    public async Task DeletePostsByAuthor(Author author)
+    {
+        var proposals = new List<ProposalDTO>();
+        var comments = new List<CommentDTO>();
+        var observations = new List<ObservationDTO>();
+        
+        foreach (var post in author.Posts)
+        {
+            var postid = post.PostId;
+            var p = await _context.Posts.FindAsync (postid);
+            if (p is null) {
+                throw new Exception("Unable to find the post");
+            }
+            p.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task DeleteAuthor(Author author)
+    {
+        var authid = author.AuthorId;
+        var auth = await _context.Authors.FindAsync (authid);
+        if (auth is null) {
+            throw new Exception("Unable to find the author");
+        }
+        auth.IsDeleted = true;
+        await _context.SaveChangesAsync();
     }
 }
