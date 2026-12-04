@@ -115,7 +115,8 @@ public class PostRepositoryClass : IPostRepository
                 //make timestamp an int!
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon
+                Taxon = obs.Taxon,
+                IsDeleted = obs.IsDeleted
             });
         }
         return posts;
@@ -126,6 +127,7 @@ public class PostRepositoryClass : IPostRepository
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
+            .Where(obs => obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp);
         
         // Execute the query and store the results
@@ -147,7 +149,8 @@ public class PostRepositoryClass : IPostRepository
                 AuthorID = comment.AuthorId,
                 AuthorName = comment.Author.Name,
                 Text = comment.Text,
-                TimeStamp = comment.TimeStamp.ToString()
+                TimeStamp = comment.TimeStamp.ToString(),
+                IsDeleted = comment.IsDeleted
             });
         }
 
@@ -174,7 +177,8 @@ public class PostRepositoryClass : IPostRepository
                 AuthorName = proposal.Author.Name,
                 Text = proposal.Text,
                 Taxon = t,
-                TimeStamp = proposal.TimeStamp.ToString()
+                TimeStamp = proposal.TimeStamp.ToString(), 
+                IsDeleted = proposal.IsDeleted
             });
         }
 

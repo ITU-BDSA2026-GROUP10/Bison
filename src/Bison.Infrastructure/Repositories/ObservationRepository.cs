@@ -46,8 +46,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var query = _context.Observations
             .Include(observation => observation.Author) //maybe this needs to be changed idk
-            .Where(observation => observation.Author.Name == author
-             && observation.IsDeleted == false)
+            .Where(observation => observation.Author.Name == author && observation.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
