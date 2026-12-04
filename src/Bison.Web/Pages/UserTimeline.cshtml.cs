@@ -12,8 +12,8 @@ namespace Bison.Web.Pages;
 
 public class UserTimelineModel : PageModel
 {
-    private readonly IPostService postService;
-    private readonly IObservationService observationService;
+    private readonly IPostService _postService;
+    private readonly IObservationService _observationService;
     // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
@@ -29,8 +29,8 @@ public class UserTimelineModel : PageModel
 
     public UserTimelineModel(IPostService postService, IObservationService observationService)
     {
-        this.postService = postService;
-        this.observationService = observationService;
+        _postService = postService;
+        _observationService = observationService;
     }
     
     public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromRoute] string author)
@@ -45,17 +45,17 @@ public class UserTimelineModel : PageModel
         
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {   
-            var auth = await postService.GetAuthor(author, author); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(author, author); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             Console.WriteLine("Dette er min observation: " + Text);
             int id;
             if(Photo == null)
             {
-                id = postService.AddObservationPost(auth, Text);
+                id = _observationService.AddObservationPost(auth, Text);
             }
             if(Photo != null && Photo.Length > 0)
             {
-                id = postService.AddObservationPostWithPicture(auth, Text, License);
+                id = _observationService.AddObservationPostWithPicture(auth, Text, License);
                 Console.WriteLine("Photo length is greater than 0");
                 var path = Path.Combine("wwwroot/uploads", id.ToString());
                 path = path + ".png";
@@ -73,8 +73,8 @@ public class UserTimelineModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
-        CurrentPage = postService.ValidPageNumber(page);
-        Task <List<ObservationViewModel>> obsTask = observationService.GetObservationsFromAuthor(author,page);
+        CurrentPage = _postService.ValidPageNumber(page);
+        Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
         Observations = await obsTask;
         return Page();
     }

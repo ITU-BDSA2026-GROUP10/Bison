@@ -118,4 +118,14 @@ public class SingleObservationRepository : IObservationRepository
         }
         return posts;
     }
+
+    public Task<int> AddPost(Observation observation)
+    {
+        throw new NotImplementedException();
+    }
+    public Observation ReadObservationWithID(int id)
+    {
+        throw new NotImplementedException();
+    }
+    
 }

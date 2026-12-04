@@ -10,6 +10,8 @@ public interface IProposalRepository
     public Task<int> AddProposals(Proposal proposal);
     public Taxon ReadTaxFromDWCName(string TaxonDWC);
     public Taxon ReadTaxFromVernacularName(string VernacularName);
+    public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
+    public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
 }
 
 public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
@@ -52,5 +54,30 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var tax = result.FirstOrDefault();
         
         return tax;
+    }
+    public async Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Author.Name == author)
+            .OrderByDescending(proposal => proposal.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetProposalDTOs(result);
+    }
+     public async Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
+    {
+        var proposalQuery = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Observation.PostId == ID);
+        var result = await proposalQuery.ToListAsync();
+
+        return GetProposalDTOs(result);
     }
 }

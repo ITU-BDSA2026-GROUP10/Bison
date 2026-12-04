@@ -1,0 +1,42 @@
+@using Bison.Core.Models
+@using Bison.Web.Pages
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.Razor.Language.Intermediate
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Proposal page</title>
+    </head>
+    <body>
+        @foreach (var proposal in Model.Proposals)
+            {
+                
+                <li>
+                    <div>
+                    <p>
+                        <strong>
+                            <a href="/obs/@proposal.Author">@proposal.Author</a>
+                        </strong>
+                        @if(proposal.Message == null)
+                        {
+                            <p>I think this is a @proposal.taxon</p>
+                        }
+                        else
+                        {
+                            @proposal.Message
+                        }
+                        <small>&mdash; @proposal.Timestamp</small>
+                        <small><a href="/filter?id=@proposal.taxon">@proposal.taxon</a></small>
+                    </p>
+                    </div>
+                </li>
+            }
+    </body>
+</html>
+
+
+

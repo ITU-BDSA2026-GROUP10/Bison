@@ -10,20 +10,22 @@ namespace Bison.Infrastructure.Repositories;
 public interface IPostRepository
 {
     public int GetMaxPostId();
-    public Task<int> AddPost(Observation observation);
+    //public Task<int> AddPost(Observation observation);
     public Task<Author> GetAuthorFromDatabase(string name, string email);
     public Task<Boolean> DoesThisAuthorExist(Author author);
     public Task<int> GetAuthorIdFromAuthor(Author author);
     public int GetMaxAuthorId();
 
-    public Task <int> AddFavorites(Author author, int id);
-    public Task<int> RemoveFavorites(Author author, int id);
+    //public Task <int> AddFavorites(Author author, int id);
+    //public Task<int> RemoveFavorites(Author author, int id);
     public Task<int> AddAuthor(Author author, int authorId);
 
-    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
-    public Observation ReadObservationWithID(int ID);
-    public Task<List<CommentDTO>> ReadCommentsWithID(int ID);
-    public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
+    //public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
+    //public Observation ReadObservationWithID(int ID);
+    //public Task<List<CommentDTO>> ReadCommentsWithID(int ID);
+    //public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
+    //public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
+    //public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadPosts();
 }
 public class PostRepositoryClass : IPostRepository
@@ -42,7 +44,7 @@ public class PostRepositoryClass : IPostRepository
         return max;
     }
 
-    public async Task<int> AddPost (Observation obs)
+    /*public async Task<int> AddPost (Observation obs)
     {
         var auth = obs.Author;
         if (await DoesThisAuthorExist(auth))
@@ -53,7 +55,7 @@ public class PostRepositoryClass : IPostRepository
        //_context.Add(post);
         await _context.SaveChangesAsync();
         return obs.PostId;
-    } 
+    } */
 
     public async Task<Author> GetAuthorFromDatabase(string name, string email)
     {
@@ -111,7 +113,7 @@ public class PostRepositoryClass : IPostRepository
         return max;
     }
 
-    public async Task<int> AddFavorites(Author author, int id)
+    /*public async Task<int> AddFavorites(Author author, int id)
     {
         if(author.FavoritePosts == null)
         {
@@ -134,7 +136,7 @@ public class PostRepositoryClass : IPostRepository
             return id;
         }
        return id;
-    }
+    }*/
 
     public async Task<int> AddAuthor(Author author, int authorId)
     {
@@ -144,7 +146,7 @@ public class PostRepositoryClass : IPostRepository
         return author.AuthorId;
     }
 
-    public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    /*public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
     {
         List<ObservationDTO> observationDTOs = new List<ObservationDTO>();
         if (author.FavoritePosts == null)
@@ -161,7 +163,39 @@ public class PostRepositoryClass : IPostRepository
         return observationDTOs;
     }
 
-    public Observation ReadObservationWithID(int ID)
+    public Observation ReadObservationWithID(int ID) {return null;}*/
+    /*public async Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Comments
+            .Include(comment => comment.Author)
+            .Where(comment => comment.Author.Name == author)
+            .OrderByDescending(comment => comment.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetCommentDTOs(result);
+    }*/
+
+    /*public async Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Author.Name == author)
+            .OrderByDescending(proposal => proposal.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetProposalDTOs(result);
+    }*/
+
+    /*public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
@@ -171,9 +205,9 @@ public class PostRepositoryClass : IPostRepository
         var obs = result.FirstOrDefault();
         
         return obs;
-    }
+    }*/
 
-    public async Task<ObservationDTO> ReadOnePostWithID(int ID)
+    /*public async Task<ObservationDTO> ReadOnePostWithID(int ID)
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
@@ -182,9 +216,85 @@ public class PostRepositoryClass : IPostRepository
         var result = await observationQuery.ToListAsync();
         
         return GetObservationsFromId(result.FirstOrDefault());
+    }*/
+
+    /*public async Task<List<CommentDTO>> ReadCommentsWithID(int ID)
+    {
+        var commentQuery = _context.Comments
+            .Include(comment => comment.Author)
+            .Where(comment => comment.Observation.PostId == ID);
+
+        var result = await commentQuery.ToListAsync();
+
+        return GetCommentDTOs(result);
+    }*/
+
+    /*public async Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
+    {
+        var proposalQuery = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Observation.PostId == ID);
+        var result = await proposalQuery.ToListAsync();
+
+        return GetProposalDTOs(result);
+    }*/
+
+    /*public Taxon ReadTaxonWithID(int id)
+    {
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.TaxonId == id);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
     }
 
-    private ObservationDTO GetObservationsFromId(Observation obs)
+    public Taxon ReadTaxFromVernacularName(string VernacularName)
+    {
+
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.VernacularName == VernacularName);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }
+
+    public Taxon ReadTaxFromDWCName(string TaxonDWC)
+    {
+
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.dwc_TaxonID == TaxonDWC);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }*/
+    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    {
+        var posts = new List<ObservationDTO>();
+        foreach (var obs in queryResult)
+        {
+            posts.Add(new ObservationDTO
+            {
+                PostID = obs.PostId,
+                AuthorID = obs.Author.AuthorId,
+                AuthorName = obs.Author.Name,
+                Text = obs.Text,
+                //make timestamp an int!
+                License = obs.License,
+                TimeStamp = obs.TimeStamp.ToString(),
+                Taxon = obs.Taxon
+            });
+        }
+        return posts;
+    }
+
+    /*private ObservationDTO GetObservationsFromId(Observation obs)
     {
         var posts = new ObservationDTO
             {
@@ -197,8 +307,8 @@ public class PostRepositoryClass : IPostRepository
             };
         
         return posts;
-    }
-    public async Task<List<CommentDTO>> ReadCommentsWithID(int ID)
+    }*/
+    /*public async Task<List<CommentDTO>> ReadCommentsWithID(int ID)
     {
     
         var commentQuery = _context.Comments
@@ -218,7 +328,7 @@ public class PostRepositoryClass : IPostRepository
         var result = await proposalQuery.ToListAsync();
 
         return GetProposalDTOs(result);
-    }
+    }*/
 
     public async Task<List<ObservationDTO>> ReadPosts()
     {
@@ -232,7 +342,7 @@ public class PostRepositoryClass : IPostRepository
        
         return GetObservationDTO(result);
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    /*public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
@@ -249,7 +359,7 @@ public class PostRepositoryClass : IPostRepository
             });
         }
         return posts;
-    }
+    }*/
 
     public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {

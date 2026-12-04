@@ -11,23 +11,25 @@ namespace Bison.Web.Pages;
 
 public class ObIdModel : PageModel
 {
-    private readonly IPostService postService;
-    private readonly ITaxonService taxonService;
-    private readonly ICommentService commentService;
-    private readonly IProposalService proposalService;
-    private readonly IObservationService observationService;
+    private readonly IPostService _postService;
+    private readonly ITaxonService _taxonService;
+    private readonly ICommentService _commentService;
+    private readonly IProposalService _proposalService;
+    private readonly IObservationService _observationService;
     public List<ObservationViewModel> Observations { get; set; }
+    public List<ObservationViewModel> Comments { get; set; }
+    public List<ObservationViewModel> Proposals { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
 
     public int CurrentPage { get; set; }
 
     public ObIdModel(IPostService postService, ITaxonService taxonService, ICommentService commentService, IProposalService proposalService, IObservationService observationService)
     {
-        this.postService = postService;
-        this.taxonService = taxonService;
-        this.commentService = commentService;
-        this.proposalService = proposalService;
-        this.observationService = observationService;
+        _postService = postService;
+        _taxonService = taxonService;
+        _commentService = commentService;
+        _proposalService = proposalService;
+        _observationService = observationService;
     }
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
@@ -36,8 +38,8 @@ public class ObIdModel : PageModel
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-            await commentService.AddCommentPost(auth, comment, id);
+            var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            await _commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
@@ -47,18 +49,15 @@ public class ObIdModel : PageModel
         }
     }
 
-    public async Task<ActionResult> OnPostProposal([FromForm] string proposal, [FromQuery] int id, [FromForm] string taxonId)
+    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
-        Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my taxon id is: " + taxonId);
-        Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my obid is: " + id);
-        //Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% my proposal is: " + proposal);
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database
         //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
-            var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-            await proposalService.AddProposalPost(auth, proposal, id, taxonId);
+            var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+            await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
@@ -76,9 +75,11 @@ public class ObIdModel : PageModel
 
     public async Task<ActionResult> OnGetAsync ([FromQuery] int id, [FromQuery] int page)
     {
-        CurrentPage = postService.ValidPageNumber(page);
-        Observations = await observationService.GetObservationFromID(id, page);
-        Taxons = await taxonService.GetAllTaxons();
+        CurrentPage = _postService.ValidPageNumber(page);
+        Observations = await _observationService.GetObservationFromID(id, page);
+        Taxons = await _taxonService.GetAllTaxons();
+        Comments = await _commentService.GetCommentsFromObID(id, page);
+        Proposals = await _proposalService.GetProposalsFromObID(id, page);
         return Page();
         //return RedirectToPage("/ObId", new { id = id });
     }

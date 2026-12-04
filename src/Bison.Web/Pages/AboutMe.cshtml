@@ -1,0 +1,61 @@
+@page "/about/{author}"
+@model Bison.Web.Pages.AboutMeModel
+@using Microsoft.AspNetCore.Identity
+@using Bison.Core.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Bison";
+    Layout = "Shared/_Layout";
+    var routeName = HttpContext.GetRouteValue("author");
+}
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
+{
+    string @email = routeName.ToString();
+    string[] parts = email.Split('@');
+    string @name = parts[0];
+    <div>
+        <h2> About Me </h2>
+    </div>
+    <div>
+        <hr>
+        <h3> Personal Information </h3>
+        <p> <b>Name: </b> @name </p>
+        <p> <b>Email: </b> @email </p>
+    </div>
+    <div>
+        <hr>
+        <h3> My Observations </h3>
+        @if (Model.Observations != null && Model.Observations.Any())
+        {
+            <ul id="messagelist" class="observations">
+                <partial name="_posts.cshtml">
+            </ul>
+    
+        }
+        else
+        {
+            <em>There are no observations so far.</em>
+        }
+    </div>
+    <div>
+        <hr>
+        <h3> My Comments </h3>
+        <ul id="commentlist" class="observations">
+            <partial name="_comment.cshtml"></partial>
+        </ul>
+
+    </div>
+    <div>
+        <hr>
+        <h3> My Proposals </h3>
+        <ul id="proposallist" class="observations">
+            <partial name="_proposal.cshtml"></partial>
+        </ul>
+    </div>
+    <div>@{
+        ViewData["ObservationCount"] = Model.Observations.Count;
+    }
+    <partial name="_PaginationPartial" model="Model.CurrentPage" />
+    </div>
+}

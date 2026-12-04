@@ -10,8 +10,8 @@ namespace Bison.Web.Pages;
 
 public class PublicModel : PageModel
 {
-    private readonly IPostService postService;
-    private readonly IObservationService observationService;
+    private readonly IPostService _postService;
+    private readonly IObservationService _observationService;
     public List<ObservationViewModel> Observations { get; set; }
     
     //public List<CommentViewModel> Comments { get; set; }
@@ -25,22 +25,22 @@ public class PublicModel : PageModel
 
     public PublicModel(IPostService postService, IObservationService observationService)
     {
-        this.postService = postService;
-        this.observationService = observationService;
+        _postService = postService;
+        _observationService = observationService;
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
-        var auth = await postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
         counter++;
-        await postService.AddFavorites(auth, id);
+        await _observationService.AddFavorites(auth, id);
         return RedirectToPage("Public");
         //return Page();
     }
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
-        CurrentPage = postService.ValidPageNumber(page);
-        Observations = await observationService.GetObservations(page);
+        CurrentPage = _postService.ValidPageNumber(page);
+        Observations = await _observationService.GetObservations(page);
         return Page();
     }
     

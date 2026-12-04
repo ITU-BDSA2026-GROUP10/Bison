@@ -67,4 +67,27 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         }
         return taxons;
     }   
+    public Taxon ReadTaxFromVernacularName(string VernacularName)
+    {
+
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.VernacularName == VernacularName);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }
+
+    public Taxon ReadTaxFromDWCName(string TaxonDWC)
+    {
+
+        var taxonQuery = _context.Taxons
+           .Where(taxon => taxon.dwc_TaxonID == TaxonDWC);
+
+        var result = taxonQuery.ToList();
+        var tax = result.FirstOrDefault();
+        
+        return tax;
+    }
 }

@@ -30,7 +30,7 @@ public class MyFavoritesModel : PageModel
     {
         var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); 
         CurrentPage = _postService.ValidPageNumber(page);
-        Observations = await _postService.GetFavoritesFromAuthor(auth);
+        Observations = await _observationService.GetFavoritesFromAuthor(auth);
 
         /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
         Observations =  obsTask;*/
@@ -41,7 +41,7 @@ public class MyFavoritesModel : PageModel
     public async Task<ActionResult> OnPostDisLike([FromQuery] int id)
     {
         var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-        await _postService.RemoveFavorites(auth, id);
+        await _observationService.RemoveFavorites(auth, id);
         //return RedirectToPage("Public");
         return RedirectToPage("MyFavorites");
     }

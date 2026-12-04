@@ -8,25 +8,29 @@ namespace Bison.Infrastructure.Servies;
 public interface IProposalService
 {
     public Task AddProposalPost(Author author, string? text, int obId, string taxonName);
+    public Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page);
+    public Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page);
 }
 
 public class ProposalService : PostService, IProposalService
 {
     private IPostRepository postRepository;
     private IProposalRepository proposalRepository;
+    private IObservationRepository observationRepository;
     private List<ObservationViewModel> _obs;
 
-    public ProposalService(IProposalRepository proposalRepository, IPostRepository postRepository) : base(postRepository)
+    public ProposalService(IProposalRepository proposalRepository, IObservationRepository observationRepository, IPostRepository postRepository) : base(postRepository)
     {
         this.proposalRepository = proposalRepository;
         this.postRepository = postRepository;
+        this.observationRepository = observationRepository;
     }
 
     public async Task AddProposalPost (Author author, string? text, int obId, string taxonName)
     {
         int postid = postRepository.GetMaxPostId() + 1;
         // author = await postRepository.GetAuthorFromDatabase
-        Observation observation = postRepository.ReadObservationWithID(obId);
+        Observation observation = observationRepository.ReadObservationWithID(obId);
         //call a method that gets us a taxon or a taxon id.
         Taxon tax;
         if (taxonName.Contains(":"))
@@ -49,4 +53,24 @@ public class ProposalService : PostService, IProposalService
         
         await proposalRepository.AddProposals(p);
     }
+    public async Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page)
+    {
+        page = ValidPageNumber(page);
+        var proposalDTOs = await proposalRepository.ReadProposalsByAuthor(author, page);
+        return GetObservationViewModels(proposalDTOs);
+    }
+    public async Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page)
+    {
+
+        if (id == 0) 
+        {
+            id = 1;
+        } else if (page == 0)
+        {
+            page = 1;
+        }
+        var proposalDTOs = await proposalRepository.ReadProposalsWithID(id);
+        return GetObservationViewModels(proposalDTOs);
+    }
+
 }

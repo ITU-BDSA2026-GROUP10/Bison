@@ -14,61 +14,28 @@
     @if (Model.Observations.Any())
     {
         <ul id="messagelist" class="observations">
-            <partial name ="_posts.cshtml">
-            @foreach (var ob in Model.Observations)
-            {
-                @if(SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)))
-                {   
-                    <form asp-page="ObId" method="post" asp-page-handler="Comment" asp-route-id="@ob.PostId">
-                    <fieldset name="writeComment">
-                    <legend>Add Comment</legend>
-                    <div>
-                        <label for="Com">Write your comment here: </label>
-                        <input type="text" name="comment" value="" />
-                        @Html.ValidationMessage("Comment")
-                    </div>
-                    <div>
-                        <input type="submit" value="Share Comment">
-                    </div>
-                        </fieldset>
-                    </form>
-                    
-                    <form asp-page="ObId" method="post" asp-page-handler="Proposal" asp-route-id="@ob.PostId" enctype="multipart/form-data">
-                        <fieldset name="writeProposal">
-                        <legend>Add Proposal</legend>
-                        <div>
-                            <label for="Pro">Select your proposal here: </label>
-                            <!--<input type="text" name="proposal" value="" />-->
-                            <select name="TaxonId">
-                                @foreach (var taxon in Model.Taxons)
-                                {
-                                    @if (@taxon.VernacularName != null)
-                                    {
-                                        <option value="@taxon.VernacularName">
-                                            @taxon.VernacularName
-                                        </option>    
-                                    } else
-                                    {
-                                        <option value="@taxon.dwc_TaxonID">
-                                            @taxon.dwc_TaxonID
-                                        </option>        
-                                    }
-                                }
-                            </select>
-                            @Html.ValidationMessage("proposal")
-                        </div>
-                        <div>
-                            <input type="submit" value="Share Proposal">
-                        </div>
-                            </fieldset>
-                        </form>
-                }
-            } 
-        
+            <partial name="_posts.cshtml">
+            <div>
+                <hr>
+                <h3> Comments </h3>
+                <partial name="_addComment.cshtml" />
+                <ul id="commentlist" class="observations">
+                    <partial name="_comment.cshtml"></partial>
+                </ul>
+
+            </div>
+            <div>
+                <hr>
+                <h3> Proposals </h3>
+                <partial name="_addProposal.cshtml" />
+                <ul id="proposallist" class="observations">
+                    <partial name="_proposal.cshtml"></partial>
+                </ul>
+            </div>      
         </ul>
     }
     else
     {
         <em>There are no observations so far.</em>
     }
-</div>
+    </div>
