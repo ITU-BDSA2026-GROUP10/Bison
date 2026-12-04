@@ -353,8 +353,10 @@ comment.Author.Posts?.Add(comment);
     {
         return author;
     }
+    var parts = name.Split('@');
+    var n = parts[0];
 
-    author = new Author{Name = name, Email = email};
+    author = new Author{Name = n, Email = email};
 
     _context.Authors.Add(author);
     await _context.SaveChangesAsync();

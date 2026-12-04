@@ -28,7 +28,10 @@ public class PublicModel : PageModel
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
-        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _service.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
         counter++;
         await _service.AddFavorites(auth, id);
         return RedirectToPage("Public");
