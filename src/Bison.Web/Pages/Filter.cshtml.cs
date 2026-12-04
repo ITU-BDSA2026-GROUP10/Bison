@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 
 namespace Bison.Web.Pages;
 

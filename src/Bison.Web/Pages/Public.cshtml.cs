@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 using Microsoft.EntityFrameworkCore.Infrastructure.Internal;
 using Bison.Core.Models;
 using System.Transactions;
@@ -9,7 +10,8 @@ namespace Bison.Web.Pages;
 
 public class PublicModel : PageModel
 {
-    private readonly IObservationService _service;
+    private readonly IPostService _postService;
+    private readonly IObservationService _observationService;
     public List<ObservationViewModel> Observations { get; set; }
     
     //public List<CommentViewModel> Comments { get; set; }
@@ -21,23 +23,24 @@ public class PublicModel : PageModel
 
     public int counter {get; set;}
 
-    public PublicModel(IObservationService service)
+    public PublicModel(IPostService postService, IObservationService observationService)
     {
-        _service = service;
+        _postService = postService;
+        _observationService = observationService;
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
-        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
         counter++;
-        await _service.AddFavorites(auth, id);
+        await _observationService.AddFavorites(auth, id);
         return RedirectToPage("Public");
         //return Page();
     }
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
-        CurrentPage = ObservationService.ValidPageNumber(page);
-        Observations = await _service.GetObservations(page);
+        CurrentPage = _postService.ValidPageNumber(page);
+        Observations = await _observationService.GetObservations(page);
         return Page();
     }
     

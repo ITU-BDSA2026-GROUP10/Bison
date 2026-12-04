@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Bison.Infrastructure.ViewModel;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
@@ -9,7 +10,8 @@ namespace Bison.Web.Pages;
 
 public class MyFavoritesModel : PageModel
 {
-    private readonly IObservationService _service;
+    private readonly IObservationService _observationService;
+    private readonly IPostService _postService;
     // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
@@ -18,16 +20,17 @@ public class MyFavoritesModel : PageModel
 
     public string Author {get; set;}
 
-    public MyFavoritesModel(IObservationService service)
+    public MyFavoritesModel(IObservationService observationService,IPostService postService)
     {
-        _service = service;
+        _observationService = observationService;
+        _postService = postService;
     }
     
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
-        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); 
-        CurrentPage = ObservationService.ValidPageNumber(page);
-        Observations = await _service.GetFavoritesFromAuthor(auth);
+        var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); 
+        CurrentPage = _postService.ValidPageNumber(page);
+        Observations = await _observationService.GetFavoritesFromAuthor(auth);
 
         /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
         Observations =  obsTask;*/
@@ -37,8 +40,8 @@ public class MyFavoritesModel : PageModel
 
     public async Task<ActionResult> OnPostDisLike([FromQuery] int id)
     {
-        var auth = await _service.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
-        await _service.RemoveFavorites(auth, id);
+        var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name); //supposed to be name and then email, but both are email right now?
+        await _observationService.RemoveFavorites(auth, id);
         //return RedirectToPage("Public");
         return RedirectToPage("MyFavorites");
     }

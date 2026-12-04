@@ -2,6 +2,7 @@
 
 using System.ComponentModel.DataAnnotations;
 using Bison.Infrastructure.Repositories; 
+using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
 
@@ -16,12 +17,14 @@ public interface ITaxonService
     public Task<List<TaxonDTO>> GetAllTaxons ();
 }
 
-public class TaxonService : ITaxonService
+public class TaxonService : PostService, ITaxonService
 {
+    private ITaxonRepository taxonRepository;
     private IPostRepository postRepository;
 
-    public TaxonService(IPostRepository postRepository)
+    public TaxonService(ITaxonRepository taxonRepository, IPostRepository postRepository) : base(postRepository)
     {
+        this.taxonRepository = taxonRepository;
         this.postRepository = postRepository;
     }
 
@@ -81,26 +84,9 @@ public class TaxonService : ITaxonService
 
     }
 
-    /*public List<Observation> GetObservationsFromTaxonIdRECURSION(Taxon taxon, List<Observation> observations)
-    {
-        if(observations.Count() == 0)
-        {
-            return new List<Observation>();
-        } else
-        {
-            GetObservationsFromTaxonIdRECURSION1(taxon, )
-            return null;
-        }
-    }
-
-    public Observation GetObservationsFromTaxonIdRECURSION1(Taxon taxon, List<Observation> observations)
-    {
-        return null;
-    }*/
-
     public async Task<List<TaxonDTO>> GetAllTaxons ()
     {
-        List<TaxonDTO> taxonDTOs = await postRepository.GetAllTaxons();
+        List<TaxonDTO> taxonDTOs = await taxonRepository.GetAllTaxons();
         
         return taxonDTOs; 
     }
