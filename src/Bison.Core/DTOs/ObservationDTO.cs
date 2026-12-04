@@ -6,10 +6,9 @@ public class ObservationDTO
     public int PostID { get; set; }
     public int AuthorID { get; set; }
     public string AuthorName { get; set; }
-    //public int AuthorID {get; set;}
     public string Text { get; set; } = "";
     public string TimeStamp { get; set; }
-    //public string? PhotoPath {get; set;}
     public Taxon? Taxon { get; set; }
     public string License { get; set; } = "";
+    public bool? IsDeleted { get; set; } = false;
 }
