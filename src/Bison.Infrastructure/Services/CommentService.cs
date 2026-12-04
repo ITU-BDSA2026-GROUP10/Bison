@@ -10,6 +10,7 @@ public interface ICommentService
     public Task AddCommentPost(Author author, string text, int obID);
     public Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetCommentsFromObID(int id, int page);
+    public Task DeleteCommentsByAuthor(string author, int page);
 }
 
 public class CommentService : PostService, ICommentService

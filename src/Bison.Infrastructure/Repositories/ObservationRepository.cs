@@ -16,6 +16,7 @@ public interface IObservationRepository
     public Task<int> RemoveFavorites(Author author, int id);
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
+    public Task DeleteObservationsByAuthor(string author, int page);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -176,7 +177,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         foreach (var ob in observations)
         {
-            var obid = ob.PostId;
+            var obid = ob.PostID;
             var obs = await _context.Posts.FindAsync(obid);
             if (obs is null) {
                 throw new Exception("Unable to find the observation");

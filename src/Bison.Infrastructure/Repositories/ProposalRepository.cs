@@ -12,6 +12,7 @@ public interface IProposalRepository
     public Taxon ReadTaxFromVernacularName(string VernacularName);
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
     public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
+    public Task DeleteProposalsByAuthor(string author, int page);
 }
 
 public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
@@ -82,7 +83,7 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     }
     public async Task DeleteProposalsByAuthor(string author, int page)
     {
-        var proposals = await ReadProposalsByAuthor(author, page);
+        var proposals = await GetProposalsByAuthor(author, page);
         
         foreach (var proposal in proposals)
         {
@@ -95,5 +96,21 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         }
 
         await _context.SaveChangesAsync();
+    }
+
+    private async Task<List<Proposal>> GetProposalsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => proposal.Author.Name == author)
+            .OrderByDescending(proposal => proposal.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return result;
     }
 }

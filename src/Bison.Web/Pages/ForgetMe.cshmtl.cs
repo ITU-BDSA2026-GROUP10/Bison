@@ -34,16 +34,17 @@ public class ForgetMeModel : PageModel
     }
 
    
-    public async Task<IActionResult> OnPostForgetAll([FromRoute] string author)
+    public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
     {
+        CurrentPage = _postService.ValidPageNumber(page);
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
             var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
-            await _observationService.DeleteObservationsByAuthor(auth);
-            await _commentService.DeleteCommentsByAuthor(auth);
-            await _proposalService.DeleteProposalsByAuthor(auth);
+            await _observationService.DeleteObservationsByAuthor(auth.Name, page);
+            await _commentService.DeleteCommentsByAuthor(auth.Name, page);
+            await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
             await _postService.DeleteAuthor(auth);
-            Console.WriteLine("You are deleting a user");
+            Console.WriteLine("***********************************************You are deleting a user");
             //HERE we assign every relevant value to be true for bool isDeleted and in other pages we check that something isnt true for that same bool
             return RedirectToPage("Public");
         }

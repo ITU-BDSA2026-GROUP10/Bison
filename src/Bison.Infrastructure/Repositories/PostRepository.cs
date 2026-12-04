@@ -18,7 +18,6 @@ public interface IPostRepository
 
     public Task<int> AddAuthor(Author author, int authorId);
     public Task<List<ObservationDTO>> ReadPosts();
-    public Task DeletePostsByAuthor(Author author);
     public Task DeleteAuthor(Author author);
 }
 public class PostRepositoryClass : IPostRepository

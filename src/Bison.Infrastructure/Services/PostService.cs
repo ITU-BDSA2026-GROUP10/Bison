@@ -10,7 +10,6 @@ public interface IPostService
     public int ValidPageNumber(int page);
     public Task<Author> SetAuthor(string name, string email);
     public Task<Author> GetAuthor(string name, string email);
-    public Task DeletePostsByAuthor(Author author);
     public Task DeleteAuthor(Author author);
 
 }

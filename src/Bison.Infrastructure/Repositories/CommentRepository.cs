@@ -10,6 +10,7 @@ public interface ICommentRepository
     public Task<int> AddComments(Comment comment);
     public Task<List<CommentDTO>> ReadCommentsWithID(int ID);
     public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page);
+    public Task DeleteCommentsByAuthor(string author, int page);
 }
 
 public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
@@ -78,11 +79,11 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
 
     public async Task DeleteCommentsByAuthor(string author, int page)
     {
-        var comments = await ReadCommentsByAuthor(author, page);
+        var comments = await GetComments(author, page);
         
         foreach (var comment in comments)
         {
-            var commentid = comment.PostId;
+            var commentid = comment.PostId; //Give a CommentDTO a postid or let it get it from postDTOs so we dont need to use getcomments but can use readcommentsbyauthor instead
             var com = await _context.Posts.FindAsync(commentid);
             if (com is null) {
                 throw new Exception("Unable to find the comment");
@@ -91,5 +92,20 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
         }
 
         await _context.SaveChangesAsync();
+    }
+
+    private async Task<List<Comment>> GetComments(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Comments
+            .Include(comment => comment.Author)
+            .Where(comment => comment.Author.Name == author)
+            .OrderByDescending(comment => comment.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return result;
     }
 }
