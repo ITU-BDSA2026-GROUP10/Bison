@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
 using System.ComponentModel.Design;
 using Bison.Infrastructure.Servies;
+using System.Reflection.Metadata;
 
 namespace Bison.Web.Pages;
 
@@ -17,6 +18,9 @@ public class ForgetMeModel : PageModel
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
 
+    private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly UserManager<ApplicationUser> _userManager;
+
     public List<ObservationViewModel> Observations { get; set; }
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
@@ -25,12 +29,21 @@ public class ForgetMeModel : PageModel
 
     public string Author { get; set; }
 
-    public ForgetMeModel(IPostService postService, IObservationService observationService, ICommentService commentService, IProposalService proposalService)
+    public ForgetMeModel(
+        IPostService postService, 
+        IObservationService observationService, 
+        ICommentService commentService, 
+        IProposalService proposalService,
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager
+        )
     {
         _postService = postService;
         _observationService = observationService;
         _commentService = commentService;
         _proposalService = proposalService;
+        _userManager = userManager;
+        _signInManager = signInManager;
     }
 
    /// <summary>
@@ -49,7 +62,22 @@ public class ForgetMeModel : PageModel
             await _commentService.DeleteCommentsByAuthor(auth.Name, page);
             await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
             await _postService.DeleteAuthor(auth);
-            //SignInManager.SignOutAsync(User);
+
+            //From here i tried to follow this: https://www.iditect.com/faq/csharp/how-to-sign-out-other-user-in-aspnet-core-identity.html
+            /*var useridtosignout = auth.AuthorId;
+            //var user = await _userManager.FindByClaimAsync(User);
+            var user = await _userManager.FindByIdAsync(useridtosignout);
+            if (user == null)
+            {
+                return RedirectToPage("Public");
+            }
+            
+            var schemes = await _signInManager.GetExternalAuthenticationSchemesAsync();
+            foreach (var scheme in schemes)
+            {
+                await _signInManager.SignOutAsync(scheme.Name);
+            }*/
+
             return RedirectToPage("Public");
         }
         else
