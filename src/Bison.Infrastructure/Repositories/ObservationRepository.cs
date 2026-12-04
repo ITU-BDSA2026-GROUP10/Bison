@@ -46,7 +46,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var query = _context.Observations
             .Include(observation => observation.Author) //maybe this needs to be changed idk
-            .Where(observation => observation.Author.Name == author)
+            .Where(observation => observation.Author.Name == author
+             && observation.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
@@ -63,6 +64,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
+            .Where(obs => obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
         
@@ -78,7 +80,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         var observationQuery = _context.Observations
         .Include(observation => observation.Author)
-        .Where(observation => observation.Taxon.dwc_TaxonID == id);
+        .Where(observation => observation.Taxon.dwc_TaxonID == id
+        && observation.IsDeleted == false);
         var result = await observationQuery.ToListAsync();
 
         return GetObservationDTO(result);
@@ -88,7 +91,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID
+             && observation.IsDeleted == false);
 
         var result = await observationQuery.ToListAsync();
         
@@ -112,7 +116,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID 
+            && observation.IsDeleted == false);
 
         var result = await observationQuery.ToListAsync();
         
@@ -163,7 +168,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID
+            && observation.IsDeleted == false);
 
         var result = observationQuery.ToList();
         var obs = result.FirstOrDefault();

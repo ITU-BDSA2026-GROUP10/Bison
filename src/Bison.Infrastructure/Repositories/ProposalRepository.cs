@@ -63,7 +63,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var query = _context.Proposals
             .Include(proposal => proposal.Author)
             .Include(proposal => proposal.Taxon)
-            .Where(proposal => proposal.Author.Name == author)
+            .Where(proposal => proposal.Author.Name == author 
+            && proposal.IsDeleted == false)
             .OrderByDescending(proposal => proposal.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
@@ -76,7 +77,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var proposalQuery = _context.Proposals
             .Include(proposal => proposal.Author)
             .Include(proposal => proposal.Taxon)
-            .Where(proposal => proposal.Observation.PostId == ID);
+            .Where(proposal => proposal.Observation.PostId == ID 
+            && proposal.IsDeleted == false);
         var result = await proposalQuery.ToListAsync();
 
         return GetProposalDTOs(result);

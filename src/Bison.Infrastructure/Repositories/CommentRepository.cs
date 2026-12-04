@@ -58,7 +58,8 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
 
         var query = _context.Comments
             .Include(comment => comment.Author)
-            .Where(comment => comment.Author.Name == author)
+            .Where(comment => comment.Author.Name == author
+            && comment.IsDeleted == false)
             .OrderByDescending(comment => comment.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
@@ -70,7 +71,8 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
     {
         var commentQuery = _context.Comments
             .Include(comment => comment.Author)
-            .Where(comment => comment.Observation.PostId == ID);
+            .Where(comment => comment.Observation.PostId == ID
+            && comment.IsDeleted == false);
 
         var result = await commentQuery.ToListAsync();
 
