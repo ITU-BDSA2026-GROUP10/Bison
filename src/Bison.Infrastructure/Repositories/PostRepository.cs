@@ -104,6 +104,10 @@ public class PostRepositoryClass : IPostRepository
     public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
+        if (queryResult.Count == 0)
+        {
+            return posts;
+        }
         foreach (var obs in queryResult)
         {
             posts.Add(new ObservationDTO
@@ -188,7 +192,7 @@ public class PostRepositoryClass : IPostRepository
     public async Task DeleteAuthor(Author author)
     {
         var authid = author.AuthorId;
-        var auth = await _context.Authors.FindAsync (authid);
+        var auth = await _context.Authors.FindAsync(authid);
         if (auth is null) {
             throw new Exception("Unable to find the author");
         }

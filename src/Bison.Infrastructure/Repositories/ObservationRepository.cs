@@ -99,6 +99,10 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {
+        if (obs == null)
+        {
+            return null;
+        }
         var posts = new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -106,7 +110,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon
+                Taxon = obs.Taxon,
+                IsDeleted = obs.IsDeleted
             };
         
         return posts;
@@ -129,12 +134,15 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         {
             author.FavoritePosts = new List<int>();
         }
-        var ids = author.FavoritePosts;
-         foreach (var id in ids)
+        if (author.FavoritePosts.Any())
         {
-            var post = await ReadOnePostWithID(id);
-            
-            observationDTOs.Add(post);
+            var ids = author.FavoritePosts;
+            foreach (var id in ids)
+            {
+                var post = await ReadOnePostWithID(id);
+                
+                observationDTOs.Add(post);
+            }
         }
         return observationDTOs;
     }

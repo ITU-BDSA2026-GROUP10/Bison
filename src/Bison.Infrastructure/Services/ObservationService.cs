@@ -145,7 +145,11 @@ public class ObservationService : PostService, IObservationService
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
         }
         return observations;*/
-        return GetObservationViewModels(observationDTOs);
+        if (observationDTOs.Any() && observationDTOs != null)
+        {
+            return GetObservationViewModels(observationDTOs);
+        }
+        return observations;
     }
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
