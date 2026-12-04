@@ -94,17 +94,14 @@ public class PostRepositoryUnitTest
         
         //Assert
         Assert.Equal(ProposalDTOs.Count(), TestProposals.Count());
+        Assert.Equal(ProposalDTOs[0].Taxon, TestProposalWithVernacularName.Taxon.VernacularName);
+        Assert.Equal(ProposalDTOs[1].Taxon, TestProposalWithoutVernacularName.Taxon.dwc_TaxonID);
         for(var i = 0; i < TestProposals.Count(); i++){
             var ProposalDTO = ProposalDTOs[i];
             var Proposal = TestProposals[i];
             
             Assert.Equal(ProposalDTO.AuthorName, Proposal.Author.Name);
             Assert.Equal(ProposalDTO.Text, Proposal.Text);
-            if(Proposal.Taxon.VernacularName == null){
-                Assert.Equal(ProposalDTO.Taxon, Proposal.Taxon.dwc_TaxonID);
-            } else {
-                Assert.Equal(ProposalDTO.Taxon, Proposal.Taxon.VernacularName);
-            }
             Assert.Equal(ProposalDTO.TimeStamp, Proposal.TimeStamp.ToString());
         }
     }
