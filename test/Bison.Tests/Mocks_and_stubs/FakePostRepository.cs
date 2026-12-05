@@ -148,4 +148,9 @@ public class FakePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task DeleteAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
 }
