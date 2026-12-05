@@ -44,4 +44,9 @@ public class FakeCommentRepository : ICommentRepository
         }
         return result;
     }
+    
+    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    {
+        throw new NotImplementedException();
+    }
 }

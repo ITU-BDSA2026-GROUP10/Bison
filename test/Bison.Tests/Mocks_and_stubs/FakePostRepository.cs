@@ -49,7 +49,7 @@ public class FakePostRepository : IPostRepository
         }
         return posts;
     }
-    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         throw new NotImplementedException();
     }
@@ -60,7 +60,7 @@ public class FakePostRepository : IPostRepository
     public async Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
-    }
+    }*/
     public Observation ReadObservationWithID(int id)
     {
         throw new NotImplementedException();

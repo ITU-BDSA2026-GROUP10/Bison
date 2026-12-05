@@ -39,10 +39,10 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts()
+    /*public async Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
-    }
+    }*/
 
     public int GetMaxPostId() { return 0; }
     public Task<int> AddPost(Observation observation)
@@ -114,12 +114,12 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         throw new NotImplementedException();
-    }
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    }*/
+    /*public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         throw new NotImplementedException();
-    }
+    }*/
 }

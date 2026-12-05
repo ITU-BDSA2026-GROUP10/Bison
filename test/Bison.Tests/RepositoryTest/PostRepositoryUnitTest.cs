@@ -19,9 +19,14 @@ namespace Bison.Tests.RepositoryTest;
 public class PostRepositoryUnitTest
 {
     private IPostRepository _postRepository;
+    private ICommentRepository _commentRepository;
+    private IProposalRepository _proposalRepository;
+
     public void SetUp ()
     {
         _postRepository = new PostRepositoryClass(null);
+        _commentRepository = new CommentRepositoryClass(null);
+        _proposalRepository = new ProposalRepositoryClass(null);
     }
     
     [Fact]
@@ -61,7 +66,7 @@ public class PostRepositoryUnitTest
         var TestComments = new List<Comment> { TestComment };
         
         //Act
-        var CommentDTOs = _postRepository.GetCommentDTOs(TestComments);
+        var CommentDTOs = _commentRepository.GetCommentDTOs(TestComments);
         var CommentDTO = CommentDTOs[0];
 
         //Assert
@@ -74,35 +79,54 @@ public class PostRepositoryUnitTest
     }
 
     [Fact]
-    public void GetProposalDTOsConvertsCorrectlyFromProposal()
+    public void GetProposalDTOsConvertsCorrectlyFromProposalWithVernacularName()
     {
         //Arrange
         SetUp();
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxonWithVernacularName = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID", VernacularName = "VERNACULARNAME"};
-        var TestTaxonWithoutVernacularName = new Taxon{TaxonId = 2, dwc_TaxonID = "DWC_TAXONID"};
         
         var TestObservationWithVernacularName = new Observation{PostId = 1, Author = TestAuthor, Text = "I LOVE MY VERNACULARNAME", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxonWithVernacularName, License = "LICENSED"};
-        var TestObservationWithoutVernacularName = new Observation{PostId = 2, Author = TestAuthor, Text = "I HATE VERNACULARNAMES", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxonWithoutVernacularName, License = "LICENSED"};
         
-        var TestProposalWithVernacularName = new Proposal{PostId = 1, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithVernacularName, Taxon = TestTaxonWithVernacularName};
-        var TestProposalWithoutVernacularName = new Proposal{PostId = 2, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithoutVernacularName, Taxon = TestTaxonWithoutVernacularName};
-        var TestProposals = new List<Proposal> { TestProposalWithVernacularName, TestProposalWithoutVernacularName };
+        var ProposalVernacularName = new Proposal{PostId = 1, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithVernacularName, Taxon = TestTaxonWithVernacularName};
+        var TestProposals = new List<Proposal> { ProposalVernacularName };
         
         //Act
-        var ProposalDTOs = _postRepository.GetProposalDTOs(TestProposals);
+        var ProposalDTOs = _proposalRepository.GetProposalDTOs(TestProposals);
+        var ProposalDTO = ProposalDTOs[0];
         
         //Assert
         Assert.Equal(ProposalDTOs.Count(), TestProposals.Count());
-        Assert.Equal(ProposalDTOs[0].Taxon, TestProposalWithVernacularName.Taxon.VernacularName);
-        Assert.Equal(ProposalDTOs[1].Taxon, TestProposalWithoutVernacularName.Taxon.dwc_TaxonID);
-        for(var i = 0; i < TestProposals.Count(); i++){
-            var ProposalDTO = ProposalDTOs[i];
-            var Proposal = TestProposals[i];
-            
-            Assert.Equal(ProposalDTO.AuthorName, Proposal.Author.Name);
-            Assert.Equal(ProposalDTO.Text, Proposal.Text);
-            Assert.Equal(ProposalDTO.TimeStamp, Proposal.TimeStamp.ToString());
-        }
+        Assert.Equal(ProposalDTO.Taxon, ProposalVernacularName.Taxon.VernacularName);
+        Assert.NotEqual(ProposalDTO.Taxon, ProposalVernacularName.Taxon.dwc_TaxonID);
+        Assert.Equal(ProposalDTO.AuthorName, ProposalVernacularName.Author.Name);
+        Assert.Equal(ProposalDTO.Text, ProposalVernacularName.Text);
+        Assert.Equal(ProposalDTO.TimeStamp, ProposalVernacularName.TimeStamp.ToString());
+    }
+
+    [Fact]
+    public void GetProposalDTOsConvertsCorrectlyFromProposalWithoutVernacularName()
+    {
+        //Arrange
+        SetUp();
+        var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
+        var TestTaxonWithoutVernacularName = new Taxon{TaxonId = 2, dwc_TaxonID = "DWC_TAXONID"};
+        
+        var TestObservationWithoutVernacularName = new Observation{PostId = 2, Author = TestAuthor, Text = "I HATE VERNACULARNAMES", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxonWithoutVernacularName, License = "LICENSED"};
+        
+        var ProposalNoVernacularName = new Proposal{PostId = 2, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithoutVernacularName, Taxon = TestTaxonWithoutVernacularName};
+        var TestProposals = new List<Proposal> { ProposalNoVernacularName };
+        
+        //Act
+        var ProposalDTOs = _proposalRepository.GetProposalDTOs(TestProposals);
+        var ProposalDTO = ProposalDTOs[0];
+        
+        //Assert
+        Assert.Equal(ProposalDTOs.Count(), TestProposals.Count());
+        Assert.Equal(ProposalDTO.Taxon, ProposalNoVernacularName.Taxon.dwc_TaxonID);
+        Assert.NotEqual(ProposalDTO.Taxon, ProposalNoVernacularName.Taxon.VernacularName);
+        Assert.Equal(ProposalDTO.AuthorName, ProposalNoVernacularName.Author.Name);
+        Assert.Equal(ProposalDTO.Text, ProposalNoVernacularName.Text);
+        Assert.Equal(ProposalDTO.TimeStamp, ProposalNoVernacularName.TimeStamp.ToString());
     }
 }

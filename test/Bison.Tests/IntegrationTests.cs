@@ -142,7 +142,7 @@ public class UserTests : IClassFixture<CustomWebApplicationFactory<Program>>
     [Theory]
     [InlineData("Register")]
     [InlineData("Login")]
-    public async Task UsersNotLoggedInHaveLogInButton (string LoginElement)
+    public async Task UsersNotLoggedInHaveLogInElements (string LoginElement)
     {
         // act
         var response = await _client.GetAsync("/");

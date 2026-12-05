@@ -18,11 +18,11 @@ public interface IPostRepository
 
     public Task<int> AddAuthor(Author author, int authorId);
 
-    public Task<List<ObservationDTO>> ReadPosts();
+    //public Task<List<ObservationDTO>> ReadPosts();
 
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
-    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);*/
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -124,7 +124,7 @@ public class PostRepositoryClass : IPostRepository
         return posts;
     }
 
-    public async Task<List<ObservationDTO>> ReadPosts()
+    /*public async Task<List<ObservationDTO>> ReadPosts()
     {
         var query = _context.Observations
             .Include(obs => obs.Author)
@@ -135,9 +135,9 @@ public class PostRepositoryClass : IPostRepository
         var result = await query.ToListAsync();
        
         return GetObservationDTOs(result);
-    }
+    }*/
 
-    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         List<CommentDTO> comments = new List<CommentDTO>();
         
@@ -154,9 +154,9 @@ public class PostRepositoryClass : IPostRepository
         }
 
         return comments;
-    }
+    }*/
 
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    /*public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         var proposals = new List<ProposalDTO>();
         
@@ -180,5 +180,5 @@ public class PostRepositoryClass : IPostRepository
         }
 
         return proposals;
-    }
+    }*/
 }

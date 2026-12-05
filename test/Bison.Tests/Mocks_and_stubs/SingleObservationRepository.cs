@@ -141,5 +141,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    
+    public async Task<List<ObservationDTO>> ReadPosts(){ 
+        throw new NotImplementedException(); 
+    }
 }

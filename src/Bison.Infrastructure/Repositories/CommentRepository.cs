@@ -10,6 +10,7 @@ public interface ICommentRepository
     public Task<int> AddComments(Comment comment);
     public Task<List<CommentDTO>> ReadCommentsWithID(int ID);
     public Task<List<CommentDTO>> ReadCommentsByAuthor(string author, int page);
+    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
 }
 
 public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository

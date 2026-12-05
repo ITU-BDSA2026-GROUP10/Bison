@@ -22,4 +22,5 @@ public class FakeObservationRepository : IObservationRepository
     public async Task<int> RemoveFavorites(Author author, int id) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) { throw new NotImplementedException(); }
     public Observation ReadObservationWithID(int ID) { throw new NotImplementedException(); }
+    public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
 }

@@ -18,4 +18,5 @@ public class FakeProposalRepository : IProposalRepository
     public Taxon ReadTaxFromVernacularName(string VernacularName) { throw new NotImplementedException(); }
     public async Task<List<ProposalDTO>> ReadProposalsWithID(int ID) { throw new NotImplementedException(); }
     public async Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page) { throw new NotImplementedException(); }
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult){ throw new NotImplementedException(); }
 }
