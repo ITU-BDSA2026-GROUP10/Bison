@@ -62,14 +62,14 @@ public class TaxonService : PostService, ITaxonService
         var observationDTOs = await observationRepository.ReadPosts();
 
         List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
+        /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
         //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
         foreach (var DTO in filteredObservations)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
-        }
+        }*/
         
-        return observations; 
+        return GetObservationViewModels(filteredObservations); 
     }
 
     public static int ValidPageNumber(int page) {
