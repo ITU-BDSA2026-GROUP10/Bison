@@ -14,7 +14,10 @@ public class SingleObservationRepository : IObservationRepository
     private readonly BisonDBContext _context;
     // new BisonDBContext(Configuration.ConnectionStrings["FakeRepoTest"].ConnectionString);
 
-    public SingleObservationRepository(){ }
+    public SingleObservationRepository(/*BisonDBContext context*/)
+    {
+        //_context = context;
+    }
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { 
         ObservationDTO observation = new ObservationDTO
         {
@@ -33,13 +36,24 @@ public class SingleObservationRepository : IObservationRepository
         };
         return await Task.FromResult(new List<ObservationDTO> { observation });
     }
-    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
+    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
     {
-        throw new NotImplementedException();
+        var observationQuery = _context.Observations
+        .Include(observation => observation.Author)
+        .Where(observation => observation.Taxon.dwc_TaxonID == id);
+        var result = await observationQuery.ToListAsync();
+
+        return GetObservationDTOs(result);
     }
-    public Task<List<ObservationDTO>> ReadPostWithID(int ID)
+    public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
-        throw new NotImplementedException();
+        ObservationDTO observation = new ObservationDTO
+        {
+            AuthorName = "Test Name",
+            Text = "I saw a penguin",
+            TimeStamp = "10/25/26 12:00:00",
+        };
+        return await Task.FromResult(new List<ObservationDTO> { observation });
     }
     
     public Taxon ReadTaxonWithID(int id)
@@ -100,7 +114,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
@@ -127,5 +141,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    
+    public async Task<List<ObservationDTO>> ReadPosts(){ 
+        throw new NotImplementedException(); 
+    }
 }

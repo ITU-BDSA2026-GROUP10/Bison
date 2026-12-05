@@ -21,11 +21,13 @@ public class TaxonService : PostService, ITaxonService
 {
     private ITaxonRepository taxonRepository;
     private IPostRepository postRepository;
+    private IObservationRepository observationRepository;
 
-    public TaxonService(ITaxonRepository taxonRepository, IPostRepository postRepository) : base(postRepository)
+    public TaxonService(ITaxonRepository taxonRepository, IPostRepository postRepository, IObservationRepository observationRepository) : base(postRepository)
     {
         this.taxonRepository = taxonRepository;
         this.postRepository = postRepository;
+        this.observationRepository = observationRepository;
     }
 
     public List<ObservationDTO> Filter(string id, List<ObservationDTO> observations){
@@ -57,17 +59,17 @@ public class TaxonService : PostService, ITaxonService
     {
         page = ValidPageNumber(page);
 
-        var observationDTOs = await postRepository.ReadPosts();
+        var observationDTOs = await observationRepository.ReadPosts();
 
         List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
+        /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
         //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
         foreach (var DTO in filteredObservations)
         {
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
-        }
+        }*/
         
-        return observations; 
+        return GetObservationViewModels(filteredObservations); 
     }
 
     public static int ValidPageNumber(int page) {
