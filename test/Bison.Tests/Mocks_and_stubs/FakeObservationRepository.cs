@@ -13,6 +13,7 @@ namespace Bison.Tests.MocksAndStubs;
 
 public class FakeObservationRepository : IObservationRepository
 {
+    List <ObservationDTO> obsDTO = new List<ObservationDTO>();
     public async Task<int> AddPost(Observation observation) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> ReadPosts(int page) { throw new NotImplementedException(); }
@@ -21,6 +22,17 @@ public class FakeObservationRepository : IObservationRepository
     public async Task <int> AddFavorites(Author author, int id) { throw new NotImplementedException(); }
     public async Task<int> RemoveFavorites(Author author, int id) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) { throw new NotImplementedException(); }
-    public Observation ReadObservationWithID(int ID) { throw new NotImplementedException(); }
+    public Observation ReadObservationWithID(int ID)
+    {
+        foreach (ObservationDTO dto in obsDTO)
+        {
+            if (dto.PostID == ID)
+            {
+                Observation observation = new Observation{Taxon = dto.Taxon, License = dto.License};
+                return observation;
+            }
+        }
+        return null;
+    }
     public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
 }
