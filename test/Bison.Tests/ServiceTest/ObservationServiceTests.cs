@@ -181,6 +181,49 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         }
     }
 
+    [Fact]
+    public async Task CanAddAndGetFavoritePosts()
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+
+            var result = await service.GetFavoritesFromAuthor(author);
+            var firstObservation = result[0];
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal("Test author", firstObservation.Author);
+            Assert.Equal("Test observation", firstObservation.Message);
+        }   
+    }
+
     /*I think this test fails because when we add a post we don't take the taxon id 
     [Fact] 
     public async Task GetObservationsFromTaxonIDReturnsCorrectData()
