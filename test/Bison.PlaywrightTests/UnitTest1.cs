@@ -24,7 +24,7 @@ public class Tests : PageTest
 
 
     [TearDown]
-    public async Task Cleanup()
+    public void Cleanup()
     {
         _serverProcess.Kill(entireProcessTree: true); //stops the server after the test have run 
         _serverProcess.Dispose();
