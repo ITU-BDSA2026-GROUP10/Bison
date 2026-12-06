@@ -20,9 +20,9 @@ public class PostServiceUnit
 {
     private IPostRepository _postRepository;
     private IObservationRepository _observationRepository;
-    private List<ObservationViewModel> _obs;
     private PostService _service;
-    public void SetUp ()
+
+    public PostServiceUnit()
     {
         _postRepository = new FakePostRepository();
         _observationRepository = new FakeObservationRepository();
@@ -62,7 +62,6 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
     {
         //Arrange
-        SetUp();
         var TestObservationDTO = new ObservationDTO(){PostID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
         var ObservationDTOList = new List<ObservationDTO> { TestObservationDTO };
 
@@ -85,7 +84,6 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromCommentDTO()
     {
         //Arrange
-        SetUp();
         var TestCommentDTO = new CommentDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
         var CommentDTOList = new List<CommentDTO>{ TestCommentDTO };
 
@@ -107,7 +105,6 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromProposalDTO()
     {
         //Arrange
-        SetUp();
         var TestProposalDTO = new ProposalDTO(){ObservationID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
         var ProposalDTOList = new List<ProposalDTO>{ TestProposalDTO };
 

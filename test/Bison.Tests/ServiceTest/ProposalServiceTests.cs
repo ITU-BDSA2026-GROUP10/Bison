@@ -20,10 +20,9 @@ public class ProposalServiceUnitTest
     private IPostRepository _postRepository;
     private IProposalRepository _proposalRepository;
     private IObservationRepository _observationRepository;
-    private List<ObservationViewModel> _obs;
     private ProposalService _service;
 
-    public void SetUp()
+    public ProposalServiceUnitTest()
     {
         _postRepository = new FakePostRepository();
         _proposalRepository = new FakeProposalRepository();
@@ -35,7 +34,6 @@ public class ProposalServiceUnitTest
     public async Task GetProposalsByAuthor ()
     {
         //arrange
-        SetUp();
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Author author2 = new Author {AuthorId = 1, Name = "Tekla", Email = "dk@dk.dk"};
         Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
@@ -49,7 +47,7 @@ public class ProposalServiceUnitTest
         var prop = await _service.GetProposalsFromAuthor(author.Name,0);
         //assert
         Assert.NotEmpty(prop);
-        Assert.Equal(prop.Count(),1);
+        Assert.Single(prop);
 
     }
 
@@ -57,7 +55,6 @@ public class ProposalServiceUnitTest
     public async Task GetProposalsById ()
     {
         //arrange
-        SetUp();
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Author author2 = new Author {AuthorId = 1, Name = "Tekla", Email = "dk@dk.dk"};
         Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
@@ -71,6 +68,6 @@ public class ProposalServiceUnitTest
         var prop = await _service.GetProposalsFromObID(1,0);
         // assert
         Assert.NotEmpty(prop);
-        Assert.Equal(prop.Count(),2);
+        Assert.Equal(2, prop.Count());
     }
 }

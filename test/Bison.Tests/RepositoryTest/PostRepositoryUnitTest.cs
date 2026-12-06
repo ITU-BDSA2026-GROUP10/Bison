@@ -22,7 +22,7 @@ public class PostRepositoryUnitTest
     private ICommentRepository _commentRepository;
     private IProposalRepository _proposalRepository;
 
-    public void SetUp ()
+    public PostRepositoryUnitTest()
     {
         _postRepository = new PostRepositoryClass(null);
         _commentRepository = new CommentRepositoryClass(null);
@@ -33,7 +33,6 @@ public class PostRepositoryUnitTest
     public void GetObservationDTOsConvertsCorrectlyFromObservation()
     {
         //Arrange
-        SetUp();
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxon = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID", VernacularName = "VERNACULARNAME"};
         var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxon, License = "LICENSED"};
@@ -59,7 +58,6 @@ public class PostRepositoryUnitTest
     public void GetCommentDTOsConvertsCorrectlyFromComment()
     {
         //Arrange
-        SetUp();
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, License = "LICENSED"};
         var TestComment = new Comment{PostId = 0, Author = TestAuthor, Text = "THIS IS A COMMENT!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservation};
@@ -82,7 +80,6 @@ public class PostRepositoryUnitTest
     public void GetProposalDTOsConvertsCorrectlyFromProposalWithVernacularName()
     {
         //Arrange
-        SetUp();
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxonWithVernacularName = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID", VernacularName = "VERNACULARNAME"};
         
@@ -108,7 +105,6 @@ public class PostRepositoryUnitTest
     public void GetProposalDTOsConvertsCorrectlyFromProposalWithoutVernacularName()
     {
         //Arrange
-        SetUp();
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxonWithoutVernacularName = new Taxon{TaxonId = 2, dwc_TaxonID = "DWC_TAXONID"};
         

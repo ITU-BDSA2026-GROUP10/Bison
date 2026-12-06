@@ -25,6 +25,9 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
 
     private readonly CustomWebApplicationFactory<Program> _factory;
     private readonly HttpClient _client;
+    IPostRepository postRepository;
+    IObservationRepository observationRepository;
+    IObservationService observationService;
 
     public ObservationServiceTests(CustomWebApplicationFactory<Program> factory)
     {
@@ -33,24 +36,15 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         {
             AllowAutoRedirect = false
         });
-        
-    }
-    IPostRepository postRepository;
-    IObservationRepository observationRepository;
-    IObservationService observationService;
-    public void SetUp()
-    {
         postRepository = new SinglePostRepository();
         observationRepository = new SingleObservationRepository();
         observationService = new ObservationService(observationRepository, postRepository);
+        
     }
     
     [Fact] 
     public async void GetObservationFromIDReturnsCorrectData()
     {
-        //Arrange
-        SetUp();
-
         //Act
         var result = await observationService.GetObservationFromID(1, 1);
         var observation = result[0];

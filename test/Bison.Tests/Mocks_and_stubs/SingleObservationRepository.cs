@@ -11,7 +11,7 @@ using Microsoft.Extensions.Configuration;
 namespace Bison.Tests.MocksAndStubs;
 public class SingleObservationRepository : IObservationRepository
 {
-    private readonly BisonDBContext _context;
+    //private readonly BisonDBContext _context;
     // new BisonDBContext(Configuration.ConnectionStrings["FakeRepoTest"].ConnectionString);
 
     public SingleObservationRepository(/*BisonDBContext context*/)
@@ -36,7 +36,7 @@ public class SingleObservationRepository : IObservationRepository
         };
         return await Task.FromResult(new List<ObservationDTO> { observation });
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
     {
        throw new NotImplementedException();
     }
@@ -124,7 +124,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts(){ 
+    public Task<List<ObservationDTO>> ReadPosts(){ 
         throw new NotImplementedException(); 
     }
 }

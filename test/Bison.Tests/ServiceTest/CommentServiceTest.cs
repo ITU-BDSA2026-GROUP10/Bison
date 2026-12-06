@@ -18,20 +18,20 @@ public class CommentServiceUnit
     private IPostRepository _postRepository;
     private ICommentRepository _commentRepository;
     private IObservationRepository _observationRepository;
-    private List<ObservationViewModel> _obs;
     private CommentService _service;
-    public void SetUp ()
+
+    public CommentServiceUnit()
     {
         _postRepository = new FakePostRepository();
         _commentRepository = new FakeCommentRepository();
         _observationRepository = new FakeObservationRepository();
         _service = new CommentService(_commentRepository,_observationRepository,_postRepository);
     }
+
     [Fact]
     public async Task GetCommentsWithId ()
     {
         // arrange
-        SetUp();
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Author author2 = new Author{AuthorId = 0, Name = "Tekla", Email = "dk@dk.dk"};
         Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
@@ -46,14 +46,13 @@ public class CommentServiceUnit
         var comments = await _service.ReadCommentsWithID(id1,0);
         //assert
         Assert.NotEmpty(comments);
-        Assert.Equal(comments.Count(), 2);
+        Assert.Equal(2, comments.Count());
     }
 
     [Fact]
     public async Task GetCommentsByAuthor ()
     {
         // arrange
-        SetUp();
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
         Observation obs1 = new Observation {Author = author, Taxon = taxon};
@@ -67,6 +66,6 @@ public class CommentServiceUnit
         var comments = await _service.GetCommentsFromAuthor(author.Name,0);
         //assert
         Assert.NotEmpty(comments);
-        Assert.Equal(comments.Count(),2);
+        Assert.Equal(2, comments.Count());
     }
 }
