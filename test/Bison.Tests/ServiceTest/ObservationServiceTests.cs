@@ -14,6 +14,10 @@ using System.Reflection.Metadata.Ecma335;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 using System.Reflection;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Bison.Infrastructure.Context;
 
 namespace Bison.Tests.ServiceTest;
 public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory<Program>>
@@ -40,7 +44,7 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         observationRepository = new SingleObservationRepository();
         observationService = new ObservationService(observationRepository, postRepository);
     }
-
+    
     [Fact] 
     public async void GetObservationFromIDReturnsCorrectData()
     {
@@ -55,21 +59,6 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         Assert.Equal("Test Name", observation.Author);
         Assert.Equal("I saw a penguin", observation.Message);
     }
-    /* fails because the method in singleobservationrepository tries to query 
-        the in memory database but it doesn't know _context
-    [Fact] 
-    public async Task GetObservationsFromTaxonIDReturnsCorrectData()
-    {
-        //Arrange
-        SetUp();
-
-        //Act
-        var result = await observationService.GetObservationsFromTaxonID("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", 1);
-        var observation = result[0];
-
-        //Assert
-        Assert.Equal("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", observation.taxon);
-    }*/
 
     [Fact]
     public async Task EmptyObservationsReturnsEmptyList()
@@ -146,4 +135,94 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
     }
+
+
+    /*For structure of the test see p. 909 in book*/
+    [Fact] 
+    public async void CanAddAndGetObservations()
+    {
+
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            context.SaveChanges();
+
+            var result = await service.GetObservations(1);
+            var firstObservation = result[0];
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal("Test author", firstObservation.Author);
+            Assert.Equal("Test observation", firstObservation.Message);
+        }
+    }
+
+    /*I think this test fails because when we add a post we don't take the taxon id 
+    [Fact] 
+    public async Task GetObservationsFromTaxonIDReturnsCorrectData()
+    {
+        
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+            var taxon = new Taxon{TaxonId = 26, dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", VernacularName = "Fiskehejre"};
+            var observationWithTaxon = new Observation{
+                Author = author, 
+                Text = text, 
+                Taxon = taxon};
+
+            //Act
+            context.Observations.Add(observationWithTaxon);
+            context.Posts.Add(observationWithTaxon);
+            service.AddObservationPost(author, text);
+            context.SaveChanges();
+
+            var results = await service.GetObservationsFromTaxonID("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", 1);
+            var firstObservation = results[0];
+
+            //Assert
+            Assert.NotNull(results);
+            Assert.Equal("Test author", firstObservation.Author);
+            Assert.Equal("Test observation", firstObservation.Message);
+            Assert.Equal("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", firstObservation.taxon);
+        }
+    }*/
 }

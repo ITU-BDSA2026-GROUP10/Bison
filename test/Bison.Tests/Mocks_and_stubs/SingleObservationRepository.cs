@@ -38,12 +38,7 @@ public class SingleObservationRepository : IObservationRepository
     }
     public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
     {
-        var observationQuery = _context.Observations
-        .Include(observation => observation.Author)
-        .Where(observation => observation.Taxon.dwc_TaxonID == id);
-        var result = await observationQuery.ToListAsync();
-
-        return GetObservationDTOs(result);
+       throw new NotImplementedException();
     }
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
@@ -64,10 +59,6 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public Task<int> GetAuthorIdFromAuthor(Author author)
-    {
-        throw new NotImplementedException();
-    }
     public Task<Author> GetAuthorFromDatabase(string name, string email)
     {
         throw new NotImplementedException();
@@ -75,14 +66,6 @@ public class SingleObservationRepository : IObservationRepository
     public int GetMaxAuthorId() { return 0; }
 
     public Task<int> AddAuthor(Author author, int authorId)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<int> AddComments(Comment comment)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<int> AddProposals(Proposal proposal)
     {
         throw new NotImplementedException();
     }
