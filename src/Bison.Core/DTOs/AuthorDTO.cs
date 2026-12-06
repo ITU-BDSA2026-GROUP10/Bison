@@ -6,5 +6,5 @@ public class AuthorDTO
     public string Email {get; set;}
     public ICollection<PostDTO>? Posts {get; set;}
     public IList<int>? FavoritePosts { get; set; }
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 }

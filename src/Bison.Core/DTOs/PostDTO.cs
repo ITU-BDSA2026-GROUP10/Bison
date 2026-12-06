@@ -7,5 +7,5 @@ public class PostDTO : AuthorDTO
     public string TimeStamp {get; set;}
     public AuthorDTO Author {get; set;}
     public string AuthorName { get; set; }
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 }

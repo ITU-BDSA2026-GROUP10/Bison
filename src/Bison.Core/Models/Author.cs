@@ -6,6 +6,6 @@ public class Author
     public string Email {get; set;}
     public ICollection<Post>? Posts {get; set;}
     public IList<int>? FavoritePosts { get; set; }
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 
 }

@@ -9,7 +9,7 @@ public class Post
     public string? Text { get; set; }
     public DateTime TimeStamp { get; set; }
     public int AuthorId { get; set; }
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 
     public Post(Author author, string text, int postid)
     {

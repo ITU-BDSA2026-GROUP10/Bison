@@ -10,5 +10,5 @@ public class ObservationDTO
     public string TimeStamp { get; set; }
     public Taxon? Taxon { get; set; }
     public string License { get; set; } = "";
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 }

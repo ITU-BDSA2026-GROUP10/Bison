@@ -8,5 +8,5 @@ public class ProposalDTO
     public string Text {get; set;} = "";
     public string Taxon {get; set;} = "";
     public string TimeStamp { get; set; } = "";
-    public bool? IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; } = false;
 }
