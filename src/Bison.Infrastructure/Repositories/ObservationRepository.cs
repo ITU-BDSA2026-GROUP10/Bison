@@ -69,7 +69,9 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         // Execute the query and store the results
         var result = await query.ToListAsync();
-       
+
+        //Should NOT be placed here, only to check if it works
+        FilterWrapped.__default.filterObservations(new Taxon{TaxonId = 26, dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", VernacularName = "Fiskehejre"}, result.ToArray());
         return GetObservationDTOs(result);
     }
 

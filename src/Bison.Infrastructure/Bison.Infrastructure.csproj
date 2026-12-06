@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Bison.Core\Bison.Core.csproj" />
+    <ProjectReference Include="..\..\dafny\dafny.csproj"/>
   </ItemGroup>
 
   <ItemGroup>

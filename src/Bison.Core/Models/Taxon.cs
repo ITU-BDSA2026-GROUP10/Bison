@@ -11,4 +11,9 @@ public class Taxon
     {
         return taxon.Children.Contains(this);
     }
+
+    public Taxon getTaxon()
+    {
+        return this;
+    }
 }

@@ -8,12 +8,13 @@
 using System;
 using System.Numerics;
 using System.Collections;
+using Bison.Core.Models;
 [assembly: DafnyAssembly.DafnySourceAttribute(@"// dafny 4.11.0.0
 // Command-line arguments: translate cs --include-runtime filter1.dfy
 // filter1.dfy
 
 
-module {:extern ""src.DataModel""} Classes {
+module {:extern ""Bison.Core.Models""} Classes {
   class {:extern} Taxon {
     function {:extern} isSubTaxon(ancestor: Taxon): bool
       decreases ancestor
@@ -5732,31 +5733,31 @@ internal static class FuncExtensions {
   }
 }
 // end of class FuncExtensions
-namespace src.DataModel {
+namespace Bison.Core.Models {
 
 
 
-} // end of namespace src.DataModel
+} // end of namespace Bison.Core.Models
 namespace Filter {
 
   public partial class __default {
-    public static Dafny.ISequence<src.DataModel.Observation> GetObservationsFromTaxonId(src.DataModel.Taxon root, Dafny.ISequence<src.DataModel.Observation> obs)
+    public static Dafny.ISequence<Bison.Core.Models.Observation> GetObservationsFromTaxonId(Bison.Core.Models.Taxon root, Dafny.ISequence<Bison.Core.Models.Observation> obs)
     {
-      Dafny.ISequence<src.DataModel.Observation> _0___accumulator = Dafny.Sequence<src.DataModel.Observation>.FromElements();
+      Dafny.ISequence<Bison.Core.Models.Observation> _0___accumulator = Dafny.Sequence<Bison.Core.Models.Observation>.FromElements();
     TAIL_CALL_START: ;
       if ((new BigInteger((obs).Count)).Sign == 0) {
-        return Dafny.Sequence<src.DataModel.Observation>.Concat(_0___accumulator, Dafny.Sequence<src.DataModel.Observation>.FromElements());
+        return Dafny.Sequence<Bison.Core.Models.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Core.Models.Observation>.FromElements());
       } else {
         if ((((obs).Select(BigInteger.Zero)).getTaxon()).isSubTaxon(root)) {
-          _0___accumulator = Dafny.Sequence<src.DataModel.Observation>.Concat(_0___accumulator, Dafny.Sequence<src.DataModel.Observation>.FromElements((obs).Select(BigInteger.Zero)));
-          src.DataModel.Taxon _in0 = root;
-          Dafny.ISequence<src.DataModel.Observation> _in1 = (obs).Drop(BigInteger.One);
+          _0___accumulator = Dafny.Sequence<Bison.Core.Models.Observation>.Concat(_0___accumulator, Dafny.Sequence<Bison.Core.Models.Observation>.FromElements((obs).Select(BigInteger.Zero)));
+          Bison.Core.Models.Taxon _in0 = root;
+          Dafny.ISequence<Bison.Core.Models.Observation> _in1 = (obs).Drop(BigInteger.One);
           root = _in0;
           obs = _in1;
           goto TAIL_CALL_START;
         } else {
-          src.DataModel.Taxon _in2 = root;
-          Dafny.ISequence<src.DataModel.Observation> _in3 = (obs).Drop(BigInteger.One);
+          Bison.Core.Models.Taxon _in2 = root;
+          Dafny.ISequence<Bison.Core.Models.Observation> _in3 = (obs).Drop(BigInteger.One);
           root = _in2;
           obs = _in3;
           goto TAIL_CALL_START;
@@ -5768,17 +5769,17 @@ namespace Filter {
 namespace FilterWrapped {
 
   public partial class __default {
-    public static src.DataModel.Observation[] filterObservations(src.DataModel.Taxon root, src.DataModel.Observation[] obs)
+    public static Bison.Core.Models.Observation[] filterObservations(Bison.Core.Models.Taxon root, Bison.Core.Models.Observation[] obs)
     {
-      src.DataModel.Observation[] result = new src.DataModel.Observation[0];
-      Dafny.ISequence<src.DataModel.Observation> _0_filtered;
+      Bison.Core.Models.Observation[] result = new Bison.Core.Models.Observation[0];
+      Dafny.ISequence<Bison.Core.Models.Observation> _0_filtered;
       _0_filtered = Filter.__default.GetObservationsFromTaxonId(root, Dafny.Helpers.SeqFromArray(obs));
       BigInteger _1_size;
       _1_size = new BigInteger((_0_filtered).Count);
-      Func<BigInteger, src.DataModel.Observation> _init0 = Dafny.Helpers.Id<Func<Dafny.ISequence<src.DataModel.Observation>, BigInteger, Func<BigInteger, src.DataModel.Observation>>>((_2_filtered, _3_size) => ((System.Func<BigInteger, src.DataModel.Observation>)((_4_i) => {
+      Func<BigInteger, Bison.Core.Models.Observation> _init0 = Dafny.Helpers.Id<Func<Dafny.ISequence<Bison.Core.Models.Observation>, BigInteger, Func<BigInteger, Bison.Core.Models.Observation>>>((_2_filtered, _3_size) => ((System.Func<BigInteger, Bison.Core.Models.Observation>)((_4_i) => {
         return (_2_filtered).Select(_4_i);
       })))(_0_filtered, _1_size);
-      src.DataModel.Observation[] _nw0 = new src.DataModel.Observation[Dafny.Helpers.ToIntChecked(_1_size, "array size exceeds memory limit")];
+      Bison.Core.Models.Observation[] _nw0 = new Bison.Core.Models.Observation[Dafny.Helpers.ToIntChecked(_1_size, "array size exceeds memory limit")];
       for (var _i0_0 = 0; _i0_0 < new BigInteger(_nw0.Length); _i0_0++) {
         _nw0[(int)(_i0_0)] = _init0(_i0_0);
       }
