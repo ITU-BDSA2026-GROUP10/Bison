@@ -63,7 +63,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
-            .Where(obs => obs.IsDeleted != true)
+            .Where(obs => obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
         
