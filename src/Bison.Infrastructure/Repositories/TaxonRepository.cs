@@ -25,6 +25,15 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     public async Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId)
     {
         int numberOfObs = 32;
+
+        Taxon tax;
+        if (TaxonId.Contains(":"))
+        {
+            tax = ReadTaxFromDWCName(TaxonId);
+        } else
+        {
+            tax = ReadTaxFromVernacularName(TaxonId);
+        }    
         
         // Define the query - with our setup, EF Core translates this to an SQLite query in the background
         var query = _context.Observations
