@@ -49,7 +49,7 @@ public class UserTimelineModel : PageModel
         
         if (User.Identity.IsAuthenticated && name == author)
         {   
-            var auth = await _service.GetAuthor(author, email); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             Console.WriteLine("Dette er min observation: " + Text);
             int id;

@@ -42,8 +42,8 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
         
-            var auth = await _service.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
-            await _service.AddCommentPost(auth, comment, id);
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+            await _commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
@@ -64,8 +64,8 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
         
-            var auth = await _service.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
-            await _service.AddProposalPost(auth, proposal, id, taxonId);
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+            await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
         }
