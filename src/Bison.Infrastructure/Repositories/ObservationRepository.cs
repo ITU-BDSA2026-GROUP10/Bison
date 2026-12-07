@@ -1,0 +1,172 @@
+using Bison.Core.DTOs;
+using Bison.Core.Models;
+using Bison.Infrastructure.Context;
+using Microsoft.EntityFrameworkCore;
+
+namespace Bison.Infrastructure.Repositories;
+
+public interface IObservationRepository
+{
+    public Task<int> AddPost(Observation observation);
+    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page);
+    public Task<List<ObservationDTO>> ReadPosts(int page);
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page);
+    public Task<List<ObservationDTO>> ReadPostWithID(int ID);
+    public Task <int> AddFavorites(Author author, int id);
+    public Task<int> RemoveFavorites(Author author, int id);
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
+    public Observation ReadObservationWithID(int ID);
+}
+
+public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
+{
+    private readonly BisonDBContext _context;
+
+    public ObservationRepositoryClass(BisonDBContext context) : base(context)
+    {
+        _context = context;
+    }
+
+    public async Task<int> AddPost (Observation obs)
+    {
+        var auth = obs.Author;
+        if (await DoesThisAuthorExist(auth))
+        {
+            auth = await GetAuthorFromDatabase(auth.Name, auth.Email);
+        }
+        await _context.Observations.AddAsync(obs);
+       //_context.Add(post);
+        await _context.SaveChangesAsync();
+        return obs.PostId;
+    } 
+    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Observations
+            .Include(observation => observation.Author) //maybe this needs to be changed idk
+            .Where(observation => observation.Author.Name == author)
+            .OrderByDescending(observation => observation.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return GetObservationDTO(result);
+    }
+
+    public async Task<List<ObservationDTO>> ReadPosts(int page)
+    {
+        int numberOfObs = 32;
+        
+        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
+        var query = _context.Observations
+            .Include(obs => obs.Author)
+            .Include(obs => obs.Taxon)
+            .OrderByDescending(observation => observation.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+        
+        // Execute the query and store the results
+        var result = await query.ToListAsync();
+       
+        return GetObservationDTO(result);
+    }
+
+    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
+    {
+        //var observationsList = new List <ObservationDTO>();
+        
+        var observationQuery = _context.Observations
+        .Include(observation => observation.Author)
+        .Where(observation => observation.Taxon.dwc_TaxonID == id);
+        var result = await observationQuery.ToListAsync();
+
+        return GetObservationDTO(result);
+    }
+
+    public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = await observationQuery.ToListAsync();
+        
+        return GetObservationDTO(result);
+    }
+    public ObservationDTO GetObservationsFromId(Observation obs)
+    {
+        var posts = new ObservationDTO
+            {
+                PostID = obs.PostId,
+                AuthorID = obs.Author.AuthorId,
+                AuthorName = obs.Author.Name,
+                Text = obs.Text,
+                TimeStamp = obs.TimeStamp.ToString(),
+                Taxon = obs.Taxon
+            };
+        
+        return posts;
+    }
+    public async Task<ObservationDTO> ReadOnePostWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = await observationQuery.ToListAsync();
+        
+        return GetObservationsFromId(result.FirstOrDefault());
+    }
+    public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
+    {
+        List<ObservationDTO> observationDTOs = new List<ObservationDTO>();
+        if (author.FavoritePosts == null)
+        {
+            author.FavoritePosts = new List<int>();
+        }
+        var ids = author.FavoritePosts;
+         foreach (var id in ids)
+        {
+            var post = await ReadOnePostWithID(id);
+            
+            observationDTOs.Add(post);
+        }
+        return observationDTOs;
+    }
+
+    public async Task<int> AddFavorites(Author author, int id)
+    {
+        if(author.FavoritePosts == null)
+        {
+            author.FavoritePosts = new List<int>();
+        } 
+        if (!author.FavoritePosts.Contains(id))
+        {
+            author.FavoritePosts.Add(id);
+            await _context.SaveChangesAsync();
+            return id;
+        }
+       return id;
+    }
+
+    public async Task<int> RemoveFavorites(Author author, int id){
+        if (author.FavoritePosts.Contains(id))
+        {
+            author.FavoritePosts.Remove(id);
+            await _context.SaveChangesAsync();
+            return id;
+        }
+       return id;
+    }
+    public Observation ReadObservationWithID(int ID)
+    {
+        var observationQuery = _context.Observations
+            .Include(observation => observation.Author)
+            .Where(observation => observation.PostId == ID);
+
+        var result = observationQuery.ToList();
+        var obs = result.FirstOrDefault();
+
+        return obs;
+    }
+}

@@ -1,35 +1,34 @@
-@*@page 
-@model Bison.Web.Pages.CommentModel
-@using Microsoft.AspNetCore.Identity
 @using Bison.Core.Models
-@inject SignInManager<ApplicationUser> SignInManager
-@inject UserManager<ApplicationUser> UserManager
-@{
-    ViewData["Title"] = "Bison";
-    Layout = "Shared/_Layout";
-}
-
-<div>
-    @if (Model.Observations.Any() && Model.Comments.Any())
-    {
-        <ul id="messagelist" class="Comments">
-            @foreach (var com in Model.Comments)
+@using Bison.Web.Pages
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.Razor.Language.Intermediate
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Comment page</title>
+    </head>
+    <body>
+        @foreach (var comment in Model.Comments)
             {
+                
                 <li>
+                    <div>
                     <p>
-                        @com.Author
-                        @com.Message
-                        <small>&mdash; @com.Timestamp</small>
+                        <strong>
+                            <a href="/obs/@comment.Author">@comment.Author</a>
+                        </strong>
+                        @comment.Message
+                        <small>&mdash; @comment.Timestamp</small>
                     </p>
+                    </div>
                 </li>
             }
-        </ul>
-    }
-    else
-    {
-        <em>There are no observations with that taxon id so far.</em>
-    }
-</div>*@
+    </body>
+</html>
 
 
 

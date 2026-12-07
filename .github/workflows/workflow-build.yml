@@ -46,4 +46,4 @@ jobs:
       run: |
           export authentication__github__clientId="${{ secrets.GITHUBCLIENTID }}"
           export authentication__github__clientSecret="${{ secrets.GITHUBCLIENTSECRET }}"
-          dotnet test --no-build --verbosity normal
+          dotnet test

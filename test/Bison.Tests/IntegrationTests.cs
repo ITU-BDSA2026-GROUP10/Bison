@@ -7,6 +7,7 @@ using Bison.Infrastructure.Repositories;
 using System.Net;
 using Bison.Core.Models;
 using System.Net.Http.Json;
+using Bison.Tests.MocksAndStubs;
 using Microsoft.AspNetCore.Authorization;
 
 namespace Bison.Tests;
@@ -66,14 +67,14 @@ public class ObservationServiceIntegrationTest : IClassFixture<CustomWebApplicat
     public async Task GetObservationsReturnsSameTaskWithPageNrOneAndZero()
     {
         //Arrange
-        int one = 1;
-        int zero = 0;
         IPostRepository repository = new SinglePostRepository();
-        ObservationService service = new ObservationService(repository);
+        IObservationRepository observationRepository = new SingleObservationRepository();
+        PostService service = new PostService(repository);
+        ObservationService observationService = new ObservationService(observationRepository, repository);
         
         //Act
-        var result_One = await service.GetObservations(one);
-        var result_Zero = await service.GetObservations(zero);
+        var result_One = await observationService.GetObservations(1);
+        var result_Zero = await observationService.GetObservations(0);
         
         //Assert
         Assert.Equal(result_One, result_Zero);

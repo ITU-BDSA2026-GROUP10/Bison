@@ -1,4 +1,5 @@
 using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
 
@@ -7,12 +8,12 @@ namespace Bison.Infrastructure.Services;
 public interface IPostService
 {
     public int ValidPageNumber(int page);
-    public int AddObservationPost(Author author, string text);
-    public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
-    public int AddObservationPostWithPicture(Author author, string text, string license);
+    //public int AddObservationPost(Author author, string text);
+    //public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
+    //public int AddObservationPostWithPicture(Author author, string text, string license);
     public Task<Author> SetAuthor(string name, string email);
-    public Task AddFavorites(Author author, int id);
-    public Task RemoveFavorites(Author author, int id);
+    //public Task AddFavorites(Author author, int id);
+    //public Task RemoveFavorites(Author author, int id);
     public Task<Author> GetAuthor(string name, string email);
 }
 
@@ -37,7 +38,7 @@ public class PostService : IPostService
         return page;
     }
 
-    public int AddObservationPost(Author author, string text)
+    /*public int AddObservationPost(Author author, string text)
     {
         int postid = postRepository.GetMaxPostId() + 1;
 
@@ -48,27 +49,27 @@ public class PostService : IPostService
             PostId = postid,
             TimeStamp = DateTime.Now
         };
-        postRepository.AddPost(obs);
+        observationRepository.AddPost(obs);
         return postid;
-    }
+    }*/
 
-    public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author)
+    /*public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author)
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
 
         //var observationDTOs = author.FavoritePosts;//await postRepository.GetFavoritesFromAuthor(author);
 
-        var observationDTOs = await postRepository.GetFavoritesFromAuthor(author);
+        var observationDTOs = await observationRepository.GetFavoritesFromAuthor(author);
         /*foreach(var DTO in observationDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
         }
-        return observations;*/
+        return observations;
         return GetObservationViewModels(observationDTOs);
-    }
+    }*/
 
-    public int AddObservationPostWithPicture(Author author, string text, string license)
+    /*public int AddObservationPostWithPicture(Author author, string text, string license)
     {
         int postid = postRepository.GetMaxPostId() + 1;
 
@@ -82,14 +83,11 @@ public class PostService : IPostService
         };
         postRepository.AddPost(obs);
         return postid;
-    }
+    }*/
 
     public async Task<Author> SetAuthor(string name, string email)
     {
-        var parts = name.Split('@');
-        var n = parts[0];
-
-        Author author = new Author{Name = n, Email = email};
+        Author author = new Author{Name = name, Email = email};
         var result = 0;
         if (await postRepository.DoesThisAuthorExist(author))
         {
@@ -103,7 +101,7 @@ public class PostService : IPostService
         return author;
     }
 
-    public async Task AddFavorites(Author author, int id)
+    /*public async Task AddFavorites(Author author, int id)
     {
         await postRepository.AddFavorites(author, id);
     }
@@ -111,7 +109,7 @@ public class PostService : IPostService
     public async Task RemoveFavorites(Author author, int id)
     {
         await postRepository.RemoveFavorites(author, id);
-    }
+    }*/
 
     public async Task<Author> GetAuthor(string name, string email)
     {
