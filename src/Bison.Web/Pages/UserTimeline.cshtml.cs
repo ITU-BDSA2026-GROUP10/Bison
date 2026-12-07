@@ -39,10 +39,6 @@ public class UserTimelineModel : PageModel
         Photo = photo;
         License = license;
         
-        Console.WriteLine("Observation: " + Text);
-        Console.WriteLine("Photo: " + Photo);
-        Console.WriteLine("License: " + License);
-         
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
