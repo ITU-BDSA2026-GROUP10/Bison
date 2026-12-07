@@ -42,13 +42,13 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         await _context.SaveChangesAsync();
         return obs.PostId;
     } 
-    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
+    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string authoremail, int page)
     {
         int numberOfObs = 32;
 
         var query = _context.Observations
             .Include(observation => observation.Author) //maybe this needs to be changed idk
-            .Where(observation => observation.Author.Name == author && observation.IsDeleted == false)
+            .Where(observation => observation.Author.Email == authoremail && observation.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 

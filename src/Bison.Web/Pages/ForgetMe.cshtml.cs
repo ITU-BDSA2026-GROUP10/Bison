@@ -57,7 +57,7 @@ public class ForgetMeModel : PageModel
     public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
+        if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
             var parts = email.Split('@');
@@ -66,15 +66,21 @@ public class ForgetMeModel : PageModel
             var auth = await _postService.GetAuthor(name, email);
             var me = await _userManager.GetUserAsync(User);
             var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
-            if (mail != auth.Email || auth == null)
+            if (mail != auth.Email)
             {
                 return Forbid();
+            } 
+            if (auth == null)
+            {
+                //maybe their username is not unique and we want them to change it...
+                //how do we do that?
+                return Forbid(); //Just until we figure it out
             }
 
             //var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
-            await _observationService.DeleteObservationsByAuthor(auth.Name, page);
-            await _commentService.DeleteCommentsByAuthor(auth.Name, page);
-            await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
+            await _observationService.DeleteObservationsByAuthor(auth.Email, page);
+            await _commentService.DeleteCommentsByAuthor(auth.Email, page);
+            await _proposalService.DeleteProposalsByAuthor(auth.Email, page);
             await _postService.DeleteAuthor(auth);
 
             //From here i tried to follow this: https://www.iditect.com/faq/csharp/how-to-sign-out-other-user-in-aspnet-core-identity.html
@@ -102,7 +108,7 @@ public class ForgetMeModel : PageModel
     }
     public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author/*, [FromRoute] string email*/)
     {
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
+        if (User.Identity.IsAuthenticated)
         {
             string mail = User.Identity.Name;
             var parts = mail.Split('@');

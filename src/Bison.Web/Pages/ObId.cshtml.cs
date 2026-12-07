@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
+using Microsoft.AspNetCore.Identity;
 using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
@@ -16,6 +17,9 @@ public class ObIdModel : PageModel
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
     private readonly IObservationService _observationService;
+    private readonly UserManager<ApplicationUser> _userManager;
+    
+     
     public List<ObservationViewModel> Observations { get; set; }
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
@@ -23,13 +27,14 @@ public class ObIdModel : PageModel
 
     public int CurrentPage { get; set; }
 
-    public ObIdModel(IPostService postService, ITaxonService taxonService, ICommentService commentService, IProposalService proposalService, IObservationService observationService)
+    public ObIdModel(UserManager<ApplicationUser> userManager, IPostService postService, ITaxonService taxonService, ICommentService commentService, IProposalService proposalService, IObservationService observationService)
     {
         _postService = postService;
         _taxonService = taxonService;
         _commentService = commentService;
         _proposalService = proposalService;
         _observationService = observationService;
+        _userManager = userManager;
     }
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
@@ -42,7 +47,14 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
         
-            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+            var auth = await _postService.GetAuthor(name, email);
+            var me = await _userManager.GetUserAsync(User);
+            var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
+            if (mail != auth.Email)
+            {
+                return Forbid();
+            } 
+
             await _commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
@@ -64,7 +76,14 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
         
-            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+            var auth = await _postService.GetAuthor(name, email); 
+            var me = await _userManager.GetUserAsync(User);
+            var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
+            if (mail != auth.Email)
+            {
+                return Forbid();
+            } 
+
             await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to

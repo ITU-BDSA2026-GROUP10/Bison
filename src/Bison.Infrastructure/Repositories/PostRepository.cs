@@ -41,17 +41,19 @@ public class PostRepositoryClass : IPostRepository
     public async Task<Author> GetAuthorFromDatabase(string name, string email)
     {
         var author = await _context.Authors
-            .FirstOrDefaultAsync(a => a.Name == name && a.Email == email);
+            .FirstOrDefaultAsync(a => a.Email == email);
 
         if (author != null)
         {
             return author;
         }
 
-        author = new Author{Name = name, Email = email};
+        author = new Author{Name = email.Split("@")[0], Email = email};
 
+        await AddAuthor(author, author.AuthorId);
+        /*
         _context.Authors.Add(author);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync();*/
 
         return author;
     }
@@ -59,6 +61,7 @@ public class PostRepositoryClass : IPostRepository
     public async Task<bool> DoesThisAuthorExist (Author author)
     {
         var query = _context.Posts.Where(post => post.Author.Name == author.Name);
+        //var query2 = _context.Authors.Where(auth => auth.AuthorId == author.AuthorId);
 
         var result = await query.ToListAsync();
         
@@ -94,12 +97,33 @@ public class PostRepositoryClass : IPostRepository
         return max;
     }
 
+    private async Task<bool> IsUserNameTaken(string name)
+    {
+         var query = _context.Authors
+            .Where(author => author.Name == name);
+        var result = await query.ToListAsync();
+
+        if (result.Any() || result != null)
+        {
+            return true;
+        } else
+        {
+            return false;
+        }
+    }
+
     public async Task<int> AddAuthor(Author author, int authorId)
     {
         if (author.AuthorId == 0 && authorId != 0){author.AuthorId = authorId;}
-        _context.Authors.Add(author);
-        await _context.SaveChangesAsync();
-        return author.AuthorId;
+        var userNameIsTaken = await IsUserNameTaken(author.Name);
+        if (userNameIsTaken) { 
+            throw new Exception("Choose a different username");}
+        else
+        {
+            _context.Authors.Add(author);
+            await _context.SaveChangesAsync();
+            return author.AuthorId;
+        }
     }
 
     public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)

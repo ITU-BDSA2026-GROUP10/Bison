@@ -14,7 +14,9 @@ public class UserTimelineModel : PageModel
 {
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
-    // This is a comment
+    private readonly UserManager<ApplicationUser> _userManager;
+    
+     
     public List<ObservationViewModel> Observations { get; set; }
 
     public int CurrentPage { get; set; }
@@ -27,10 +29,11 @@ public class UserTimelineModel : PageModel
     //[BindProperty]
     //public InputModel Input {get; set;}
 
-    public UserTimelineModel(IPostService postService, IObservationService observationService)
+    public UserTimelineModel( UserManager<ApplicationUser> userManager, IPostService postService, IObservationService observationService)
     {
         _postService = postService;
         _observationService = observationService;
+        _userManager = userManager;
     }
     
     public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromRoute] string author)
@@ -45,7 +48,14 @@ public class UserTimelineModel : PageModel
         
         if (User.Identity.IsAuthenticated && name == author)
         {   
-            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(author, email); 
+            var me = await _userManager.GetUserAsync(User);
+            var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
+            if (mail != auth.Email)
+            {
+                return Forbid();
+            } 
+
             //_service.AddObservationPost(auth, observation);
             Console.WriteLine("Dette er min observation: " + Text);
             int id;

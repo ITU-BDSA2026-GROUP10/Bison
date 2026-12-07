@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.ViewModel;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore.Infrastructure.Internal;
 using Bison.Core.Models;
 using System.Transactions;
@@ -12,6 +13,8 @@ public class PublicModel : PageModel
 {
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
+    private readonly UserManager<ApplicationUser> _userManager;
+    
     public List<ObservationViewModel> Observations { get; set; }
     
     //public List<CommentViewModel> Comments { get; set; }
@@ -23,10 +26,11 @@ public class PublicModel : PageModel
 
     public int counter {get; set;}
 
-    public PublicModel(IPostService postService, IObservationService observationService)
+    public PublicModel(UserManager<ApplicationUser> userManager, IPostService postService, IObservationService observationService)
     {
         _postService = postService;
         _observationService = observationService;
+        _userManager = userManager;
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
@@ -34,7 +38,14 @@ public class PublicModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(name, email);
+        var me = await _userManager.GetUserAsync(User);
+        var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
+        if (mail != auth.Email)
+        {
+            return Forbid();
+        }
+
         counter++;
         await _observationService.AddFavorites(auth, id);
         return RedirectToPage("Public");

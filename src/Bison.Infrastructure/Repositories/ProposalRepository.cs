@@ -63,7 +63,7 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var query = _context.Proposals
             .Include(proposal => proposal.Author)
             .Include(proposal => proposal.Taxon)
-            .Where(proposal => proposal.Author.Name == author 
+            .Where(proposal => proposal.Author.Email == author 
             && proposal.IsDeleted == false)
             .OrderByDescending(proposal => proposal.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);

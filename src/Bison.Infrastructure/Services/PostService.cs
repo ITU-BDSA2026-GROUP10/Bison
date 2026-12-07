@@ -54,7 +54,14 @@ public class PostService : IPostService
 
     public async Task<Author> GetAuthor(string name, string email)
     {
-        return await postRepository.GetAuthorFromDatabase(name, email);
+        try
+        {
+            return await postRepository.GetAuthorFromDatabase(name, email);
+        } catch
+        {
+            return null;
+        }
+        
     }
 
     public List<ObservationViewModel> GetObservationViewModels (List<ObservationDTO> observationDTOs)

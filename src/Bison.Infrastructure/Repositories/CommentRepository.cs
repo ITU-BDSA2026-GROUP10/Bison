@@ -58,7 +58,7 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
 
         var query = _context.Comments
             .Include(comment => comment.Author)
-            .Where(comment => comment.Author.Name == author
+            .Where(comment => comment.Author.Email == author
             && comment.IsDeleted == false)
             .OrderByDescending(comment => comment.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);

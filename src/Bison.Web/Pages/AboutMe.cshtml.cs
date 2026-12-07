@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
 using System.ComponentModel.Design;
 using Bison.Infrastructure.Servies;
+using System.Reflection.Metadata;
 
 namespace Bison.Web.Pages;
 
@@ -17,6 +18,10 @@ public class AboutMeModel : PageModel
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
 
+     private readonly UserManager<ApplicationUser> _userManager;
+    
+     
+
     // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
     public List<ObservationViewModel> Comments { get; set; }
@@ -26,12 +31,13 @@ public class AboutMeModel : PageModel
 
     public string Author { get; set; }
 
-    public AboutMeModel(IPostService postService, IObservationService observationService, ICommentService commentService, IProposalService proposalService)
+    public AboutMeModel(UserManager<ApplicationUser> userManager, IPostService postService, IObservationService observationService, ICommentService commentService, IProposalService proposalService)
     {
         _postService = postService;
         _observationService = observationService;
         _commentService = commentService;
         _proposalService = proposalService;
+        _userManager = userManager;
     }
 
     /// <summary>
@@ -41,7 +47,7 @@ public class AboutMeModel : PageModel
     /// <returns>page</returns>
     public async Task<IActionResult> OnPostForget([FromRoute] string author)
     {
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
+        if (User.Identity.IsAuthenticated)
         {
             return RedirectToPage("ForgetMe", new { author = author }); 
         }
