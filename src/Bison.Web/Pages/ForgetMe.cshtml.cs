@@ -94,12 +94,11 @@ public class ForgetMeModel : PageModel
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
-            string email = User.Identity.Name;
-            var parts = email.Split('@');
+            string mail = User.Identity.Name;
+            var parts = mail.Split('@');
             string name = parts[0];
 
-            var auth = await _postService.GetAuthor(name, email);
-
+            var auth = await _postService.GetAuthor(name, mail);
             await _postService.DeleteAuthor(auth);
             //update old observations and other posts to have a default user
             //Anonomys 
