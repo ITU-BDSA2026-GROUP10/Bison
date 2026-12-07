@@ -1,0 +1,207 @@
+using Microsoft.AspNetCore.Mvc.Testing;
+//using Microsoft.VisualStudio.TestPlatform.TestHost;
+//using Microsoft.AspNetCore.Mvc.Testing;
+using Xunit;
+using Bison.Infrastructure.Services;
+using Bison.Infrastructure.Repositories;
+using Bison.Infrastructure.ViewModel;
+using Bison.Core.DTOs;
+using System.Net;
+using Bison.Core.Models;
+using System.Net.Http.Json;
+using Bison.Tests.MocksAndStubs;
+using Microsoft.AspNetCore.Authorization;
+using System.Reflection.Metadata.Ecma335;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Testing;
+using System.Net;
+using System.Threading.Tasks;
+using System.Reflection;
+using Microsoft.AspNetCore.Http;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Bison.Infrastructure.Context;
+using FluentAssertions;
+
+namespace Bison.Tests.RepositoryTest;
+
+public class TaxonRepositoryTests
+{
+    private IPostRepository _postRepository;
+    private ITaxonRepository _taxonRepository;
+    private Author author;
+    private Taxon rootTaxon;
+    private Taxon firstChildTaxon;
+    private Taxon unrelatedTaxon;
+    private DateTime timestamp;
+    private Observation ROOTobservation;
+    private Observation CHILDobservation;
+    private Observation UNRELATEDobservation;
+
+    public TaxonRepositoryTests()
+    {
+        _postRepository = new PostRepositoryClass(null);
+        _taxonRepository = new TaxonRepositoryClass(null);
+
+        author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+
+        rootTaxon = new Taxon{TaxonId = 10, dwc_TaxonID = "ROOT TAXON DWC", VernacularName = "ROOT TAXON VERNACULAR", Parent = null};
+        firstChildTaxon = new Taxon{TaxonId = 11, dwc_TaxonID = "CHILD TAXON DWC", VernacularName = "CHILD TAXON VERNACULAR", Parent = rootTaxon};
+        unrelatedTaxon = new Taxon{TaxonId = 12, dwc_TaxonID = "UNRELATED TAXON DWC", VernacularName = "UNRELATED TAXON VERNACULAR", Parent = null};
+    
+        timestamp = DateTime.Now;
+
+        ROOTobservation = new Observation{
+            Author = author, 
+            Taxon = rootTaxon,
+            TimeStamp = timestamp
+        };
+
+        CHILDobservation = new Observation
+        {
+            Author = author, 
+            Taxon = firstChildTaxon,
+            TimeStamp = timestamp
+        };
+        
+        UNRELATEDobservation = new Observation
+        {
+            Author = author, 
+            Taxon = unrelatedTaxon,
+            TimeStamp = timestamp
+        };
+    }
+
+    public void SetUp(BisonDBContext context)
+    {
+        context.Database.EnsureCreated();
+
+        _postRepository = new PostRepositoryClass(context);
+        _taxonRepository = new TaxonRepositoryClass(context);
+        
+        //Act
+        context.Taxons.Add(rootTaxon);
+        context.Taxons.Add(firstChildTaxon);
+        context.Taxons.Add(unrelatedTaxon);
+        
+        context.Observations.Add(ROOTobservation);
+        context.Observations.Add(CHILDobservation);
+        context.Observations.Add(UNRELATEDobservation);
+        
+        context.SaveChanges();
+    }
+    
+    [Theory]
+    [InlineData("ROOT TAXON VERNACULAR", 2, "ROOT TAXON VERNACULAR", "CHILD TAXON VERNACULAR")]
+    public async Task FilterByRootIncludesRootAndChild(string taxonId, int expectedAmount, string firstVernacular, string secondVernacular)
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            SetUp(context);
+            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var firstObservation = result[0];
+            var secondObservation = result[1];
+
+            var unrelatedDTO = new ObservationDTO{
+                AuthorID = UNRELATEDobservation.Author.AuthorId,
+                AuthorName = UNRELATEDobservation.Author.Name,
+                TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
+                PostID = UNRELATEDobservation.PostId,
+                Taxon = UNRELATEDobservation.Taxon.VernacularName
+            };
+
+            var relatedRootDTO = new ObservationDTO{
+                AuthorID = ROOTobservation.Author.AuthorId,
+                AuthorName = ROOTobservation.Author.Name,
+                TimeStamp = ROOTobservation.TimeStamp.ToString(),
+                PostID = ROOTobservation.PostId,
+                Text = null,
+                Taxon = ROOTobservation.Taxon.VernacularName
+            };
+
+            var relatedChildDTO = new ObservationDTO{
+                AuthorID = CHILDobservation.Author.AuthorId,
+                AuthorName = CHILDobservation.Author.Name,
+                TimeStamp = CHILDobservation.TimeStamp.ToString(),
+                PostID = CHILDobservation.PostId,
+                Text = null,
+                Taxon = CHILDobservation.Taxon.VernacularName
+            };
+ 
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(relatedRootDTO).
+                And.ContainEquivalentOf(relatedChildDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(firstVernacular);
+            secondObservation.Taxon.Should().Be(secondVernacular);
+        }
+    }
+
+    [Theory]
+    [InlineData("CHILD TAXON VERNACULAR", 1, "CHILD TAXON VERNACULAR")]
+    public async Task FilterByChildDoesntIncludesRoot(string taxonId, int expectedAmount, string vernacular)
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            SetUp(context);
+            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var firstObservation = result[0];
+
+            var unrelatedDTO = new ObservationDTO{
+                AuthorID = UNRELATEDobservation.Author.AuthorId,
+                AuthorName = UNRELATEDobservation.Author.Name,
+                TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
+                PostID = UNRELATEDobservation.PostId,
+                Taxon = UNRELATEDobservation.Taxon.VernacularName
+            };
+
+            var RootDTO = new ObservationDTO{
+                AuthorID = ROOTobservation.Author.AuthorId,
+                AuthorName = ROOTobservation.Author.Name,
+                TimeStamp = ROOTobservation.TimeStamp.ToString(),
+                PostID = ROOTobservation.PostId,
+                Text = null,
+                Taxon = ROOTobservation.Taxon.VernacularName
+            };
+
+            var ChildDTO = new ObservationDTO{
+                AuthorID = CHILDobservation.Author.AuthorId,
+                AuthorName = CHILDobservation.Author.Name,
+                TimeStamp = CHILDobservation.TimeStamp.ToString(),
+                PostID = CHILDobservation.PostId,
+                Text = null,
+                Taxon = CHILDobservation.Taxon.VernacularName
+            };
+ 
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(ChildDTO).
+                And.NotContainEquivalentOf(RootDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(vernacular);
+        }
+    }
+}
+//andre tests
+//de test vi har lavet men med DWC i stedet for vernacular - ændre vernacular name i felterne til at være null
+//en med root, child, grandchild, hvor grandchild dukker op når man filtrerer efter root (var en bug)
+//filter på et helt andet taxon vil få ingen af de andre observationer til at dukke op
