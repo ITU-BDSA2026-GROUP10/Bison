@@ -116,6 +116,18 @@ public class PostRepositoryClass : IPostRepository
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
         {
+            string t = "";
+            if (obs.Taxon != null)
+            {
+                if(obs.Taxon.VernacularName != null)
+                {
+                    t = obs.Taxon.VernacularName;
+                } else
+                {
+                    t = obs.Taxon.dwc_TaxonID;
+                }
+            }
+            
             posts.Add(new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -125,7 +137,7 @@ public class PostRepositoryClass : IPostRepository
                 //make timestamp an int!
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon
+                Taxon = t
             });
         }
         return posts;

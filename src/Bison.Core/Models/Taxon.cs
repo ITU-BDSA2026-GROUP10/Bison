@@ -9,11 +9,25 @@ public class Taxon
 
     public bool isSubTaxon(Taxon taxon)
     {
+        if (taxon == this)
+        {
+            return true;
+        }
+        if(VernacularName != null)
+        {
+            Console.WriteLine( "--------------------------------" + taxon.VernacularName);
+        } else
+        {
+            Console.WriteLine( "--------------------------------" + taxon.dwc_TaxonID);
+        }
+        Console.WriteLine("Is taxon.Children null? " + taxon.Children);
+        if(taxon.Children == null)
+        {
+            Console.WriteLine("NO CHILDREN!!!!");
+            return false;
+        }
+        Console.WriteLine(taxon.Children.Contains(this));
+        Console.WriteLine("Children size " + taxon.Children.Count());
         return taxon.Children.Contains(this);
-    }
-
-    public Taxon getTaxon()
-    {
-        return this;
     }
 }

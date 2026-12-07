@@ -27,7 +27,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         int numberOfObs = 32;
 
         Taxon tax;
-        if (TaxonId.Contains(":"))
+        if (TaxonId.Contains(':'))
         {
             tax = ReadTaxFromDWCName(TaxonId);
         } else
@@ -39,15 +39,29 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
-            .Where(obs => obs.Taxon.dwc_TaxonID == TaxonId || obs.Taxon.VernacularName == TaxonId)
-            .OrderByDescending(observation => observation.TimeStamp)
-            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+            .Where(obs => obs.Taxon != null /*&& (obs.Taxon.dwc_TaxonID == TaxonId || obs.Taxon.VernacularName == TaxonId)*/)
+            .OrderByDescending(observation => observation.TimeStamp);
+            //.Skip((page-1) * numberOfObs).Take(numberOfObs);
         
         // Execute the query and store the results
         var result = await query.ToListAsync();
-       
-        return GetObservationDTOs(result);
+
+        var taxons = await GetAllTaxonsAGAIN();
+        foreach (var taxon in taxons){
+            Console.WriteLine("%%%%%%%%%%%%%%%%% I AM: " + taxon.dwc_TaxonID);
+            if(taxon.Children != null){
+                Console.WriteLine("+++++++++++++++++NUMBER OF CHILDREN:" + taxon.Children.Count());
+            } else {
+                Console.WriteLine("+++++++++++++++++NUMBER OF CHILDREN: 0");
+            }
+        }
+
+        var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
+        Console.WriteLine("########################################Filter fra dafny " + filt);
+        Console.WriteLine(filt.Count());
+        return GetObservationDTOs(filt.ToList<Observation>());
     }
+
     public Taxon ReadTaxonWithID(int id)
     {
         var taxonQuery = _context.Taxons
@@ -75,6 +89,16 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         }
         return taxons;
     }   
+
+    public async Task<List<Taxon>> GetAllTaxonsAGAIN ()
+    {
+        var query = _context.Taxons;
+
+        var queryResult = await query.ToListAsync();
+        
+        return queryResult;
+    }   
+
     public Taxon ReadTaxFromVernacularName(string VernacularName)
     {
 
@@ -83,7 +107,13 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
         var result = taxonQuery.ToList();
         var tax = result.FirstOrDefault();
-        
+        if(tax != null)
+        {
+            Console.WriteLine("------------------------------taxon:" + tax.VernacularName);
+        } else
+        {
+            Console.WriteLine("TAXON IS NULL TAXON IS NULL TAXON IS NULL");
+        }
         return tax;
     }
 
@@ -95,7 +125,13 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
         var result = taxonQuery.ToList();
         var tax = result.FirstOrDefault();
-        
+        if(tax != null)
+        {
+            Console.WriteLine("------------------------------taxon:" + tax.dwc_TaxonID);
+        } else
+        {
+            Console.WriteLine("TAXON IS NULL TAXON IS NULL TAXON IS NULL");
+        }
         return tax;
     }
 }

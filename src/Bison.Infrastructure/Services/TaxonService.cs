@@ -30,7 +30,7 @@ public class TaxonService : PostService, ITaxonService
         this.observationRepository = observationRepository;
     }
 
-    public List<ObservationDTO> Filter(string id, List<ObservationDTO> observations){
+    /*public List<ObservationDTO> Filter(string id, List<ObservationDTO> observations){
         List <ObservationDTO> filteredObservations = new List<ObservationDTO>();
         
         foreach(var ob in observations){
@@ -43,7 +43,7 @@ public class TaxonService : PostService, ITaxonService
                     /*Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent Vernacular name:" + ob.Taxon.Parent.VernacularName);
                     Console.WriteLine("!!!!!!!!!!!!!!!!!!My dwc_TaxonID name:" + ob.Taxon.dwc_TaxonID);
                     Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent dwc_TaxonID name:" + ob.Taxon.Parent.dwc_TaxonID);*/
-                }
+                /*}
 
 
                 if(ob.Taxon.VernacularName != null)
@@ -51,13 +51,13 @@ public class TaxonService : PostService, ITaxonService
                     
                     if(ob.Taxon.VernacularName.Equals(id)) {
                         filteredObservations.Add(ob);
-                    } else if (ob.Taxon.Parent != null /*&& (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)*/){
-                        var parent = ob.Taxon.Parent;
+                    } else if (ob.Taxon.Parent != null /*&& (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){*/
+                        /*var parent = ob.Taxon.Parent;
                         while (parent != null)
                         { 
                             //Console.WriteLine("I HAVE A PARENT!!!!!!!!!!");
                             //Console.WriteLine("!!!!!!!!!!!!!!!!!!My Vernacular name:" + ob.Taxon.VernacularName);
-                            if (/*ob.Taxon.Parent != null && */ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id){
+                            if (/*ob.Taxon.Parent != null && *//*ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id){
                                 filteredObservations.Add(ob);
                             }
                             parent = parent.Parent;
@@ -76,22 +76,22 @@ public class TaxonService : PostService, ITaxonService
                             }
                         }
                         */
-                    } 
+                    /*} 
                 } else
                 {
                     if(ob.Taxon.dwc_TaxonID.Equals(id)) {
                         filteredObservations.Add(ob);
                     } else {
-                        if (ob.Taxon.Parent != null /*&& (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)*/){
-                        {
+                        if (ob.Taxon.Parent != null /*&& (ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id)){*/
+                        //{
                             /*Console.WriteLine("!!!!!!!!!!!!!!!!!!Parent name:" + ob.Taxon.Parent.dwc_TaxonID);
                             Console.WriteLine("!!!!!!!!!!!!!!!!!!My name:" + ob.Taxon.dwc_TaxonID);
                         
                             filteredObservations.Add(ob);*/
-                            var parent = ob.Taxon.Parent;
+                            /*var parent = ob.Taxon.Parent;
                             while (parent != null)
                             { 
-                                if (/*ob.Taxon.Parent != null &&*/ ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id){
+                                if (/*ob.Taxon.Parent != null &&*/ /*ob.Taxon.Parent.VernacularName == id || ob.Taxon.Parent.dwc_TaxonID == id){
                                     filteredObservations.Add(ob);
                                 }
                                 parent = parent.Parent;
@@ -106,13 +106,14 @@ public class TaxonService : PostService, ITaxonService
                                 }
                             }
                         }*/
+                    /*
                     }
                 }
                 } 
             }
         }
         return filteredObservations;
-    }
+    }*/
 
 
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
@@ -121,7 +122,9 @@ public class TaxonService : PostService, ITaxonService
 
         var observationDTOs = await observationRepository.ReadPosts();
 
-        List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
+        List<ObservationDTO> filteredObservations = await taxonRepository.FilterByTaxon(page, id);
+
+        //List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
         /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
        // List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
         List<ObservationDTO> filteredObservations = await postRepository.FilterByTaxon(page, id);

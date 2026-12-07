@@ -112,6 +112,17 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {
+        string t = "";
+            if (obs.Taxon != null)
+            {
+                if(obs.Taxon.VernacularName != null)
+                {
+                    t = obs.Taxon.VernacularName;
+                } else
+                {
+                    t = obs.Taxon.dwc_TaxonID;
+                }
+            }
         var posts = new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -119,7 +130,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon
+                Taxon = t
             };
         
         return posts;
