@@ -1,3 +1,4 @@
+using System.Net;
 using System.Threading.Tasks;
 using System.Threading.Tasks.Dataflow;
 using System.Transactions;
@@ -21,12 +22,12 @@ public interface IObservationService
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
     public Task DeleteObservationsByAuthor(string author, int page);
-    //public Task UpdateUserInfo(string author, string email);
+    public Task DeleteAuthor(Author author);
 }
 
 public class ObservationService : PostService, IObservationService
 {
-    
+
     private IObservationRepository observationRepository;
     private IPostRepository postRepository;
     private List<ObservationViewModel> _obs;
@@ -45,9 +46,9 @@ public class ObservationService : PostService, IObservationService
         var observationDTOs = await observationRepository.ReadPosts(page);
 
         return GetObservationViewModels(observationDTOs);
-    } 
+    }
 
-    public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
+    public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page)
     {
         // filter by the provided author name
         page = ValidPageNumber(page);
@@ -60,19 +61,20 @@ public class ObservationService : PostService, IObservationService
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
     {
 
-        if (id == 0) 
+        if (id == 0)
         {
             return await GetObservations(1); //has to include await since we're returning a task
-        } else if (page == 0)
+        }
+        else if (page == 0)
         {
             page = 1;
         }
-        var observationDTOs = await observationRepository.ReadPostWithID(id);     
-        return GetObservationViewModels(observationDTOs); 
-         /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadPostWithID(id);
-        
-        observations = GetObservationViewModels(observationDTOs);*/
+        return GetObservationViewModels(observationDTOs);
+        /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
+       var observationDTOs = await observationRepository.ReadPostWithID(id);
+
+       observations = GetObservationViewModels(observationDTOs);*/
     }
 
 
@@ -83,7 +85,7 @@ public class ObservationService : PostService, IObservationService
 
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadObservationsWithTaxonId(id, page);
-        
+
         return GetObservationViewModels(observationDTOs);
     }
 
@@ -156,10 +158,4 @@ public class ObservationService : PostService, IObservationService
     {
         await observationRepository.DeleteObservationsByAuthor(author, page);
     }
-
-    /*public async Task UpdateUserInfo(string author, string email)
-    {
-        var auth = postRepository.GetAuthorFromDatabase(author,email);
-        await observationRepository.SetDeletedBoolToTrue(auth);
-    }*/
 }

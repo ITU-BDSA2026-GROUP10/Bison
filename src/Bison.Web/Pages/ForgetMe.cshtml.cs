@@ -57,7 +57,11 @@ public class ForgetMeModel : PageModel
         CurrentPage = _postService.ValidPageNumber(page);
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
-            var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+
+            var auth = await _postService.GetAuthor(name, email);
             await _observationService.DeleteObservationsByAuthor(auth.Name, page);
             await _commentService.DeleteCommentsByAuthor(auth.Name, page);
             await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
@@ -90,7 +94,13 @@ public class ForgetMeModel : PageModel
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
-            /*observationService.UpdateUserInfo(author, email);
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+
+            var auth = await _postService.GetAuthor(name, email);
+
+            await _postService.DeleteAuthor(auth);
             //update old observations and other posts to have a default user
             //Anonomys 
             //But don't delete anything actually (except maybe for author)*/

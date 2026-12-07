@@ -11,7 +11,7 @@
 <div class=page>
     <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
     <div class=navigation>
-        @if (User.Identity?.IsAuthenticated == true && User.Identity.Name != null)
+        @if (User.Identity?.IsAuthenticated == true && User.Identity.Name != null )
         {
             string @email = User.Identity.Name;
             var parts = email.Split('@');

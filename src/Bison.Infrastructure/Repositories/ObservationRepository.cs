@@ -18,7 +18,7 @@ public interface IObservationRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
     public Task DeleteObservationsByAuthor(string author, int page);
-    //public Task SetDeletedBoolToTrue (Author author);
+    public Task DeleteAuthor(Author author);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -203,10 +203,4 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         await _context.SaveChangesAsync();
     }
-
-    /*public async Task SetDeletedBoolToTrue (Author author)
-    {
-        author.IsDeleted = true;
-        await _context.SaveChangesAsync;
-    }*/
 }
