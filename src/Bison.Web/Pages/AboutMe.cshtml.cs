@@ -34,14 +34,14 @@ public class AboutMeModel : PageModel
         _proposalService = proposalService;
     }
 
-/// <summary>
-/// This returns to a different page where you can choose different options for forgetting
-/// </summary>
-/// <param name="author"></param>
-/// <returns>page</returns>
+    /// <summary>
+    /// This returns to a different page where you can choose different options for forgetting
+    /// </summary>
+    /// <param name="author"></param>
+    /// <returns>page</returns>
     public async Task<IActionResult> OnPostForget([FromRoute] string author)
     {
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author)
+        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
         {
             return RedirectToPage("ForgetMe", new { author = author }); 
         }
@@ -49,7 +49,6 @@ public class AboutMeModel : PageModel
         {
             return Forbid();
         }
-
     }
 
 

@@ -1,4 +1,4 @@
-@page "/forget/{author}"
+@page "/forget/{author?}"
 @model Bison.Web.Pages.ForgetMeModel
 @using Microsoft.AspNetCore.Identity
 @using Bison.Core.Models
@@ -8,12 +8,13 @@
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
     var routeName = HttpContext.GetRouteValue("author");
-}
-@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
-{
     string @email = routeName.ToString();
     string[] parts = email.Split('@');
     string @name = parts[0];
+}
+
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == @name)
+{
 
     <div>
         <h1>Forget posts</h1>

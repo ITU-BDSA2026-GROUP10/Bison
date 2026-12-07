@@ -8,6 +8,7 @@ using Bison.Core.Models;
 using System.ComponentModel.Design;
 using Bison.Infrastructure.Servies;
 using System.Reflection.Metadata;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Bison.Web.Pages;
 
@@ -30,9 +31,9 @@ public class ForgetMeModel : PageModel
     public string Author { get; set; }
 
     public ForgetMeModel(
-        IPostService postService, 
-        IObservationService observationService, 
-        ICommentService commentService, 
+        IPostService postService,
+        IObservationService observationService,
+        ICommentService commentService,
         IProposalService proposalService,
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager
@@ -52,16 +53,18 @@ public class ForgetMeModel : PageModel
    /// <param name="author">this person</param>
    /// <param name="page">the page number for pagination</param>
    /// <returns>new page</returns>
+   [Authorize]
     public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author)
+        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
         {
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
 
             var auth = await _postService.GetAuthor(name, email);
+            //var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
             await _observationService.DeleteObservationsByAuthor(auth.Name, page);
             await _commentService.DeleteCommentsByAuthor(auth.Name, page);
             await _proposalService.DeleteProposalsByAuthor(auth.Name, page);
@@ -90,16 +93,18 @@ public class ForgetMeModel : PageModel
         }
 
     }
-    public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author, [FromRoute] string email)
+    public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author/*, [FromRoute] string email*/)
     {
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author)
+        if (User.Identity.IsAuthenticated && User.Identity.Name == author + "@itu.dk")
         {
             string mail = User.Identity.Name;
             var parts = mail.Split('@');
             string name = parts[0];
 
             var auth = await _postService.GetAuthor(name, mail);
+            //var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
             await _postService.DeleteAuthor(auth);
+            await _postService.AnonymizeAuthor(auth);
             //update old observations and other posts to have a default user
             //Anonomys 
             //But don't delete anything actually (except maybe for author)*/
