@@ -90,9 +90,11 @@ public class ForgetMeModel : PageModel
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
+            var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
             //update old observations and other posts to have a default user
             //Anonomys 
             //But don't delete anything actually (except maybe for author)
+            await _postService.AnonymizeAuthor(auth);
             return RedirectToPage("Public");
         }
         else
