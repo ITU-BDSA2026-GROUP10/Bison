@@ -10,12 +10,14 @@ public interface IObservationRepository
     public Task<int> AddPost(Observation observation);
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadPosts(int page);
+    public Task<List<ObservationDTO>> ReadPosts();
     public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page);
     public Task<List<ObservationDTO>> ReadPostWithID(int ID);
     public Task <int> AddFavorites(Author author, int id);
     public Task<int> RemoveFavorites(Author author, int id);
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
+    //public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -51,7 +53,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await query.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPosts(int page)
@@ -68,7 +70,20 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         // Execute the query and store the results
         var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
+    }
+
+    public async Task<List<ObservationDTO>> ReadPosts()
+    {
+        var query = _context.Observations
+            .Include(obs => obs.Author)
+            .Include(obs => obs.Taxon)
+            .OrderByDescending(observation => observation.TimeStamp);
+        
+        // Execute the query and store the results
+        var result = await query.ToListAsync();
+       
+        return GetObservationDTOs(result);
     }
 
     public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
@@ -80,7 +95,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         .Where(observation => observation.Taxon.dwc_TaxonID == id);
         var result = await observationQuery.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
@@ -91,7 +106,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await observationQuery.ToListAsync();
         
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {

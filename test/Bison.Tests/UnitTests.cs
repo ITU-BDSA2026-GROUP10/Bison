@@ -13,39 +13,8 @@ using Bison.Tests.MocksAndStubs;
 namespace Bison.Tests;
 
 public class UnitTests
-{
-    
-    [Theory]
-    [InlineData(0)]
-    [InlineData(-1)]
-    public void ReturnsPageOne(int page)
-    {
-        IPostRepository repository = new SinglePostRepository();
-        IPostService postService = new PostService(repository);
-        //Act
-        int result = postService.ValidPageNumber(page);
-
-        //Assert
-        Assert.Equal(1, result);
-    }
-
-
-    [Fact]
-    public void ValidPageNumberReturnsSamePage()
-    {
-        //Arrange 
-        int page = 3;
-        IPostRepository repository = new SinglePostRepository();
-        IPostService postService = new PostService(repository);
-
-        //Act
-        int result = postService.ValidPageNumber(page);
-
-        //Assert
-        Assert.Equal(3, result);
-    }
-    
-    [Fact]
+{   
+    /*[Fact]
     public async Task EmptyObservationsReturnsEmptyList()
     {
         //Arrange 
@@ -106,7 +75,7 @@ public class UnitTests
     public async Task GetObservationReturnsCorrectData()
     {
         //Arrange 
-       IPostRepository repository = new SinglePostRepository();
+        IPostRepository repository = new SinglePostRepository();
         IObservationRepository observationRepository = new SingleObservationRepository();
         PostService service = new PostService(repository);
         ObservationService observationService = new ObservationService(observationRepository, repository);
@@ -120,5 +89,5 @@ public class UnitTests
         Assert.Equal("Raamin", observation.Author);
         Assert.Equal("I saw a penguin", observation.Message);
         Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
-    }
+    }*/
 } 

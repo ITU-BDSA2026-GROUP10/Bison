@@ -13,22 +13,16 @@ public class EndToEndUtil
     public static async Task<Process> StartServer()
     {
         string path = Directory.GetCurrentDirectory();
-        Console.WriteLine("The path is: " + path);
         ProcessStartInfo startInfo = new ProcessStartInfo("dotnet");
         startInfo.Arguments = "run";
 
         startInfo.WorkingDirectory = "../../../../../src/Bison.Web";
 
-        if (Directory.Exists(startInfo.WorkingDirectory))
-        {
-            Console.WriteLine("The WorkingDirectory exitss!!!!!");
-
-        }
-        else
+        if (!Directory.Exists(startInfo.WorkingDirectory))
         {
             throw new DirectoryNotFoundException();
         }
-
+    
         Process process = Process.Start(startInfo);
 
         if (process != null)

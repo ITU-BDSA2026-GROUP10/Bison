@@ -13,11 +13,7 @@ public interface IObservationService
 {
     public Task<List<ObservationViewModel>> GetObservations(int page);
     public Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page);
-    //public Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page);
-    //public Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetObservationFromID(int id, int page);
-    //public Task<List<ObservationViewModel>> GetCommentsFromObID(int id, int page);
-    //public Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page);
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
     public int AddObservationPost(Author author, string text);
     public int AddObservationPostWithPicture(Author author, string text, string license);
@@ -42,10 +38,7 @@ public class ObservationService : PostService, IObservationService
     public async Task<List<ObservationViewModel>> GetObservations(int page)
     {
         page = ValidPageNumber(page);
-
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadPosts(page);
-
         return GetObservationViewModels(observationDTOs);
     } 
 
@@ -58,73 +51,25 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
-    /*public async Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page)
-    {
-        page = ValidPageNumber(page);
-        var commentDTOs = await postRepository.ReadCommentsByAuthor(author, page);
-        return GetObservationViewModels(commentDTOs);
-    }*/
-    /*public async Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page)
-    {
-        page = ValidPageNumber(page);
-        var proposalDTOs = await proposalRepository.ReadProposalsByAuthor(author, page);
-        return GetObservationViewModels(proposalDTOs);
-    }*/
-
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
     {
 
         if (id == 0) 
         {
-            return await GetObservations(1); //has to include await since we're returning a task
+            return await GetObservations(1);
         } else if (page == 0)
         {
             page = 1;
         }
         var observationDTOs = await observationRepository.ReadPostWithID(id);     
         return GetObservationViewModels(observationDTOs); 
-         /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
-        var observationDTOs = await observationRepository.ReadPostWithID(id);
-        
-        observations = GetObservationViewModels(observationDTOs);*/
     }
-
-        
-    /*public async Task<List<ObservationViewModel>> GetCommentsFromObID(int id, int page)
-    {
-        if (id == 0) 
-        {
-            return await GetObservations(1); //has to include await since we're returning a task
-        } else if (page == 0)
-        {
-            page = 1;
-        }
-        var commentDTOs = await postRepository.ReadCommentsWithID(id);
-        return GetObservationViewModels(commentDTOs); 
-    }*/
-
-    /*public async Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page)
-    {
-
-        if (id == 0) 
-        {
-            return await GetObservations(1); //has to include await since we're returning a task
-        } else if (page == 0)
-        {
-            page = 1;
-        }
-        var proposalDTOs = await postRepository.ReadProposalsWithID(id);
-        return GetObservationViewModels(proposalDTOs);
-    }*/
 
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
 
         page = ValidPageNumber(page);
-
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadObservationsWithTaxonId(id, page);
-        
         return GetObservationViewModels(observationDTOs);
     }
 
@@ -178,15 +123,8 @@ public class ObservationService : PostService, IObservationService
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
 
-        //var observationDTOs = author.FavoritePosts;//await postRepository.GetFavoritesFromAuthor(author);
-
         var observationDTOs = await observationRepository.GetFavoritesFromAuthor(author);
-        /*foreach(var DTO in observationDTOs)
-        {
-            //var post = await postRepository.ReadPostWithID();
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
-        }
-        return observations;*/
+        
         return GetObservationViewModels(observationDTOs);
     }
 }
