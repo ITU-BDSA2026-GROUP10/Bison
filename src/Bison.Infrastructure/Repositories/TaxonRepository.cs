@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Reflection.Metadata;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Context;
@@ -26,7 +24,6 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     {
         int numberOfObs = 32;
         
-        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
@@ -34,7 +31,6 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
         
-        // Execute the query and store the results
         var result = await query.ToListAsync();
        
         return GetObservationDTOs(result);

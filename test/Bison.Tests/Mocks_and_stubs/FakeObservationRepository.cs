@@ -14,9 +14,25 @@ namespace Bison.Tests.MocksAndStubs;
 public class FakeObservationRepository : IObservationRepository
 {
     List <ObservationDTO> obsDTO = new List<ObservationDTO>();
-    public async Task<int> AddPost(Observation observation) { throw new NotImplementedException(); }
+    public async Task<int> AddPost(Observation observation)
+    {
+        ObservationDTO dto = new ObservationDTO{PostID = observation.PostId, AuthorID = observation.AuthorId, 
+                                                AuthorName = observation.Author.Name, Text = observation.Text, 
+                                                TimeStamp = observation.TimeStamp.ToString()};
+        obsDTO.Add(dto);
+        return observation.PostId;
+    }
     public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { throw new NotImplementedException(); }
-    public async Task<List<ObservationDTO>> ReadPosts(int page) { throw new NotImplementedException(); }
+    public async Task<List<ObservationDTO>> ReadPosts(int page)
+    {
+        int num = 0;
+        List<ObservationDTO> result = new List<ObservationDTO>();
+        foreach (ObservationDTO dto in obsDTO)
+        {
+            result.Add(dto);
+        }
+        return result;
+    }
     public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID) { throw new NotImplementedException(); } 
     public async Task <int> AddFavorites(Author author, int id) { throw new NotImplementedException(); }
@@ -34,5 +50,13 @@ public class FakeObservationRepository : IObservationRepository
         }
         return null;
     }
-    public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
+    public async Task<List<ObservationDTO>> ReadPosts()
+    {
+        List<ObservationDTO> result = new List<ObservationDTO>();
+        foreach (ObservationDTO dto in obsDTO)
+        {
+            result.Add(dto);
+        }
+        return result;
+    }
 }

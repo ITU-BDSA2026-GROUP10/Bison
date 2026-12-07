@@ -1,12 +1,8 @@
 
-
-using System.ComponentModel.DataAnnotations;
 using Bison.Infrastructure.Repositories; 
 using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
-
-//using Filter;
 
 namespace Bison.Infrastructure.Services;
 
@@ -62,24 +58,18 @@ public class TaxonService : PostService, ITaxonService
         var observationDTOs = await observationRepository.ReadPosts();
 
         List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
-        /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
-        //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
-        foreach (var DTO in filteredObservations)
-        {
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
-        }*/
         
         return GetObservationViewModels(filteredObservations); 
     }
 
-    public static int ValidPageNumber(int page) {
+    /*public static int ValidPageNumber(int page) {
         if (page <= 0)
         {
             page = 1;
         }
 
         return page;
-    }
+    } */
     public void filteredObservations(List<Observation> observations)
     {
         //Filter.__default.FilterWrapped(observations);

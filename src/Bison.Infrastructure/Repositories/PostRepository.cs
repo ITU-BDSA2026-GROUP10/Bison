@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Reflection.Metadata;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Context;
@@ -18,11 +16,7 @@ public interface IPostRepository
 
     public Task<int> AddAuthor(Author author, int authorId);
 
-    //public Task<List<ObservationDTO>> ReadPosts();
-
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
-    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);*/
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -122,7 +116,6 @@ public class PostRepositoryClass : IPostRepository
                 AuthorID = obs.Author.AuthorId,
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
-                //make timestamp an int!
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
                 Taxon = obs.Taxon
@@ -130,62 +123,4 @@ public class PostRepositoryClass : IPostRepository
         }
         return posts;
     }
-
-    /*public async Task<List<ObservationDTO>> ReadPosts()
-    {
-        var query = _context.Observations
-            .Include(obs => obs.Author)
-            .Include(obs => obs.Taxon)
-            .OrderByDescending(observation => observation.TimeStamp);
-        
-        // Execute the query and store the results
-        var result = await query.ToListAsync();
-       
-        return GetObservationDTOs(result);
-    }*/
-
-    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
-    {
-        List<CommentDTO> comments = new List<CommentDTO>();
-        
-        foreach (var comment in queryResult)
-        {
-            comments.Add(new CommentDTO
-            {
-                ObservationID = comment.PostId,
-                AuthorID = comment.AuthorId,
-                AuthorName = comment.Author.Name,
-                Text = comment.Text,
-                TimeStamp = comment.TimeStamp.ToString()
-            });
-        }
-
-        return comments;
-    }*/
-
-    /*public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
-    {
-        var proposals = new List<ProposalDTO>();
-        
-        foreach (var proposal in queryResult)
-        { 
-            string t;
-            if (proposal.Taxon.VernacularName == null)
-            {
-                t = proposal.Taxon.dwc_TaxonID;
-            } else
-            {
-                t = proposal.Taxon.VernacularName;
-            }
-            proposals.Add(new ProposalDTO
-            {
-                AuthorName = proposal.Author.Name,
-                Text = proposal.Text,
-                Taxon = t,
-                TimeStamp = proposal.TimeStamp.ToString()
-            });
-        }
-
-        return proposals;
-    }*/
 }
