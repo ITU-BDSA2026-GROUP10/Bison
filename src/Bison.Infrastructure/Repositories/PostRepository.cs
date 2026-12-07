@@ -19,6 +19,7 @@ public interface IPostRepository
     public Task<int> AddAuthor(Author author, int authorId);
     public Task<List<ObservationDTO>> ReadPosts();
     public Task DeleteAuthor(Author author);
+    public Task AnonymizeAuthor(Author author);
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -193,10 +194,24 @@ public class PostRepositoryClass : IPostRepository
     {
         var authid = author.AuthorId;
         var auth = await _context.Authors.FindAsync(authid);
-        if (auth is null) {
+        if (auth is null)
+        {
             throw new Exception("Unable to find the author");
         }
         auth.IsDeleted = true;
+        auth.Name = "DeletedUser";
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task AnonymizeAuthor(Author author)
+    {
+        var authid = author.AuthorId;
+        var auth = await _context.Authors.FindAsync(authid);
+        if (auth is null)
+        {
+            throw new Exception("Unable to find the author");
+        }
+        auth.Name = "DeletedUser";
         await _context.SaveChangesAsync();
     }
 }

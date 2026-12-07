@@ -11,6 +11,7 @@ public interface IPostService
     public Task<Author> SetAuthor(string name, string email);
     public Task<Author> GetAuthor(string name, string email);
     public Task DeleteAuthor(Author author);
+    public Task AnonymizeAuthor(Author author);
 
 }
 
@@ -104,5 +105,10 @@ public class PostService : IPostService
     public async Task DeleteAuthor(Author author)
     {
         await postRepository.DeleteAuthor(author);
+    }
+
+    public async Task AnonymizeAuthor(Author author)
+    {
+        await postRepository.AnonymizeAuthor(author);
     }
 }
