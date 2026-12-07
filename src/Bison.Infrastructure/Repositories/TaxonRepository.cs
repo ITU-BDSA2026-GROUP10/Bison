@@ -46,18 +46,9 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         // Execute the query and store the results
         var result = await query.ToListAsync();
 
-        var taxons = await GetAllTaxonsAGAIN();
-        foreach (var taxon in taxons){
-            Console.WriteLine("%%%%%%%%%%%%%%%%% I AM: " + taxon.dwc_TaxonID);
-            if(taxon.Children != null){
-                Console.WriteLine("+++++++++++++++++NUMBER OF CHILDREN:" + taxon.Children.Count());
-            } else {
-                Console.WriteLine("+++++++++++++++++NUMBER OF CHILDREN: 0");
-            }
-        }
-
+        //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
+        GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
-        Console.WriteLine("########################################Filter fra dafny " + filt);
         Console.WriteLine(filt.Count());
         return GetObservationDTOs(filt.ToList<Observation>());
     }
@@ -90,7 +81,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         return taxons;
     }   
 
-    public async Task<List<Taxon>> GetAllTaxonsAGAIN ()
+    public async Task<List<Taxon>> GetAllTaxonsForFilter ()
     {
         var query = _context.Taxons;
 

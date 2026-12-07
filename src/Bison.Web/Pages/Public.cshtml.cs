@@ -35,7 +35,6 @@ public class PublicModel : PageModel
 
     public async Task<ActionResult> OnPostFilter([FromForm] string TaxonId)
     {
-        Console.WriteLine("--------------------Filter bliver kaldt");
         return RedirectToPage("Filter", new {id = TaxonId});
     }
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
