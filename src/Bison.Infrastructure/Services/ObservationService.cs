@@ -21,6 +21,7 @@ public interface IObservationService
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
     public Task DeleteObservationsByAuthor(string author, int page);
+    //public Task UpdateUserInfo(string author, string email);
 }
 
 public class ObservationService : PostService, IObservationService
@@ -155,4 +156,10 @@ public class ObservationService : PostService, IObservationService
     {
         await observationRepository.DeleteObservationsByAuthor(author, page);
     }
+
+    /*public async Task UpdateUserInfo(string author, string email)
+    {
+        var auth = postRepository.GetAuthorFromDatabase(author,email);
+        await observationRepository.SetDeletedBoolToTrue(auth);
+    }*/
 }

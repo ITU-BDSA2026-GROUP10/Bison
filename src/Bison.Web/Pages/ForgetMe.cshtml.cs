@@ -86,13 +86,14 @@ public class ForgetMeModel : PageModel
         }
 
     }
-    public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author)
+    public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author, [FromRoute] string email)
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
         {
+            /*observationService.UpdateUserInfo(author, email);
             //update old observations and other posts to have a default user
             //Anonomys 
-            //But don't delete anything actually (except maybe for author)
+            //But don't delete anything actually (except maybe for author)*/
             return RedirectToPage("Public");
         }
         else

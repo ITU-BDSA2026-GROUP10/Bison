@@ -1,3 +1,4 @@
+using System.Net;
 using Bison.Core.DTOs;
 using Bison.Core.Models;
 using Bison.Infrastructure.Context;
@@ -17,6 +18,7 @@ public interface IObservationRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
     public Task DeleteObservationsByAuthor(string author, int page);
+    //public Task SetDeletedBoolToTrue (Author author);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -187,12 +189,13 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
         var observations = await ReadPostsByAuthor(author, page);
-        
+
         foreach (var ob in observations)
         {
             var obid = ob.PostID;
             var obs = await _context.Posts.FindAsync(obid);
-            if (obs is null) {
+            if (obs is null)
+            {
                 throw new Exception("Unable to find the observation");
             }
             obs.IsDeleted = true;
@@ -200,4 +203,10 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         await _context.SaveChangesAsync();
     }
+
+    /*public async Task SetDeletedBoolToTrue (Author author)
+    {
+        author.IsDeleted = true;
+        await _context.SaveChangesAsync;
+    }*/
 }
