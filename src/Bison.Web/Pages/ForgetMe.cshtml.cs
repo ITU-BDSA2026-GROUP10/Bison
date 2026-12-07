@@ -64,6 +64,13 @@ public class ForgetMeModel : PageModel
             string name = parts[0];
 
             var auth = await _postService.GetAuthor(name, email);
+            var me = await _userManager.GetUserAsync(User);
+            var mail = await _userManager.GetEmailAsync(me); //This is out unique identifyier
+            if (mail != auth.Email || auth == null)
+            {
+                return Forbid();
+            }
+
             //var auth = await _postService.GetAuthor(User.Identity.Name, User.Identity.Name);
             await _observationService.DeleteObservationsByAuthor(auth.Name, page);
             await _commentService.DeleteCommentsByAuthor(auth.Name, page);
