@@ -224,6 +224,166 @@ public class TaxonRepositoryTests
             secondObservation.Taxon.Should().Be(secondDWC);
         }
     }
+
+    [Theory]
+    [InlineData("MST:CHILD TAXON DWC", 1, "MST:CHILD TAXON DWC")]
+    public async Task FilterByChildDoesntIncludesRootWithDWC(string taxonId, int expectedAmount, string vernacular)
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            //Act
+            SetUp(context);
+
+            //In this test the taxons should not have vernacular names
+            rootTaxon.VernacularName = null;
+            firstChildTaxon.VernacularName = null;
+            unrelatedTaxon.VernacularName = null;
+            
+            //Change the DTO taxons to match with dwc
+            relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;
+            relatedChildDTO.Taxon = CHILDobservation.Taxon.dwc_TaxonID;
+            unrelatedDTO.Taxon = UNRELATEDobservation.Taxon.dwc_TaxonID;
+
+            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var firstObservation = result[0];
+ 
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(relatedChildDTO).
+                And.NotContainEquivalentOf(relatedRootDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(vernacular);
+        }
+    }
+
+    [Theory]
+    [InlineData("ROOT TAXON VERNACULAR", 3, "ROOT TAXON VERNACULAR", "CHILD TAXON VERNACULAR", "GRANDCHILD TAXON VERNACULAR")]
+    public async Task FilterWorksWithGrandChildrenWithVernacular(string taxonId, int expectedAmount, string firstVernacular, string secondVernacular, string thirdVernacular)
+    {
+        //Arrange
+        var GrandChildTaxon = new Taxon{TaxonId = 13, dwc_TaxonID = "MST:GRANDCHILD TAXON DWC", VernacularName = "GRANDCHILD TAXON VERNACULAR", Parent = firstChildTaxon};
+        var GrandChildobservation = new Observation
+        {
+            Author = author, 
+            Taxon = GrandChildTaxon,
+            TimeStamp = timestamp,
+            PostId = 4
+        };
+        var GrandChildDTO = new ObservationDTO{
+            AuthorID = GrandChildobservation.Author.AuthorId,
+            AuthorName = GrandChildobservation.Author.Name,
+            TimeStamp = GrandChildobservation.TimeStamp.ToString(),
+            PostID = GrandChildobservation.PostId,
+            Text = null,
+            Taxon = GrandChildobservation.Taxon.VernacularName
+        };
+        
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            //Act
+            SetUp(context);
+            context.Taxons.Add(GrandChildTaxon);
+            context.Observations.Add(GrandChildobservation);
+            context.SaveChanges();
+
+            var result = await _taxonRepository.FilterByTaxon(1, taxonId);
+            var firstObservation = result[0];
+            var secondObservation = result[1];
+            var thirdObservation = result[2];
+ 
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(relatedRootDTO).
+                And.ContainEquivalentOf(relatedChildDTO).
+                And.ContainEquivalentOf(GrandChildDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(firstVernacular);
+            secondObservation.Taxon.Should().Be(secondVernacular);
+            thirdObservation.Taxon.Should().Be(thirdVernacular);
+        }
+    }
+
+    [Theory]
+    [InlineData("MST:ROOT TAXON DWC", 3, "MST:ROOT TAXON DWC", "MST:CHILD TAXON DWC", "MST:GRANDCHILD TAXON DWC")]
+    public async Task FilterWorksWithGrandChildrenWithDWC(string taxonId, int expectedAmount, string firstDWC, string secondDWC, string thirdDWC)
+    {
+        //Arrange
+        var GrandChildTaxon = new Taxon{TaxonId = 13, dwc_TaxonID = "MST:GRANDCHILD TAXON DWC", VernacularName = null, Parent = firstChildTaxon};
+        var GrandChildobservation = new Observation
+        {
+            Author = author, 
+            Taxon = GrandChildTaxon,
+            TimeStamp = timestamp,
+            PostId = 4
+        };
+        var GrandChildDTO = new ObservationDTO{
+            AuthorID = GrandChildobservation.Author.AuthorId,
+            AuthorName = GrandChildobservation.Author.Name,
+            TimeStamp = GrandChildobservation.TimeStamp.ToString(),
+            PostID = GrandChildobservation.PostId,
+            Text = null,
+            Taxon = GrandChildobservation.Taxon.dwc_TaxonID
+        };
+        
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            //Act
+            SetUp(context);
+            context.Taxons.Add(GrandChildTaxon);
+            context.Observations.Add(GrandChildobservation);
+            context.SaveChanges();
+
+            //In this test the taxons should not have vernacular names
+            rootTaxon.VernacularName = null;
+            firstChildTaxon.VernacularName = null;
+            unrelatedTaxon.VernacularName = null;
+            
+            //Change the DTO taxons to match with dwc
+            relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;
+            relatedChildDTO.Taxon = CHILDobservation.Taxon.dwc_TaxonID;
+            unrelatedDTO.Taxon = UNRELATEDobservation.Taxon.dwc_TaxonID;
+
+            var result = await _taxonRepository.FilterByTaxon(1, taxonId);
+            var firstObservation = result[0];
+            var secondObservation = result[1];
+            var thirdObservation = result[2];
+ 
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(relatedRootDTO).
+                And.ContainEquivalentOf(relatedChildDTO).
+                And.ContainEquivalentOf(GrandChildDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(firstDWC);
+            secondObservation.Taxon.Should().Be(secondDWC);
+            thirdObservation.Taxon.Should().Be(thirdDWC);
+        }
+    }
 }
 //andre tests
 //de test vi har lavet men med DWC i stedet for vernacular - ændre vernacular name i felterne til at være null
