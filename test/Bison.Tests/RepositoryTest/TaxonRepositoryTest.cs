@@ -37,6 +37,9 @@ public class TaxonRepositoryTests
     private Observation ROOTobservation;
     private Observation CHILDobservation;
     private Observation UNRELATEDobservation;
+    private ObservationDTO relatedRootDTO;
+    private ObservationDTO relatedChildDTO;
+    private ObservationDTO unrelatedDTO;
 
     public TaxonRepositoryTests()
     {
@@ -45,30 +48,59 @@ public class TaxonRepositoryTests
 
         author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
 
-        rootTaxon = new Taxon{TaxonId = 10, dwc_TaxonID = "ROOT TAXON DWC", VernacularName = "ROOT TAXON VERNACULAR", Parent = null};
-        firstChildTaxon = new Taxon{TaxonId = 11, dwc_TaxonID = "CHILD TAXON DWC", VernacularName = "CHILD TAXON VERNACULAR", Parent = rootTaxon};
-        unrelatedTaxon = new Taxon{TaxonId = 12, dwc_TaxonID = "UNRELATED TAXON DWC", VernacularName = "UNRELATED TAXON VERNACULAR", Parent = null};
+        rootTaxon = new Taxon{TaxonId = 10, dwc_TaxonID = "MST:ROOT TAXON DWC", VernacularName = "ROOT TAXON VERNACULAR", Parent = null};
+        firstChildTaxon = new Taxon{TaxonId = 11, dwc_TaxonID = "MST:CHILD TAXON DWC", VernacularName = "CHILD TAXON VERNACULAR", Parent = rootTaxon};
+        unrelatedTaxon = new Taxon{TaxonId = 12, dwc_TaxonID = "MST:UNRELATED TAXON DWC", VernacularName = "UNRELATED TAXON VERNACULAR", Parent = null};
     
         timestamp = DateTime.Now;
 
         ROOTobservation = new Observation{
             Author = author, 
             Taxon = rootTaxon,
-            TimeStamp = timestamp
+            TimeStamp = timestamp,
+            PostId = 1
         };
 
         CHILDobservation = new Observation
         {
             Author = author, 
             Taxon = firstChildTaxon,
-            TimeStamp = timestamp
+            TimeStamp = timestamp,
+            PostId = 3
         };
         
         UNRELATEDobservation = new Observation
         {
             Author = author, 
             Taxon = unrelatedTaxon,
-            TimeStamp = timestamp
+            TimeStamp = timestamp,
+            PostId = 2
+        };
+        
+        unrelatedDTO = new ObservationDTO{
+            AuthorID = UNRELATEDobservation.Author.AuthorId,
+            AuthorName = UNRELATEDobservation.Author.Name,
+            TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
+            PostID = UNRELATEDobservation.PostId,
+            Taxon = UNRELATEDobservation.Taxon.VernacularName
+        };
+
+        relatedRootDTO = new ObservationDTO{
+            AuthorID = ROOTobservation.Author.AuthorId,
+            AuthorName = ROOTobservation.Author.Name,
+            TimeStamp = ROOTobservation.TimeStamp.ToString(),
+            PostID = ROOTobservation.PostId,
+            Text = null,
+            Taxon = ROOTobservation.Taxon.VernacularName
+        };
+
+        relatedChildDTO = new ObservationDTO{
+            AuthorID = CHILDobservation.Author.AuthorId,
+            AuthorName = CHILDobservation.Author.Name,
+            TimeStamp = CHILDobservation.TimeStamp.ToString(),
+            PostID = CHILDobservation.PostId,
+            Text = null,
+            Taxon = CHILDobservation.Taxon.VernacularName
         };
     }
 
@@ -105,36 +137,11 @@ public class TaxonRepositoryTests
 
         using (var context = new BisonDBContext(options))
         {
+            //Act
             SetUp(context);
             var result = await _taxonRepository.FilterByTaxon(10, taxonId);
             var firstObservation = result[0];
             var secondObservation = result[1];
-
-            var unrelatedDTO = new ObservationDTO{
-                AuthorID = UNRELATEDobservation.Author.AuthorId,
-                AuthorName = UNRELATEDobservation.Author.Name,
-                TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
-                PostID = UNRELATEDobservation.PostId,
-                Taxon = UNRELATEDobservation.Taxon.VernacularName
-            };
-
-            var relatedRootDTO = new ObservationDTO{
-                AuthorID = ROOTobservation.Author.AuthorId,
-                AuthorName = ROOTobservation.Author.Name,
-                TimeStamp = ROOTobservation.TimeStamp.ToString(),
-                PostID = ROOTobservation.PostId,
-                Text = null,
-                Taxon = ROOTobservation.Taxon.VernacularName
-            };
-
-            var relatedChildDTO = new ObservationDTO{
-                AuthorID = CHILDobservation.Author.AuthorId,
-                AuthorName = CHILDobservation.Author.Name,
-                TimeStamp = CHILDobservation.TimeStamp.ToString(),
-                PostID = CHILDobservation.PostId,
-                Text = null,
-                Taxon = CHILDobservation.Taxon.VernacularName
-            };
  
             //Assert
             Assert.NotNull(result);
@@ -161,43 +168,60 @@ public class TaxonRepositoryTests
 
         using (var context = new BisonDBContext(options))
         {
+            //Act
             SetUp(context);
             var result = await _taxonRepository.FilterByTaxon(10, taxonId);
             var firstObservation = result[0];
-
-            var unrelatedDTO = new ObservationDTO{
-                AuthorID = UNRELATEDobservation.Author.AuthorId,
-                AuthorName = UNRELATEDobservation.Author.Name,
-                TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
-                PostID = UNRELATEDobservation.PostId,
-                Taxon = UNRELATEDobservation.Taxon.VernacularName
-            };
-
-            var RootDTO = new ObservationDTO{
-                AuthorID = ROOTobservation.Author.AuthorId,
-                AuthorName = ROOTobservation.Author.Name,
-                TimeStamp = ROOTobservation.TimeStamp.ToString(),
-                PostID = ROOTobservation.PostId,
-                Text = null,
-                Taxon = ROOTobservation.Taxon.VernacularName
-            };
-
-            var ChildDTO = new ObservationDTO{
-                AuthorID = CHILDobservation.Author.AuthorId,
-                AuthorName = CHILDobservation.Author.Name,
-                TimeStamp = CHILDobservation.TimeStamp.ToString(),
-                PostID = CHILDobservation.PostId,
-                Text = null,
-                Taxon = CHILDobservation.Taxon.VernacularName
-            };
  
             //Assert
             Assert.NotNull(result);
             Assert.Equal(expectedAmount, result.Count());
-            result.Should().ContainEquivalentOf(ChildDTO).
-                And.NotContainEquivalentOf(RootDTO).
+            result.Should().ContainEquivalentOf(relatedChildDTO).
+                And.NotContainEquivalentOf(relatedRootDTO).
                 And.NotContainEquivalentOf(unrelatedDTO);
             firstObservation.Taxon.Should().Be(vernacular);
+        }
+    }
+
+    [Theory]
+    [InlineData("MST:ROOT TAXON DWC", 2, "MST:ROOT TAXON DWC", "MST:CHILD TAXON DWC")]
+    public async Task FilterByRootIncludesRootAndChildWithDWC(string taxonId, int expectedAmount, string firstDWC, string secondDWC)
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            //Act
+            SetUp(context);
+
+            //In this test the taxons should not have vernacular names
+            rootTaxon.VernacularName = null;
+            firstChildTaxon.VernacularName = null;
+            unrelatedTaxon.VernacularName = null;
+            
+            //Change the DTO taxons to match with dwc
+            relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;
+            relatedChildDTO.Taxon = CHILDobservation.Taxon.dwc_TaxonID;
+            unrelatedDTO.Taxon = UNRELATEDobservation.Taxon.dwc_TaxonID;
+
+            var result = await _taxonRepository.FilterByTaxon(1, taxonId);
+            var firstObservation = result[0];
+            var secondObservation = result[1];
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal(expectedAmount, result.Count());
+            result.Should().ContainEquivalentOf(relatedRootDTO).
+                And.ContainEquivalentOf(relatedChildDTO).
+                And.NotContainEquivalentOf(unrelatedDTO);
+            firstObservation.Taxon.Should().Be(firstDWC);
+            secondObservation.Taxon.Should().Be(secondDWC);
         }
     }
 }
