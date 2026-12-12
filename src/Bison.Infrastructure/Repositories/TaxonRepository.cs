@@ -49,8 +49,18 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
         GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
+
+    
+        List<Observation> paginatedObservations = new List<Observation>();
+        int offset = (page - 1) * 32;
+        for (int j = 0; j < 32; j++) {
+            if ((offset + j) < filt.Count())
+            paginatedObservations.Add(filt[offset + j]);
+        }
+
         Console.WriteLine(filt.Count());
-        return GetObservationDTOs(filt.ToList<Observation>());
+        Console.WriteLine("paginated list count: " + paginatedObservations.Count());
+        return GetObservationDTOs(paginatedObservations/*filt.ToList<Observation>()*/);
     }
 
     public Taxon ReadTaxonWithID(int id)
