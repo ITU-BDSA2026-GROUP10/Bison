@@ -51,11 +51,11 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts()
+    public Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
         throw new NotImplementedException();
     }
@@ -65,7 +65,7 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<Boolean> DoesThisAuthorExist (Author author) { 
+    public Task<bool> DoesThisAuthorExist (Author author) { 
         throw new NotImplementedException();
     }
     public Task<int> GetAuthorIdFromAuthor (Author author) { 
@@ -86,6 +86,18 @@ public class SinglePostRepository : IPostRepository
         throw new NotImplementedException();
     }
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {
+        throw new NotImplementedException();
+    }
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
+    {
+        throw new NotImplementedException();
+    }
+    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    {
+        throw new NotImplementedException();
+    }
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    {
         throw new NotImplementedException();
     }
 }

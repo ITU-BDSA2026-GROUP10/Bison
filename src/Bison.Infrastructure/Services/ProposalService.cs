@@ -33,7 +33,7 @@ public class ProposalService : PostService, IProposalService
         Observation observation = observationRepository.ReadObservationWithID(obId);
         //call a method that gets us a taxon or a taxon id.
         Taxon tax;
-        if (taxonName.Contains(":"))
+        if (taxonName.Contains(':'))
         {
             tax = proposalRepository.ReadTaxFromDWCName(taxonName);
         } else

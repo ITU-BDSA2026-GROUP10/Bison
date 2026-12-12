@@ -11,10 +11,13 @@ using Microsoft.Extensions.Configuration;
 namespace Bison.Tests.MocksAndStubs;
 public class SingleObservationRepository : IObservationRepository
 {
-    private readonly BisonDBContext _context;
+    //private readonly BisonDBContext _context;
     // new BisonDBContext(Configuration.ConnectionStrings["FakeRepoTest"].ConnectionString);
 
-    public SingleObservationRepository(){ }
+    public SingleObservationRepository(/*BisonDBContext context*/)
+    {
+        //_context = context;
+    }
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { 
         ObservationDTO observation = new ObservationDTO
         {
@@ -35,11 +38,17 @@ public class SingleObservationRepository : IObservationRepository
     }
     public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page)
     {
-        throw new NotImplementedException();
+       throw new NotImplementedException();
     }
-    public Task<List<ObservationDTO>> ReadPostWithID(int ID)
+    public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
-        throw new NotImplementedException();
+        ObservationDTO observation = new ObservationDTO
+        {
+            AuthorName = "Test Name",
+            Text = "I saw a penguin",
+            TimeStamp = "10/25/26 12:00:00",
+        };
+        return await Task.FromResult(new List<ObservationDTO> { observation });
     }
     
     public Taxon ReadTaxonWithID(int id)
@@ -50,10 +59,6 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public Task<int> GetAuthorIdFromAuthor(Author author)
-    {
-        throw new NotImplementedException();
-    }
     public Task<Author> GetAuthorFromDatabase(string name, string email)
     {
         throw new NotImplementedException();
@@ -61,14 +66,6 @@ public class SingleObservationRepository : IObservationRepository
     public int GetMaxAuthorId() { return 0; }
 
     public Task<int> AddAuthor(Author author, int authorId)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<int> AddComments(Comment comment)
-    {
-        throw new NotImplementedException();
-    }
-    public Task<int> AddProposals(Proposal proposal)
     {
         throw new NotImplementedException();
     }
@@ -100,11 +97,22 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         foreach (var obs in queryResult)
         {
+            string t = "";
+            if (obs.Taxon != null)
+            {
+                if(obs.Taxon.VernacularName != null)
+                {
+                    t = obs.Taxon.VernacularName;
+                } else
+                {
+                    t = obs.Taxon.dwc_TaxonID;
+                }
+            }
             posts.Add(new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -113,7 +121,7 @@ public class SingleObservationRepository : IObservationRepository
                 Text = obs.Text,
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon
+                Taxon = t
             });
         }
         return posts;
@@ -127,5 +135,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    
+    public Task<List<ObservationDTO>> ReadPosts(){ 
+        throw new NotImplementedException(); 
+    }
 }
