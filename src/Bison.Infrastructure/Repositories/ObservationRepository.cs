@@ -16,6 +16,7 @@ public interface IObservationRepository
     public Task<int> RemoveFavorites(Author author, int id);
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
+    public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -168,5 +169,17 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         var obs = result.FirstOrDefault();
 
         return obs;
+    }
+    public async Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        int numberOfObs = 32;
+
+        var query = _context.Observations
+        .Include(observation => observation.Author)
+        .Where(observation => author.FavoritePosts.Contains(observation.PostId))
+        .OrderByDescending(observation => observation.TimeStamp)
+        .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = query.ToList();
+        return GetObservationDTO(result);
     }
 }
