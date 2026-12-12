@@ -108,13 +108,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
         var result = taxonQuery.ToList();
         var tax = result.FirstOrDefault();
-        if(tax != null)
-        {
-            Console.WriteLine("------------------------------taxon:" + tax.VernacularName);
-        } else
-        {
-            Console.WriteLine("TAXON IS NULL TAXON IS NULL TAXON IS NULL");
-        }
+        
         return tax;
     }
 
@@ -126,13 +120,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
         var result = taxonQuery.ToList();
         var tax = result.FirstOrDefault();
-        if(tax != null)
-        {
-            Console.WriteLine("------------------------------taxon:" + tax.dwc_TaxonID);
-        } else
-        {
-            Console.WriteLine("TAXON IS NULL TAXON IS NULL TAXON IS NULL");
-        }
+        
         return tax;
     }
 }

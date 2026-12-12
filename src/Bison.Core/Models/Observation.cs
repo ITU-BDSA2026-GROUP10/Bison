@@ -15,7 +15,6 @@ public class Observation : Post
 
     public Taxon getTaxon()
     {
-        Console.WriteLine("================================ Get Taxon bliver kaldt" + Taxon.ToString());
         return Taxon;
     }
 }
