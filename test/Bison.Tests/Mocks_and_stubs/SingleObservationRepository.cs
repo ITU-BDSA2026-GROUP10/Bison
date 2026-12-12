@@ -138,4 +138,8 @@ public class SingleObservationRepository : IObservationRepository
     public Task<List<ObservationDTO>> ReadPosts(){ 
         throw new NotImplementedException(); 
     }
+    public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        throw new NotImplementedException();
+    }
+    
 }

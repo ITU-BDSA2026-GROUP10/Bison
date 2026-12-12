@@ -36,4 +36,7 @@ public class FakeObservationRepository : IObservationRepository
         throw new NotImplementedException();
     }
     public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
+     public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        throw new NotImplementedException();
+    }
 }

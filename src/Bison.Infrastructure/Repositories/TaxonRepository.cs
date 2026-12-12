@@ -52,6 +52,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
     
         List<Observation> paginatedObservations = new List<Observation>();
+        page = ValidPageNumber(page);
         int offset = (page - 1) * 32;
         for (int j = 0; j < 32; j++) {
             if ((offset + j) < filt.Count())
@@ -122,5 +123,14 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var tax = result.FirstOrDefault();
         
         return tax;
+    }
+    public int ValidPageNumber(int page) 
+    {
+        if (page <= 0)
+        {
+            page = 1;
+        }
+
+        return page;
     }
 }

@@ -79,4 +79,7 @@ public class EmptyObservationRepository : IObservationRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {
         throw new NotImplementedException();
     }
+    public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        throw new NotImplementedException();
+    }
 }

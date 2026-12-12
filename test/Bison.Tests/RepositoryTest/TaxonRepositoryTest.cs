@@ -139,7 +139,7 @@ public class TaxonRepositoryTests
         {
             //Act
             SetUp(context);
-            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var result = await _taxonRepository.FilterByTaxon(1, taxonId);
             var firstObservation = result[0];
             var secondObservation = result[1];
  
@@ -170,7 +170,7 @@ public class TaxonRepositoryTests
         {
             //Act
             SetUp(context);
-            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var result = await _taxonRepository.FilterByTaxon(1, taxonId);
             var firstObservation = result[0];
  
             //Assert
@@ -252,7 +252,7 @@ public class TaxonRepositoryTests
             relatedChildDTO.Taxon = CHILDobservation.Taxon.dwc_TaxonID;
             unrelatedDTO.Taxon = UNRELATEDobservation.Taxon.dwc_TaxonID;
 
-            var result = await _taxonRepository.FilterByTaxon(10, taxonId);
+            var result = await _taxonRepository.FilterByTaxon(0, taxonId);
             var firstObservation = result[0];
  
             //Assert

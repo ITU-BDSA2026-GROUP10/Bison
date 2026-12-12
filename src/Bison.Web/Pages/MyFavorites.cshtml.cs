@@ -34,7 +34,7 @@ public class MyFavoritesModel : PageModel
         
         var auth = await _postService.GetAuthor(name, email); 
         CurrentPage = _postService.ValidPageNumber(page);
-        Observations = await _observationService.GetFavoritesFromAuthor(auth);
+        Observations = await _observationService.GetFavoritesFromAuthor(auth, CurrentPage);
 
         /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
         Observations =  obsTask;*/

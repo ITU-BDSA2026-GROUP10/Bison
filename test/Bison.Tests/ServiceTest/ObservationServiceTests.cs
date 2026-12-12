@@ -208,7 +208,7 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
             await service.AddFavorites(author, 1);
             context.SaveChanges();
 
-            var result = await service.GetFavoritesFromAuthor(author);
+            var result = await service.GetFavoritesFromAuthor(author, 0);
             var firstObservation = result[0];
 
             //Assert
