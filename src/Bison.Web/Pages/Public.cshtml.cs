@@ -5,6 +5,7 @@ using Bison.Infrastructure.ViewModel;
 using Microsoft.EntityFrameworkCore.Infrastructure.Internal;
 using Bison.Core.Models;
 using System.Transactions;
+using Bison.Core.DTOs;
 
 namespace Bison.Web.Pages;
 
@@ -12,7 +13,9 @@ public class PublicModel : PageModel
 {
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
+    private readonly ITaxonService _taxonService;
     public List<ObservationViewModel> Observations { get; set; }
+    public List<TaxonDTO> Taxons {get; set;}
     
     //public List<CommentViewModel> Comments { get; set; }
 
@@ -24,12 +27,17 @@ public class PublicModel : PageModel
     public int counter {get; set;}
     public List<int> likedPosts {get; set;} = new();
 
-    public PublicModel(IPostService postService, IObservationService observationService)
+    public PublicModel(IPostService postService, IObservationService observationService, ITaxonService taxonService)
     {
         _postService = postService;
         _observationService = observationService;
+        _taxonService = taxonService;
     }
 
+    public async Task<ActionResult> OnPostFilter([FromForm] string TaxonId)
+    {
+        return RedirectToPage("Filter", new {taxonid = TaxonId});
+    }
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -66,6 +74,7 @@ public class PublicModel : PageModel
             likedPosts = (List<int>) auth.FavoritePosts;
         }
        
+        Taxons = await _taxonService.GetAllTaxons();
         return Page();
     }
     

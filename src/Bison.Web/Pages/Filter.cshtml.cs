@@ -12,6 +12,7 @@ public class FilterModel : PageModel
     private readonly IObservationService _observationService;
     public List<ObservationViewModel> Observations { get; set; }
     public List<int> likedPosts {get; set;} = new();
+    public int CurrentPage { get; set; }
 
     public FilterModel(ITaxonService service, IPostService postService, IObservationService observationService)
     {
@@ -19,7 +20,7 @@ public class FilterModel : PageModel
         _postService = postService;
         _observationService = observationService;
     }
-    public async Task<ActionResult> OnPostLike([FromQuery] int id)
+    public async Task<ActionResult> OnPostLike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
         var parts = email.Split('@');
@@ -27,10 +28,10 @@ public class FilterModel : PageModel
         var auth = await _postService.GetAuthor(name, email);
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
-        return RedirectToPage("Filter");
+        return RedirectToPage("Filter", new {taxonid = taxonid});
     }
 
-     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+     public async Task<ActionResult> OnPostDislike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
         var parts = email.Split('@');
@@ -41,11 +42,10 @@ public class FilterModel : PageModel
         return RedirectToPage("Filter");
     }
 
-    public async Task<ActionResult> OnGet([FromQuery] string id, [FromQuery] int page)
+    public async Task<ActionResult> OnGet([FromRoute] string taxonid, [FromQuery] int page)
     {
-        //Observations = await _service.GetObservationsDTO(page);
-
-        Observations = await _service.GetObservationsFromTaxonID(id, page);
+        CurrentPage = _postService.ValidPageNumber(page);
+        Observations = await _service.GetObservationsFromTaxonID(taxonid, page);
         /*Observations = await _service.GetObservationsFromTaxonId();
         Observations = await _service.GetObservationFromID(id, page);*/
         if(User.Identity.IsAuthenticated) {
