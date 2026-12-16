@@ -17,14 +17,14 @@ public class FakeProposalRepository : IProposalRepository
     List <TaxonDTO> taxonDTO = new List<TaxonDTO>();
     public async Task<int> AddProposals(Proposal proposal)
     {
-        ProposalDTO propdto = new ProposalDTO {ObservationID = proposal.PostId, AuthorID = proposal.AuthorId, AuthorName = proposal.Author.Name};
+        ProposalDTO propdto = new ProposalDTO {postID = proposal.PostId, AuthorID = proposal.AuthorId, AuthorName = proposal.Author.Name};
         proposaltDTO.Add(propdto);
         if (proposal.Taxon != null)
         {
             TaxonDTO dto = new TaxonDTO{dwc_TaxonID = proposal.Taxon.dwc_TaxonID, VernacularName = proposal.Taxon.VernacularName};
             taxonDTO.Add(dto);
         }
-        return propdto.ObservationID;
+        return propdto.postID;
     }
     public Taxon ReadTaxFromDWCName(string TaxonDWC)
     {
@@ -55,7 +55,7 @@ public class FakeProposalRepository : IProposalRepository
         List <ProposalDTO> result = new List<ProposalDTO>();
         foreach (ProposalDTO prop in proposaltDTO)
         {
-            if (prop.ObservationID == ID)
+            if (prop.postID == ID)
             {
                 result.Add(prop);
             }

@@ -16,7 +16,7 @@ public class FakeCommentRepository : ICommentRepository
     List <CommentDTO> commentDTO = new List<CommentDTO>();
     public async Task<int> AddComments(Comment comment)
     {
-        CommentDTO dto = new CommentDTO{ObservationID = comment.PostId, AuthorID = comment.AuthorId, AuthorName = comment.Author.Name};
+        CommentDTO dto = new CommentDTO{postID = comment.PostId, AuthorID = comment.AuthorId, AuthorName = comment.Author.Name};
         commentDTO.Add(dto);
         return comment.PostId;
     }
@@ -25,7 +25,7 @@ public class FakeCommentRepository : ICommentRepository
         List <CommentDTO> result = new List<CommentDTO>();
         foreach (CommentDTO comment in commentDTO)
         {
-            if (comment.ObservationID == ID) 
+            if (comment.postID == ID) 
             {
                 result.Add(comment);
             }

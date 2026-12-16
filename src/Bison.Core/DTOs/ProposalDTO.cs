@@ -2,7 +2,7 @@ namespace Bison.Core.DTOs;
 
 public class ProposalDTO
 { 
-    public int ObservationID {get; set;}
+    public int postID {get; set;}
     public int AuthorID {get; set;}
     public string AuthorName {get; set;} = "";
     public string Text {get; set;} = "";
