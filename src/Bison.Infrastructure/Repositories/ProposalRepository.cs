@@ -13,6 +13,7 @@ public interface IProposalRepository
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
     public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
     public Task DeleteProposalsByAuthor(string author, int page);
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);
 }
 
 public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
@@ -114,5 +115,31 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var result = await query.ToListAsync();
 
         return result;
+    }
+
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    {
+        var proposals = new List<ProposalDTO>();
+        
+        foreach (var proposal in queryResult)
+        { 
+            string t;
+            if (proposal.Taxon.VernacularName == null)
+            {
+                t = proposal.Taxon.dwc_TaxonID;
+            } else
+            {
+                t = proposal.Taxon.VernacularName;
+            }
+            proposals.Add(new ProposalDTO
+            {
+                AuthorName = proposal.Author.Name,
+                Text = proposal.Text,
+                Taxon = t,
+                TimeStamp = proposal.TimeStamp.ToString()
+            });
+        }
+
+        return proposals;
     }
 }

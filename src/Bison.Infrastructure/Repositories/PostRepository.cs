@@ -11,13 +11,19 @@ namespace Bison.Infrastructure.Repositories;
 public interface IPostRepository
 {
     public int GetMaxPostId();
+
     public Task<Author> GetAuthorFromDatabase(string name, string email);
     public Task<Boolean> DoesThisAuthorExist(Author author);
     public Task<int> GetAuthorIdFromAuthor(Author author);
     public int GetMaxAuthorId();
 
     public Task<int> AddAuthor(Author author, int authorId);
-    public Task<List<ObservationDTO>> ReadPosts();
+
+    //public Task<List<ObservationDTO>> ReadPosts();
+
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult);
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);*/
     public Task DeleteAuthor(Author author);
     public Task AnonymizeAuthor(Author author);
 }
@@ -32,7 +38,14 @@ public class PostRepositoryClass : IPostRepository
 
     public int GetMaxPostId()
     {
-        int max = _context.Posts.Max(row => row.PostId);
+        int max;
+        if (_context.Posts.Count() > 0)
+        {
+            max = _context.Posts.Max(row => row.PostId);
+        } else
+        {
+            max = 1; 
+        }
         
         return max;
     }
@@ -102,7 +115,7 @@ public class PostRepositoryClass : IPostRepository
         return author.AuthorId;
     }
 
-    public List<ObservationDTO> GetObservationDTO(List<Observation> queryResult)
+    public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
         if (queryResult.Count == 0)
@@ -111,6 +124,18 @@ public class PostRepositoryClass : IPostRepository
         }
         foreach (var obs in queryResult)
         {
+            string t = "";
+            if (obs.Taxon != null)
+            {
+                if(obs.Taxon.VernacularName != null)
+                {
+                    t = obs.Taxon.VernacularName;
+                } else
+                {
+                    t = obs.Taxon.dwc_TaxonID;
+                }
+            }
+            
             posts.Add(new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -120,14 +145,14 @@ public class PostRepositoryClass : IPostRepository
                 //make timestamp an int!
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon,
+                Taxon = t,
                 IsDeleted = obs.IsDeleted
             });
         }
         return posts;
     }
 
-    public async Task<List<ObservationDTO>> ReadPosts()
+    /*public async Task<List<ObservationDTO>> ReadPosts()
     {
         var query = _context.Observations
             .Include(obs => obs.Author)
@@ -138,11 +163,10 @@ public class PostRepositoryClass : IPostRepository
         // Execute the query and store the results
         var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
-    }
-    
+        return GetObservationDTOs(result);
+    }*/
 
-    public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
+    /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         List<CommentDTO> comments = new List<CommentDTO>();
         
@@ -160,9 +184,9 @@ public class PostRepositoryClass : IPostRepository
         }
 
         return comments;
-    }
+    }*/
 
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    /*public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         var proposals = new List<ProposalDTO>();
 
@@ -189,7 +213,7 @@ public class PostRepositoryClass : IPostRepository
 
         return proposals;
     }
-
+}*/
     public async Task DeleteAuthor(Author author)
     {
         var authid = author.AuthorId;
@@ -213,4 +237,5 @@ public class PostRepositoryClass : IPostRepository
         auth.Name = "DeletedUser";
         await _context.SaveChangesAsync();
     }
+    
 }

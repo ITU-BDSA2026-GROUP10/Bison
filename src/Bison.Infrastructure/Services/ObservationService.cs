@@ -17,7 +17,7 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
     public int AddObservationPost(Author author, string text);
     public int AddObservationPostWithPicture(Author author, string text, string license);
-    public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
+    public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page);
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
     public Task DeleteObservationsByAuthor(string author, int page);
@@ -39,10 +39,7 @@ public class ObservationService : PostService, IObservationService
     public async Task<List<ObservationViewModel>> GetObservations(int page)
     {
         page = ValidPageNumber(page);
-
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadPosts(page);
-
         return GetObservationViewModels(observationDTOs);
     } 
 
@@ -61,17 +58,13 @@ public class ObservationService : PostService, IObservationService
 
         if (id == 0) 
         {
-            return await GetObservations(1); //has to include await since we're returning a task
+            return await GetObservations(1);
         } else if (page == 0)
         {
             page = 1;
         }
         var observationDTOs = await observationRepository.ReadPostWithID(id);     
         return GetObservationViewModels(observationDTOs); 
-         /*List<ObservationViewModel> observations = new List<ObservationViewModel>();
-        var observationDTOs = await observationRepository.ReadPostWithID(id);
-        
-        observations = GetObservationViewModels(observationDTOs);*/
     }
 
 
@@ -79,10 +72,7 @@ public class ObservationService : PostService, IObservationService
     {
 
         page = ValidPageNumber(page);
-
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
         var observationDTOs = await observationRepository.ReadObservationsWithTaxonId(id, page);
-        
         return GetObservationViewModels(observationDTOs);
     }
 
@@ -132,13 +122,15 @@ public class ObservationService : PostService, IObservationService
     {
         await observationRepository.RemoveFavorites(author, id);
     }
-    public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author)
+    public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page)
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
 
         //var observationDTOs = author.FavoritePosts;//await postRepository.GetFavoritesFromAuthor(author);
 
-        var observationDTOs = await observationRepository.GetFavoritesFromAuthor(author);
+        //var observationDTOs = await observationRepository.GetFavoritesFromAuthor(author);
+        page = ValidPageNumber(page);
+        var observationDTOs = await observationRepository.ReadFavoriteObservationsFromAuthor(author, page);
         /*foreach(var DTO in observationDTOs)
         {
             //var post = await postRepository.ReadPostWithID();

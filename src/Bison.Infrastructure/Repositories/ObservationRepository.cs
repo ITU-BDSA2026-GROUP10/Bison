@@ -10,6 +10,7 @@ public interface IObservationRepository
     public Task<int> AddPost(Observation observation);
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadPosts(int page);
+    public Task<List<ObservationDTO>> ReadPosts();
     public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page);
     public Task<List<ObservationDTO>> ReadPostWithID(int ID);
     public Task <int> AddFavorites(Author author, int id);
@@ -17,6 +18,7 @@ public interface IObservationRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
     public Task DeleteObservationsByAuthor(string author, int page);
+    public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -52,7 +54,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await query.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPosts(int page)
@@ -69,8 +71,23 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         // Execute the query and store the results
         var result = await query.ToListAsync();
+
+        //Should NOT be placed here, only to check if it works
+        //FilterWrapped.__default.filterObservations(new Taxon{TaxonId = 26, dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", VernacularName = "Fiskehejre"}, result.ToArray());
+        return GetObservationDTOs(result);
+    }
+
+    public async Task<List<ObservationDTO>> ReadPosts()
+    {
+        var query = _context.Observations
+            .Include(obs => obs.Author)
+            .Include(obs => obs.Taxon)
+            .OrderByDescending(observation => observation.TimeStamp);
+        
+        // Execute the query and store the results
+        var result = await query.ToListAsync();
        
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
@@ -83,7 +100,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         && observation.IsDeleted == false);
         var result = await observationQuery.ToListAsync();
 
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
 
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
@@ -95,7 +112,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = await observationQuery.ToListAsync();
         
-        return GetObservationDTO(result);
+        return GetObservationDTOs(result);
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {
@@ -103,6 +120,17 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         {
             return null;
         }
+        string t = "";
+            if (obs.Taxon != null)
+            {
+                if(obs.Taxon.VernacularName != null)
+                {
+                    t = obs.Taxon.VernacularName;
+                } else
+                {
+                    t = obs.Taxon.dwc_TaxonID;
+                }
+            }
         var posts = new ObservationDTO
             {
                 PostID = obs.PostId,
@@ -110,7 +138,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = obs.Taxon,
+                Taxon = t,
                 IsDeleted = obs.IsDeleted
             };
         
@@ -199,5 +227,17 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         }
 
         await _context.SaveChangesAsync();
+    }
+    public async Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        int numberOfObs = 32;
+
+        var query = _context.Observations
+        .Include(observation => observation.Author)
+        .Where(observation => author.FavoritePosts.Contains(observation.PostId))
+        .OrderByDescending(observation => observation.TimeStamp)
+        .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = query.ToList();
+        return GetObservationDTOs(result);
     }
 }

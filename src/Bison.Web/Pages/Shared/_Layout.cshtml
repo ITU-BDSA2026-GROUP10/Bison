@@ -1,4 +1,5 @@
 ﻿@using Bison.Core.Models
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,18 +11,21 @@
 <div class=page>
     <h1><img src="/images/icon1.png" alt="Icon1"/>Bison</h1>
     <div class=navigation>
-        @if (User.Identity?.IsAuthenticated == true)
+        @if (User.Identity?.IsAuthenticated == true && User.Identity.Name != null)
         {
+            string @email = User.Identity.Name;
+            var parts = email.Split('@');
+            string @name = parts[0];
             <div>
-                <a href="/obs/@(User.Identity.Name)">My Observations</a> |
-                <a href="/favorites/@(User.Identity.Name)">My Favorites</a> |
+                <a href="/obs/@name">My Observations</a> |
+                <a href="/favorites/@name">My Favorites</a> |
                 <a href="/">Public Observations</a> |
-                <a href="/about/@(User.Identity.Name)">About Me</a> |
+                <a href="/about/@name">About Me</a> |
                 <form class="form-inline" asp-page="/Account/Logout"
                     asp-route-returnUrl="@Url.Page("/", new { area = "" })"
                     asp-area="Identity" method="post" >
                     <button class="nav-link btn btn-link text-dark"
-                    type="submit">Logout [@(User.Identity.Name)]</button>
+                    type="submit">Logout [@name]</button>
                 </form>
                 <form class="nav-link text-dark" asp-page="/Account/Manage/Index" 
                     asp-area="Identity" method="post" >

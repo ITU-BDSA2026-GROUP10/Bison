@@ -12,9 +12,16 @@
 
 <div>
     <h2> @routeName's Observations </h2>
-    @if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
+    @if (SignInManager.IsSignedIn(User)) //&& routeName.ToString() == User.Identity.Name)
     {
-      <partial name="_form.cshtml"></partial>
+        string @email = User.Identity.Name;
+        var parts = email.Split('@');
+        string @name = parts[0];
+        
+        @if(routeName.ToString() == @name)
+        {
+             <partial name="_form.cshtml"></partial>
+        }
     }
 
 </div>

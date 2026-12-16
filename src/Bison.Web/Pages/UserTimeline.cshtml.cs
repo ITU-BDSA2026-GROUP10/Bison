@@ -39,13 +39,13 @@ public class UserTimelineModel : PageModel
         Photo = photo;
         License = license;
         
-        Console.WriteLine("Observation: " + Text);
-        Console.WriteLine("Photo: " + Photo);
-        Console.WriteLine("License: " + License);
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
         
-        if (User.Identity.IsAuthenticated && User.Identity.Name == author)
+        if (User.Identity.IsAuthenticated && name == author)
         {   
-            var auth = await _postService.GetAuthor(author, author); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             Console.WriteLine("Dette er min observation: " + Text);
             int id;
