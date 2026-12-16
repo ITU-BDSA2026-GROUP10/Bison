@@ -1,9 +1,9 @@
-@page "/filter/{id}"
+@page "/filter/{taxonid}"
 @model Bison.Web.Pages.FilterModel
 @{
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
-    var routeName = HttpContext.GetRouteValue("id");
+    var routeName = HttpContext.GetRouteValue("taxonid");
 }
 
 <div>

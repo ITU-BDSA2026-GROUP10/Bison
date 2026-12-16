@@ -1,20 +1,8 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-//using Microsoft.VisualStudio.TestPlatform.TestHost;
-//using Microsoft.AspNetCore.Mvc.Testing;
-using Xunit;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.Repositories;
-using Bison.Infrastructure.ViewModel;
-using System.Net;
 using Bison.Core.Models;
-using System.Net.Http.Json;
 using Bison.Tests.MocksAndStubs;
-using Microsoft.AspNetCore.Authorization;
-using System.Reflection.Metadata.Ecma335;
-using System.ComponentModel.DataAnnotations;
-using System.Threading.Tasks;
-using System.Reflection;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Bison.Infrastructure.Context;
@@ -94,9 +82,7 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         IObservationRepository observationRepository = new SingleObservationRepository();
         PostService service = new PostService(repository);
         ObservationService observationService = new ObservationService(observationRepository, repository);
-        
-        //SinglePostRepository repository = new SinglePostRepository();
-        //ObservationService service = new ObservationService(repository);
+    
         string author = "Raamin";
 
         //Act
@@ -218,11 +204,10 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         }   
     }
 
-    /*I think this test fails because when we add a post we don't take the taxon id 
-    [Fact] 
-    public async Task GetObservationsFromTaxonIDReturnsCorrectData()
+    [Fact]
+    public async Task CanAddAndRemoveFavoritePosts()
     {
-        
+        //Arrange
         var connection = new SqliteConnection("DataSource=:memory:");
         connection.Open();
 
@@ -240,26 +225,25 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
 
             var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
             var text = "Test observation";
-            var taxon = new Taxon{TaxonId = 26, dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", VernacularName = "Fiskehejre"};
-            var observationWithTaxon = new Observation{
+
+            var observation = new Observation{
                 Author = author, 
-                Text = text, 
-                Taxon = taxon};
+                Text = text};
 
             //Act
-            context.Observations.Add(observationWithTaxon);
-            context.Posts.Add(observationWithTaxon);
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
             service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+            
+            await service.RemoveFavorites(author, 1);
             context.SaveChanges();
 
-            var results = await service.GetObservationsFromTaxonID("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", 1);
-            var firstObservation = results[0];
+            var result = await service.GetFavoritesFromAuthor(author, 0);
 
             //Assert
-            Assert.NotNull(results);
-            Assert.Equal("Test author", firstObservation.Author);
-            Assert.Equal("Test observation", firstObservation.Message);
-            Assert.Equal("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", firstObservation.taxon);
-        }
-    }*/
+            Assert.Empty(result);
+        }   
+    }
 }

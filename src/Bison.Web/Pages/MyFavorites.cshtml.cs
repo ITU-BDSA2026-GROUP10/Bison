@@ -18,7 +18,7 @@ public class MyFavoritesModel : PageModel
     public string Text {get; set;}
 
     public string Author {get; set;}
-
+    public List<int> likedPosts {get; set;} = new();
     public MyFavoritesModel(IObservationService observationService,IPostService postService)
     {
         _observationService = observationService;
@@ -34,7 +34,7 @@ public class MyFavoritesModel : PageModel
         var auth = await _postService.GetAuthor(email, email); 
         CurrentPage = _postService.ValidPageNumber(page);
         Observations = await _observationService.GetFavoritesFromAuthor(auth, CurrentPage);
-
+        likedPosts = (List<int>) auth.FavoritePosts;
         /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
         Observations =  obsTask;*/
         

@@ -18,8 +18,6 @@ public interface IPostService
 public class PostService : IPostService
 {
     private IPostRepository postRepository;
-    private List<ObservationViewModel> _obs;
-    // public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author);
 
     public PostService(IPostRepository postRepository) 
     {
@@ -62,7 +60,6 @@ public class PostService : IPostService
         var ObservationViewModels = new List<ObservationViewModel>();
         foreach(var DTO in observationDTOs)
         {
-            //var post = await postRepository.ReadPostWithID();
             if (DTO == null)
             {
                 continue;
@@ -77,7 +74,6 @@ public class PostService : IPostService
         var ObservationViewModels = new List<ObservationViewModel>();
         foreach(var DTO in commentDTOs)
         {
-            //var post = await postRepository.ReadPostWithID();
             if (DTO == null)
             {
                 continue;
@@ -92,7 +88,6 @@ public class PostService : IPostService
         var ObservationViewModels = new List<ObservationViewModel>();
         foreach(var DTO in proposalDTOs)
         {
-            //var post = await postRepository.ReadPostWithID();
             if (DTO == null)
             {
                 continue;

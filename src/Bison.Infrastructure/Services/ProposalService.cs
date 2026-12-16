@@ -18,7 +18,6 @@ public class ProposalService : PostService, IProposalService
     private IPostRepository postRepository;
     private IProposalRepository proposalRepository;
     private IObservationRepository observationRepository;
-    private List<ObservationViewModel> _obs;
 
     public ProposalService(IProposalRepository proposalRepository, IObservationRepository observationRepository, IPostRepository postRepository) : base(postRepository)
     {
@@ -30,9 +29,7 @@ public class ProposalService : PostService, IProposalService
     public async Task AddProposalPost (Author author, string? text, int obId, string taxonName)
     {
         int postid = postRepository.GetMaxPostId() + 1;
-        // author = await postRepository.GetAuthorFromDatabase
         Observation observation = observationRepository.ReadObservationWithID(obId);
-        //call a method that gets us a taxon or a taxon id.
         Taxon tax;
         if (taxonName.Contains(':'))
         {

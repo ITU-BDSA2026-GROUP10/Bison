@@ -23,6 +23,7 @@ public class UserTimelineModel : PageModel
     public string Author {get; set;}
     public IFormFile? Photo {get; set;}
     public string? License {get; set;}
+    public List<int> likedPosts {get; set;} = new();
 
     //[BindProperty]
     //public InputModel Input {get; set;}
@@ -33,6 +34,28 @@ public class UserTimelineModel : PageModel
         _observationService = observationService;
     }
     
+    public async Task<ActionResult> OnPostLike([FromQuery] int id)
+    {
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _postService.GetAuthor(name, email);
+        await _observationService.AddFavorites(auth, id);
+        likedPosts.Add(id);
+        return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
+    }
+
+     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+    {
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _postService.GetAuthor(name, email);
+        await _observationService.RemoveFavorites(auth, id);
+        likedPosts.Remove(id);
+        return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
+    }
+
     public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromRoute] string author)
     {
         Text = observation;
@@ -80,6 +103,13 @@ public class UserTimelineModel : PageModel
         CurrentPage = _postService.ValidPageNumber(page);
         Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
         Observations = await obsTask;
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            likedPosts = (List<int>) auth.FavoritePosts;
+        }
         return Page();
     }
 }

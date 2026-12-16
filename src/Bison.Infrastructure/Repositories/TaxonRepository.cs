@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using System.Reflection.Metadata;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Context;
@@ -12,6 +10,8 @@ public interface ITaxonRepository
     public Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId);
     public Taxon ReadTaxonWithID(int id);
     public Task<List<TaxonDTO>> GetAllTaxons ();
+    public Taxon ReadTaxFromVernacularName(string VernacularName);
+    public Taxon ReadTaxFromDWCName(string TaxonDWC);
 }
 public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 {
@@ -35,7 +35,6 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
             tax = ReadTaxFromVernacularName(TaxonId);
         }    
         
-        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
@@ -43,14 +42,12 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
             .OrderByDescending(observation => observation.TimeStamp);
             //.Skip((page-1) * numberOfObs).Take(numberOfObs);
         
-        // Execute the query and store the results
         var result = await query.ToListAsync();
 
         //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
         GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
 
-    
         List<Observation> paginatedObservations = new List<Observation>();
         page = ValidPageNumber(page);
         int offset = (page - 1) * 32;
