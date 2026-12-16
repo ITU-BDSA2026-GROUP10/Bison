@@ -27,6 +27,7 @@ namespace Bison.Tests.RepositoryTest;
 
 public class TaxonRepositoryTests
 {
+    private DbContextOptions<BisonDBContext> options ;
     private IPostRepository _postRepository;
     private ITaxonRepository _taxonRepository;
     private Author author;
@@ -102,6 +103,13 @@ public class TaxonRepositoryTests
             Text = null,
             Taxon = CHILDobservation.Taxon.VernacularName
         };
+        
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        options = new DbContextOptionsBuilder<BisonDBContext>()
+            .UseSqlite(connection)
+            .Options;
     }
 
     public void SetUp(BisonDBContext context)
@@ -128,13 +136,6 @@ public class TaxonRepositoryTests
     public async Task FilterByRootIncludesRootAndChild(string taxonId, int expectedAmount, string firstVernacular, string secondVernacular)
     {
         //Arrange
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
-
         using (var context = new BisonDBContext(options))
         {
             //Act
@@ -159,13 +160,6 @@ public class TaxonRepositoryTests
     public async Task FilterByChildDoesntIncludesRoot(string taxonId, int expectedAmount, string vernacular)
     {
         //Arrange
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
-
         using (var context = new BisonDBContext(options))
         {
             //Act
@@ -188,13 +182,6 @@ public class TaxonRepositoryTests
     public async Task FilterByRootIncludesRootAndChildWithDWC(string taxonId, int expectedAmount, string firstDWC, string secondDWC)
     {
         //Arrange
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
-
         using (var context = new BisonDBContext(options))
         {
             //Act
@@ -230,13 +217,6 @@ public class TaxonRepositoryTests
     public async Task FilterByChildDoesntIncludesRootWithDWC(string taxonId, int expectedAmount, string vernacular)
     {
         //Arrange
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
-
         using (var context = new BisonDBContext(options))
         {
             //Act
@@ -286,13 +266,6 @@ public class TaxonRepositoryTests
             Text = null,
             Taxon = GrandChildobservation.Taxon.VernacularName
         };
-        
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
 
         using (var context = new BisonDBContext(options))
         {
@@ -341,13 +314,6 @@ public class TaxonRepositoryTests
             Text = null,
             Taxon = GrandChildobservation.Taxon.dwc_TaxonID
         };
-        
-        var connection = new SqliteConnection("DataSource=:memory:");
-        connection.Open();
-
-        var options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite(connection)
-        .Options;
 
         using (var context = new BisonDBContext(options))
         {
@@ -382,6 +348,46 @@ public class TaxonRepositoryTests
             firstObservation.Taxon.Should().Be(firstDWC);
             secondObservation.Taxon.Should().Be(secondDWC);
             thirdObservation.Taxon.Should().Be(thirdDWC);
+        }
+    }
+
+    [Fact]
+    public async Task ReadTaxFromVernacularNameWorks()
+    {
+        //arrange
+        using (var context = new BisonDBContext(options))
+        {
+           SetUp(context);
+
+            //act
+            var rootTax = _taxonRepository.ReadTaxFromVernacularName("ROOT TAXON VERNACULAR");
+            var childTax = _taxonRepository.ReadTaxFromVernacularName("CHILD TAXON VERNACULAR");
+            var unrelatedTax = _taxonRepository.ReadTaxFromVernacularName("UNRELATED TAXON VERNACULAR");
+            
+            //assert
+            Assert.Equal(rootTaxon, rootTax);
+            Assert.Equal(firstChildTaxon, childTax);
+            Assert.Equal(unrelatedTaxon, unrelatedTax);
+        }
+    }
+    
+    [Fact]
+    public async Task ReadTaxFromDWCNameWorks()
+    {
+        //arrange
+        using (var context = new BisonDBContext(options))
+        {
+            SetUp(context);
+            
+            //act
+            var rootTax = _taxonRepository.ReadTaxFromDWCName("MST:ROOT TAXON DWC");
+            var childTax = _taxonRepository.ReadTaxFromDWCName("MST:CHILD TAXON DWC");
+            var unrelatedTax = _taxonRepository.ReadTaxFromDWCName("MST:UNRELATED TAXON DWC");
+            
+            //assert
+            Assert.Equal(rootTaxon, rootTax);
+            Assert.Equal(firstChildTaxon, childTax);
+            Assert.Equal(unrelatedTaxon, unrelatedTax);
         }
     }
 }

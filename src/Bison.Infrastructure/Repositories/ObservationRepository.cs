@@ -37,7 +37,6 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
             auth = await GetAuthorFromDatabase(auth.Name, auth.Email);
         }
         await _context.Observations.AddAsync(obs);
-       //_context.Add(post);
         await _context.SaveChangesAsync();
         return obs.PostId;
     } 
@@ -46,7 +45,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         int numberOfObs = 32;
 
         var query = _context.Observations
-            .Include(observation => observation.Author) //maybe this needs to be changed idk
+            .Include(observation => observation.Author) 
             .Where(observation => observation.Author.Name == author)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
@@ -60,14 +59,12 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         int numberOfObs = 32;
         
-        // Define the query - with our setup, EF Core translates this to an SQLite query in the background
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
         
-        // Execute the query and store the results
         var result = await query.ToListAsync();
 
         //Should NOT be placed here, only to check if it works
@@ -82,16 +79,13 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
             .Include(obs => obs.Taxon)
             .OrderByDescending(observation => observation.TimeStamp);
         
-        // Execute the query and store the results
         var result = await query.ToListAsync();
        
         return GetObservationDTOs(result);
     }
 
-    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/) 
-    {
-        //var observationsList = new List <ObservationDTO>();
-        
+    public async Task <List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) 
+    {   
         var observationQuery = _context.Observations
         .Include(observation => observation.Author)
         .Where(observation => observation.Taxon.dwc_TaxonID == id);
