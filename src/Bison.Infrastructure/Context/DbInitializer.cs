@@ -61,7 +61,28 @@ public static class DbInitializer
             var tPhalacrocoraxCarboSinensis = new Taxon() { TaxonId = 46, dwc_TaxonID = "MSTSNM:Arter:c4cdcafa-f785-ea11-aa77-501ac539d1ea", VernacularName = "Mellemskarv", Parent = tPhalacrocoraxCarbo };
 
             var taxons = new List<Taxon>() { tPelecaniformes, tArdeidae, tFregatidae, tPelecanidae, tPhalacrocoracidae, tSulidae, tThreskiornithidae, tArdea, tArdeola, tBotaurus, tBubulcus, tEgretta, tIxobrychus, tNycticorax, tFregata, tPelecanus, tGulosus, tMicrocarbo, tPhalacrocorax, tMorus, tSula, tGeronticus, tPlatalea, tPlegadis, tArdeaAlba, tArdeaCinerea, tArdeaIbis, tArdeaPurpurea, tArdeolaRalloides, tBotaurusLentiginosus, tBotaurusMinutus, tBotaurusStellaris, tEgrettaGarzetta, tNycticoraxNycticorax, tFregataMagnificens, tPelecanusCrispus, tGulosusAristotelis, tMicrocarboPygmaeus, tPhalacrocoraxCarbo, tMorusBassanus, tSulaLeucogaster, tGeronticusEremita, tPlataleaLeucorodia, tPlegadisFalcinellus, tPhalacrocoraxCarboCarbo, tPhalacrocoraxCarboSinensis };
-            foreach (var t in taxons) t.Parent?.Children?.Add(t);
+            foreach (var t in taxons)
+            {
+                Console.WriteLine("Me: " + t.dwc_TaxonID);
+                if(t.Parent != null)
+                {
+                    Console.WriteLine("Parent: " + t.Parent.dwc_TaxonID);
+                } else
+                {
+                    Console.WriteLine("Parent: null");
+                }
+                if (t.Parent != null && t.Parent.Children == null)
+                {
+                    t.Parent.Children = new List<Taxon>();
+                }
+                t.Parent?.Children?.Add(t);  
+            } 
+
+            foreach (var t in taxons) 
+            {
+                if (t.Children != null) Console.WriteLine(t.dwc_TaxonID + ": Number of children: " + t.Children.Count());
+                else Console.WriteLine(t.dwc_TaxonID + ": Number of children: 0");
+            }
 
             // Authors
             var a1 = new Author() { AuthorId = 1, Name = "Roger Histand", Email = "Roger+Histand@hotmail.com", Posts = new List<Post>() };

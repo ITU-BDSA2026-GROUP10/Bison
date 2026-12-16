@@ -138,10 +138,10 @@ public class PostService : IPostService
         return ObservationViewModels;
     }
 
-    public List<ObservationViewModel> GetObservationViewModels (List<ProposalDTO> commentDTOs)
+    public List<ObservationViewModel> GetObservationViewModels (List<ProposalDTO> proposalDTOs)
     {
         var ObservationViewModels = new List<ObservationViewModel>();
-        foreach(var DTO in commentDTOs)
+        foreach(var DTO in proposalDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
             ObservationViewModels.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.ObservationID, typeof(Proposal), null, DTO.Taxon));
