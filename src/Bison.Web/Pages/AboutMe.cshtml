@@ -1,4 +1,4 @@
-@page "/about/{email}"
+@page "/about/{author}"
 @model Bison.Web.Pages.AboutMeModel
 @using Microsoft.AspNetCore.Identity
 @using Bison.Core.Models
@@ -7,13 +7,13 @@
 @{
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
-    var routeName = HttpContext.GetRouteValue("email");
+    var routeName = HttpContext.GetRouteValue("author");
     string @email = User.Identity.Name;
     string[] parts = email.Split('@');
     string @name = parts[0];
 }
 
-@if (SignInManager.IsSignedIn(User) && routeName.ToString() == @email)
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
 {
     <div>
         <h2> About Me </h2>
