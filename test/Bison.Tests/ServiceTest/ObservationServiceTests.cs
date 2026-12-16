@@ -218,11 +218,10 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         }   
     }
 
-    /*I think this test fails because when we add a post we don't take the taxon id 
-    [Fact] 
-    public async Task GetObservationsFromTaxonIDReturnsCorrectData()
+    [Fact]
+    public async Task CanAddAndRemoveFavoritePosts()
     {
-        
+        //Arrange
         var connection = new SqliteConnection("DataSource=:memory:");
         connection.Open();
 
@@ -240,26 +239,25 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
 
             var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
             var text = "Test observation";
-            var taxon = new Taxon{TaxonId = 26, dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", VernacularName = "Fiskehejre"};
-            var observationWithTaxon = new Observation{
+
+            var observation = new Observation{
                 Author = author, 
-                Text = text, 
-                Taxon = taxon};
+                Text = text};
 
             //Act
-            context.Observations.Add(observationWithTaxon);
-            context.Posts.Add(observationWithTaxon);
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
             service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+            
+            await service.RemoveFavorites(author, 1);
             context.SaveChanges();
 
-            var results = await service.GetObservationsFromTaxonID("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", 1);
-            var firstObservation = results[0];
+            var result = await service.GetFavoritesFromAuthor(author, 0);
 
             //Assert
-            Assert.NotNull(results);
-            Assert.Equal("Test author", firstObservation.Author);
-            Assert.Equal("Test observation", firstObservation.Message);
-            Assert.Equal("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", firstObservation.taxon);
-        }
-    }*/
+            Assert.Empty(result);
+        }   
+    }
 }
