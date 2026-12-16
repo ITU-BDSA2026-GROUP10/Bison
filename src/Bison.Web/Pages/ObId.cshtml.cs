@@ -20,6 +20,7 @@ public class ObIdModel : PageModel
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
+    public List<int> likedPosts {get; set;} = new();
 
     public int CurrentPage { get; set; }
 
@@ -75,6 +76,27 @@ public class ObIdModel : PageModel
         }
     }
 
+    public async Task<ActionResult> OnPostLike([FromQuery] int id)
+    {
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _postService.GetAuthor(name, email);
+        await _observationService.AddFavorites(auth, id);
+        likedPosts.Add(id);
+        return RedirectToPage("ObId", new { id = id });
+    }
+
+     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+    {
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _postService.GetAuthor(name, email);
+        await _observationService.RemoveFavorites(auth, id);
+        likedPosts.Remove(id);
+        return RedirectToPage("ObId", new { id = id });
+    }
     /*public async Task<ActionResult> OnGet([FromQuery] int id, [FromQuery] int page)
     {
         Observations = await _service.GetObservationFromID(id, page);
@@ -88,6 +110,14 @@ public class ObIdModel : PageModel
         Taxons = await _taxonService.GetAllTaxons();
         Comments = await _commentService.GetCommentsFromObID(id, page);
         Proposals = await _proposalService.GetProposalsFromObID(id, page);
+
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            likedPosts = (List<int>) auth.FavoritePosts;
+        }
         return Page();
         //return RedirectToPage("/ObId", new { id = id });
     }

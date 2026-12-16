@@ -34,11 +34,11 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             if(!liked) {
-                                <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
+                                <form method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
                                     <button class="save" type="toggle">Save</button>
                                 </form>
                             } else {
-                                <form asp-page="Public" method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
+                                <form method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
                                     <button class="save">Unsave</button>
                                  </form> 
                             }  
