@@ -12,6 +12,9 @@
         <title>Post Page</title>
     </head>
     <body>
+        @{
+            var likedPosts = Model.likedPosts;
+        }
         @foreach (var obs in Model.Observations)
             {
                 
@@ -25,11 +28,20 @@
                         <small>&mdash; @obs.Timestamp</small>
                         
                         <img src="/uploads/@{@obs.PostId}.png" onerror="this.onerror=null; this.remove();" alt="picture" style="float:right;max-height:50px; max-width:330px; height: auto; width: auto; padding: 0 10px 0 0;"/>
+                        @{
+                            var liked = likedPosts != null && likedPosts.Contains(obs.PostId);
+                        }
                         @if (User.Identity?.IsAuthenticated == true)
                         {
-                            <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
-                                <button type="toggle">Save</button>
-                            </form>
+                            if(!liked) {
+                                <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
+                                    <button class="save" type="toggle">Save</button>
+                                </form>
+                            } else {
+                                <form asp-page="Public" method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
+                                    <button class="save">Unsave</button>
+                                 </form> 
+                            }  
                         } 
                         @if(obs.License != "" && obs.License !="---" && obs.License != null)
                         {
