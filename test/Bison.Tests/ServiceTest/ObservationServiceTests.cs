@@ -203,4 +203,47 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
             Assert.Equal("Test observation", firstObservation.Message);
         }   
     }
+
+    [Fact]
+    public async Task CanAddAndRemoveFavoritePosts()
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+            
+            await service.RemoveFavorites(author, 1);
+            context.SaveChanges();
+
+            var result = await service.GetFavoritesFromAuthor(author, 0);
+
+            //Assert
+            Assert.Empty(result);
+        }   
+    }
 }

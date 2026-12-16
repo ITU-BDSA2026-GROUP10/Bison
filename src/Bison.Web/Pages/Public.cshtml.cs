@@ -25,6 +25,7 @@ public class PublicModel : PageModel
     public string Author {get; set;}
 
     public int counter {get; set;}
+    public List<int> likedPosts {get; set;} = new();
 
     public PublicModel(IPostService postService, IObservationService observationService, ITaxonService taxonService)
     {
@@ -35,7 +36,7 @@ public class PublicModel : PageModel
 
     public async Task<ActionResult> OnPostFilter([FromForm] string TaxonId)
     {
-        return RedirectToPage("Filter", new {id = TaxonId});
+        return RedirectToPage("Filter", new {taxonid = TaxonId});
     }
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
@@ -45,13 +46,34 @@ public class PublicModel : PageModel
         var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
         counter++;
         await _observationService.AddFavorites(auth, id);
+        likedPosts.Add(id);
         return RedirectToPage("Public");
         //return Page();
+    }
+
+     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+    {
+        string email = User.Identity.Name;
+        var parts = email.Split('@');
+        string name = parts[0];
+        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        await _observationService.RemoveFavorites(auth, id);
+        likedPosts.Remove(id);
+        Console.WriteLine("------------------------DISLIKED FROM PUBLIC----------------------");
+        return RedirectToPage("Public");
     }
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
         Observations = await _observationService.GetObservations(page);
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            likedPosts = (List<int>) auth.FavoritePosts;
+        }
+       
         Taxons = await _taxonService.GetAllTaxons();
         return Page();
     }
