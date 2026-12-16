@@ -49,4 +49,9 @@ public class FakeCommentRepository : ICommentRepository
     {
         throw new NotImplementedException();
     }
+
+    public async Task DeleteCommentsByAuthor(string author, int page)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -119,6 +119,12 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task AnonymizeAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    
     /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         throw new NotImplementedException();

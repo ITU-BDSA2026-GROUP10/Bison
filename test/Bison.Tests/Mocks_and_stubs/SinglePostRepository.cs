@@ -105,4 +105,8 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+    public Task AnonymizeAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -161,4 +161,8 @@ public class FakePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+    public Task AnonymizeAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
 }
