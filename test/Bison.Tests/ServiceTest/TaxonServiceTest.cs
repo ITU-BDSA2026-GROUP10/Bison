@@ -88,7 +88,7 @@ public class TaxonServiceTest
             Observations = await _service.GetObservationsFromTaxonID("MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea", 0);
             // assert
             Assert.NotEmpty(Observations);
-            Assert.Equal(Observations.Count(), 1);
+            Assert.Equal(1, Observations.Count());
             Assert.Equal(obViewModel, Observations[0]);
         }
     }
@@ -116,7 +116,7 @@ public class TaxonServiceTest
 
             // assert
             Assert.NotEmpty(result);
-            Assert.Equal(result.Count(),2);
+            Assert.Equal(2, result.Count());
             dto1.Should().BeEquivalentTo(result[0]);
             dto2.Should().BeEquivalentTo(result[1]);
         }

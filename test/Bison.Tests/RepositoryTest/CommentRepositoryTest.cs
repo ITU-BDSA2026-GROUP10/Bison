@@ -125,7 +125,7 @@ public class CommentRepositoryTest
 
         //Assert
         Assert.NotEmpty(resultDTOs);
-        Assert.Equal(resultDTOs.Count(),1);
+        Assert.Equal(1, resultDTOs.Count());
         commentDTO.Should().BeEquivalentTo(resultDTO);
     }
 
@@ -143,7 +143,7 @@ public class CommentRepositoryTest
 
         //Assert
         Assert.NotEmpty(resultDTOs);
-        Assert.Equal(resultDTOs.Count(),1);
+        Assert.Equal(1, resultDTOs.Count());
         commentDTO.Should().BeEquivalentTo(resultDTO);
     }
 }
