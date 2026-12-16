@@ -47,7 +47,11 @@ public class UserTimelineModel : PageModel
         {   
             var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
-            
+            if (auth.Name == "DeletedUser")
+            {
+                return RedirectToPage("Public");
+            }
+
             int id;
             if(Photo == null)
             {

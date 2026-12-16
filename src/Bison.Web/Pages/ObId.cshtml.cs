@@ -43,6 +43,10 @@ public class ObIdModel : PageModel
             string name = parts[0];
         
             var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+            if (auth.Name == "DeletedUser")
+            {
+                return RedirectToPage("/ObId", new { id = id });
+            }
             await _commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
@@ -65,6 +69,10 @@ public class ObIdModel : PageModel
             string name = parts[0];
         
             var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+            if (auth.Name == "DeletedUser")
+            {
+                return RedirectToPage("/ObId", new { id = id });
+            }
             await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
             //evt send back which page to redirect to
