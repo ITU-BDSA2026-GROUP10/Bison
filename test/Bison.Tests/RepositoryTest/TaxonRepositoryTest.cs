@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-//using Microsoft.VisualStudio.TestPlatform.TestHost;
-//using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.Repositories;
@@ -27,7 +25,7 @@ namespace Bison.Tests.RepositoryTest;
 
 public class TaxonRepositoryTests
 {
-    private DbContextOptions<BisonDBContext> options ;
+    private DbContextOptions<BisonDBContext> options;
     private IPostRepository _postRepository;
     private ITaxonRepository _taxonRepository;
     private Author author;

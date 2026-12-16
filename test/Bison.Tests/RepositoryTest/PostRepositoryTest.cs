@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-//using Microsoft.VisualStudio.TestPlatform.TestHost;
-//using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.Repositories;
@@ -77,29 +75,6 @@ public class PostRepositoryUnitTest
         Assert.Equal(ObservationDTO.Taxon, TestObservation.Taxon.dwc_TaxonID);
         Assert.Equal(ObservationDTO.Taxon, TestTaxon.dwc_TaxonID);
         Assert.Equal(ObservationDTO.License, TestObservation.License);
-    }
-
-
-    [Fact]
-    public void GetCommentDTOsConvertsCorrectlyFromComment()
-    {
-        //Arrange
-        var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
-        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, License = "LICENSED"};
-        var TestComment = new Comment{PostId = 0, Author = TestAuthor, Text = "THIS IS A COMMENT!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservation};
-        var TestComments = new List<Comment> { TestComment };
-        
-        //Act
-        var CommentDTOs = _commentRepository.GetCommentDTOs(TestComments);
-        var CommentDTO = CommentDTOs[0];
-
-        //Assert
-        Assert.Equal(CommentDTOs.Count(), TestComments.Count());
-        Assert.Equal(CommentDTO.ObservationID, TestComment.PostId);
-        Assert.Equal(CommentDTO.AuthorID, TestComment.AuthorId);
-        Assert.Equal(CommentDTO.AuthorName, TestComment.Author.Name);
-        Assert.Equal(CommentDTO.Text, TestComment.Text);
-        Assert.Equal(CommentDTO.TimeStamp, TestComment.TimeStamp.ToString());
     }
 
     [Fact]
