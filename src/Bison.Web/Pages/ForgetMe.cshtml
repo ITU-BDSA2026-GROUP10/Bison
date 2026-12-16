@@ -20,12 +20,13 @@
     </div>
     <div>
     <p> Would you like to make all your posts anonymous?</p>
+    <p> Notice this cannot be undone.</p>
 
         <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAuthor">
-            <button>Yes, keep my posts</button>
+            <button  onclick="return confirm('Are you sure?')">Yes, keep my posts</button>
         </form>
         <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAll">
-            <button >No, delete my posts</button>
+            <button  onclick="return confirm('Are you sure?')">No, delete my posts</button>
         </form>
         @*<form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" 
                 asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">

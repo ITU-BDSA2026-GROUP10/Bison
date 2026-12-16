@@ -43,11 +43,11 @@ public class UserTimelineModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         
-        if (User.Identity.IsAuthenticated && name == author)
+        if (User.Identity.IsAuthenticated && email == author)
         {   
             var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
-            Console.WriteLine("Dette er min observation: " + Text);
+            
             int id;
             if(Photo == null)
             {

@@ -54,7 +54,7 @@ public class PostRepositoryClass : IPostRepository
     public async Task<Author> GetAuthorFromDatabase(string name, string email)
     {
         var author = await _context.Authors
-            .FirstOrDefaultAsync(a => a.Name == name && a.Email == email);
+            .FirstOrDefaultAsync(a => a.Email == email);
 
         if (author != null)
         {

@@ -49,7 +49,7 @@ public class ForgetMeModel : PageModel
    /// <summary>
    /// Sets the relevant posts field isDeleted to true.
    /// </summary>
-   /// <param name="author">this person</param>
+   /// <param name="author">this persons email (unique)</param>
    /// <param name="page">the page number for pagination</param>
    /// <returns>new page</returns>
     public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
