@@ -1,5 +1,5 @@
 //this snippet is unchanged* from slides
-module {:extern "src.DataModel"} Classes{
+module {:extern "Bison.Core.Models"} Classes{
     class {:extern} Taxon {
         function {:extern} isSubTaxon(ancestor: Taxon): bool
     }

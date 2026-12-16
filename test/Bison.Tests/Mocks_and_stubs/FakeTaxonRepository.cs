@@ -18,7 +18,7 @@ public class FakeTaxonRepository : ITaxonRepository {
         List<ObservationDTO> result = new List<ObservationDTO>();
         foreach (ObservationDTO dto in obsDTO)
         {
-            if(dto.Taxon.dwc_TaxonID == TaxonId)
+            if(dto.Taxon == TaxonId)
             {
                 result.Add(dto);
             }
@@ -32,9 +32,19 @@ public class FakeTaxonRepository : ITaxonRepository {
 
         foreach (ObservationDTO obs in obsDTO)
         {
-            TaxonDTO dto = new TaxonDTO {dwc_TaxonID = obs.Taxon.dwc_TaxonID, VernacularName = obs.Taxon.VernacularName};
+            TaxonDTO dto;
+            if (obs.Taxon.Contains(":"))
+            {
+                dto = new TaxonDTO {dwc_TaxonID = obs.Taxon, VernacularName = null};
+            } else
+            {
+                dto = new TaxonDTO {dwc_TaxonID = obs.Taxon, VernacularName = obs.Taxon};
+            }
+            
             result.Add(dto);
         }
         return result;
     }
+    public Taxon ReadTaxFromVernacularName(string VernacularName){ throw new NotImplementedException (); }
+    public Taxon ReadTaxFromDWCName(string TaxonDWC){ throw new NotImplementedException (); }
 } 

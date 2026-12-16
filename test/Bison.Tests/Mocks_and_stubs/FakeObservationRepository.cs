@@ -44,19 +44,15 @@ public class FakeObservationRepository : IObservationRepository
         {
             if (dto.PostID == ID)
             {
-                Observation observation = new Observation{Taxon = dto.Taxon, License = dto.License};
+                Observation observation = new Observation{PostId = ID, License = dto.License};
                 return observation;
             }
         }
         return null;
+        throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts()
-    {
-        List<ObservationDTO> result = new List<ObservationDTO>();
-        foreach (ObservationDTO dto in obsDTO)
-        {
-            result.Add(dto);
-        }
-        return result;
+    public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
+     public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
+        throw new NotImplementedException();
     }
 }

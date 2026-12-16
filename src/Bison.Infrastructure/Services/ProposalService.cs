@@ -30,7 +30,7 @@ public class ProposalService : PostService, IProposalService
         int postid = postRepository.GetMaxPostId() + 1;
         Observation observation = observationRepository.ReadObservationWithID(obId);
         Taxon tax;
-        if (taxonName.Contains(":"))
+        if (taxonName.Contains(':'))
         {
             tax = proposalRepository.ReadTaxFromDWCName(taxonName);
         } else

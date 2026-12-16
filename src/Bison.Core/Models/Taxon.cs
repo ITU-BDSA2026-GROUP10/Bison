@@ -7,8 +7,20 @@ public class Taxon
     public Taxon? Parent {get; set;}
     public ICollection<Taxon>? Children {get; set;}
 
-    public bool isSubTaxon(Taxon taxon)
+    public bool isSubTaxon(Taxon root)
     {
-        return taxon.Children.Contains(this);
+        if(this == root)
+        {
+            return true;
+        } 
+
+        var parent = this.Parent;
+        while (parent != null) {
+            if (parent == root) {
+                return true;
+            }
+            parent = parent.Parent;
+        }
+        return false;
     }
 }

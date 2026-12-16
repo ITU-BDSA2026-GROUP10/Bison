@@ -30,7 +30,7 @@ public class PostRepositoryUnitTest
     }
     
     [Fact]
-    public void GetObservationDTOsConvertsCorrectlyFromObservation()
+    public void GetObservationDTOsConvertsCorrectlyFromObservationWithVernacularName()
     {
         //Arrange
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
@@ -49,10 +49,36 @@ public class PostRepositoryUnitTest
         Assert.Equal(ObservationDTO.AuthorName, TestObservation.Author.Name);
         Assert.Equal(ObservationDTO.Text, TestObservation.Text);
         Assert.Equal(ObservationDTO.TimeStamp, TestObservation.TimeStamp.ToString());
-        Assert.Equal(ObservationDTO.Taxon, TestObservation.Taxon);
-        Assert.Equal(ObservationDTO.Taxon, TestTaxon);
+        Assert.Equal(ObservationDTO.Taxon, TestObservation.Taxon.VernacularName);
+        Assert.Equal(ObservationDTO.Taxon, TestTaxon.VernacularName);
         Assert.Equal(ObservationDTO.License, TestObservation.License);
     }
+
+    [Fact]
+    public void GetObservationDTOsConvertsCorrectlyFromObservationWithoutVernacularName()
+    {
+        //Arrange
+        var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
+        var TestTaxon = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID"};
+        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxon, License = "LICENSED"};
+        var TestObservations = new List<Observation> { TestObservation };
+        
+        //Act
+        var ObservationDTOs = _postRepository.GetObservationDTOs(TestObservations);
+        var ObservationDTO = ObservationDTOs[0];
+
+        //Assert
+        Assert.Equal(ObservationDTOs.Count(), TestObservations.Count());
+        Assert.Equal(ObservationDTO.PostID, TestObservation.PostId);
+        Assert.Equal(ObservationDTO.AuthorID, TestObservation.AuthorId);
+        Assert.Equal(ObservationDTO.AuthorName, TestObservation.Author.Name);
+        Assert.Equal(ObservationDTO.Text, TestObservation.Text);
+        Assert.Equal(ObservationDTO.TimeStamp, TestObservation.TimeStamp.ToString());
+        Assert.Equal(ObservationDTO.Taxon, TestObservation.Taxon.dwc_TaxonID);
+        Assert.Equal(ObservationDTO.Taxon, TestTaxon.dwc_TaxonID);
+        Assert.Equal(ObservationDTO.License, TestObservation.License);
+    }
+
 
     [Fact]
     public void GetCommentDTOsConvertsCorrectlyFromComment()

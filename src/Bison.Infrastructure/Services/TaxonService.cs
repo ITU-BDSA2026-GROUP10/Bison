@@ -9,7 +9,6 @@ namespace Bison.Infrastructure.Services;
 public interface ITaxonService
 {
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
-    public void filteredObservations(List<Observation> observations);
     public Task<List<TaxonDTO>> GetAllTaxons ();
 }
 
@@ -26,54 +25,15 @@ public class TaxonService : PostService, ITaxonService
         this.observationRepository = observationRepository;
     }
 
-    public List<ObservationDTO> Filter(string id, List<ObservationDTO> observations){
-        List <ObservationDTO> filteredObservations = new List<ObservationDTO>();
-        foreach(var ob in observations){
-            if(ob.Taxon != null)
-            {
-                if(ob.Taxon.dwc_TaxonID.Equals(id)) {
-                    filteredObservations.Add(ob);
-                } else {
-                    if(ob.Taxon.Children != null)
-                    {
-                        foreach (var child in ob.Taxon.Children){
-                            if(child.dwc_TaxonID.Equals(id)){
-                                filteredObservations.Add(ob);
-                            }
-                        }
-                    }
-                    
-                }
-            }
-            
-        }
-        return filteredObservations;
-    }
-
-
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
         page = ValidPageNumber(page);
 
         var observationDTOs = await observationRepository.ReadPosts();
 
-        List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
-        
+        List<ObservationDTO> filteredObservations = await taxonRepository.FilterByTaxon(page, id);
+
         return GetObservationViewModels(filteredObservations); 
-    }
-
-    /*public static int ValidPageNumber(int page) {
-        if (page <= 0)
-        {
-            page = 1;
-        }
-
-        return page;
-    } */
-    public void filteredObservations(List<Observation> observations)
-    {
-        //Filter.__default.FilterWrapped(observations);
-
     }
 
     public async Task<List<TaxonDTO>> GetAllTaxons ()

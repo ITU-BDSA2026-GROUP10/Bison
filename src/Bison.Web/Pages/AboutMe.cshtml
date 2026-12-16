@@ -8,12 +8,13 @@
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
     var routeName = HttpContext.GetRouteValue("author");
-}
-@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
-{
-    string @email = routeName.ToString();
+    string @email = User.Identity.Name;
     string[] parts = email.Split('@');
     string @name = parts[0];
+}
+
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == @name)
+{
     <div>
         <h2> About Me </h2>
     </div>
@@ -58,4 +59,7 @@
     }
     <partial name="_PaginationPartial" model="Model.CurrentPage" />
     </div>
+} else
+{
+    Forbid();
 }
