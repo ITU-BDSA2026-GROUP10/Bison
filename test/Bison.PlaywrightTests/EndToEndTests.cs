@@ -20,7 +20,7 @@ public class EndToEndTests : PageTest
 
 
     [TearDown]
-    public async Task Cleanup()
+    public void Cleanup()
     {
         _serverProcess.Kill(entireProcessTree: true);
         _serverProcess.Dispose();

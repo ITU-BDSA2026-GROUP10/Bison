@@ -1,12 +1,8 @@
 
-
-using System.ComponentModel.DataAnnotations;
 using Bison.Infrastructure.Repositories; 
 using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
-
-//using Filter;
 
 namespace Bison.Infrastructure.Services;
 
@@ -40,14 +36,6 @@ public class TaxonService : PostService, ITaxonService
         return GetObservationViewModels(filteredObservations); 
     }
 
-    public static int ValidPageNumber(int page) {
-        if (page <= 0)
-        {
-            page = 1;
-        }
-
-        return page;
-    }
     public async Task<List<TaxonDTO>> GetAllTaxons ()
     {
         List<TaxonDTO> taxonDTOs = await taxonRepository.GetAllTaxons();

@@ -1,7 +1,3 @@
-using System.Threading.Tasks;
-using System.Threading.Tasks.Dataflow;
-using System.Transactions;
-using Bison.Core.DTOs;
 using Bison.Core.Models;
 using Bison.Infrastructure.Repositories;
 using Bison.Infrastructure.ViewModel;
@@ -27,7 +23,6 @@ public class ObservationService : PostService, IObservationService
     
     private IObservationRepository observationRepository;
     private IPostRepository postRepository;
-    private List<ObservationViewModel> _obs;
 
     public ObservationService(IObservationRepository observationRepository, IPostRepository postRepository) : base(postRepository)
     {
@@ -44,7 +39,6 @@ public class ObservationService : PostService, IObservationService
 
     public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
     {
-        // filter by the provided author name
         page = ValidPageNumber(page);
         var observationDTOs = await observationRepository.ReadPostsByAuthor(author, page);
 
@@ -75,7 +69,6 @@ public class ObservationService : PostService, IObservationService
 
     public static string UnixTimeStampToDateTimeString(double unixTimeStamp)
     {
-        // Unix timestamp is seconds past epoch
         DateTime dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
         dateTime = dateTime.AddSeconds(unixTimeStamp);
         return dateTime.ToString("G", System.Globalization.DateTimeFormatInfo.InvariantInfo);
