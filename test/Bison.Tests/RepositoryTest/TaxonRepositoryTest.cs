@@ -77,7 +77,6 @@ public class TaxonRepositoryTests
         };
         
         unrelatedDTO = new ObservationDTO{
-            AuthorID = UNRELATEDobservation.Author.AuthorId,
             AuthorName = UNRELATEDobservation.Author.Name,
             TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
             PostId = UNRELATEDobservation.PostId,
@@ -85,7 +84,6 @@ public class TaxonRepositoryTests
         };
 
         relatedRootDTO = new ObservationDTO{
-            AuthorID = ROOTobservation.Author.AuthorId,
             AuthorName = ROOTobservation.Author.Name,
             TimeStamp = ROOTobservation.TimeStamp.ToString(),
             PostId = ROOTobservation.PostId,
@@ -94,7 +92,6 @@ public class TaxonRepositoryTests
         };
 
         relatedChildDTO = new ObservationDTO{
-            AuthorID = CHILDobservation.Author.AuthorId,
             AuthorName = CHILDobservation.Author.Name,
             TimeStamp = CHILDobservation.TimeStamp.ToString(),
             PostId = CHILDobservation.PostId,
@@ -257,7 +254,6 @@ public class TaxonRepositoryTests
             PostId = 4
         };
         var GrandChildDTO = new ObservationDTO{
-            AuthorID = GrandChildobservation.Author.AuthorId,
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
             PostId = GrandChildobservation.PostId,
@@ -305,7 +301,6 @@ public class TaxonRepositoryTests
             PostId = 4
         };
         var GrandChildDTO = new ObservationDTO{
-            AuthorID = GrandChildobservation.Author.AuthorId,
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
             PostId = GrandChildobservation.PostId,

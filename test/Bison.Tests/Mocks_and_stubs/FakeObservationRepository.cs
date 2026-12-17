@@ -16,7 +16,7 @@ public class FakeObservationRepository : IObservationRepository
     List <ObservationDTO> obsDTO = new List<ObservationDTO>();
     public async Task<int> AddPost(Observation observation)
     {
-        ObservationDTO dto = new ObservationDTO{PostId = observation.PostId, AuthorID = observation.AuthorId, 
+        ObservationDTO dto = new ObservationDTO{PostId = observation.PostId,
                                                 AuthorName = observation.Author.Name, Text = observation.Text, 
                                                 TimeStamp = observation.TimeStamp.ToString()};
         obsDTO.Add(dto);

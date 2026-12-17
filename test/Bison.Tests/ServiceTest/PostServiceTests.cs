@@ -53,7 +53,7 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
     {
         //Arrange
-        var TestObservationDTO = new ObservationDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
+        var TestObservationDTO = new ObservationDTO(){PostId = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
         var ObservationDTOList = new List<ObservationDTO> { TestObservationDTO };
 
         //Act
@@ -68,14 +68,14 @@ public class PostServiceUnit
         Assert.Equal(TestObservationDTO.TimeStamp, ObservationViewModel.Timestamp);
         Assert.Equal(typeof(Observation), ObservationViewModel.type);
         Assert.Equal(TestObservationDTO.License, ObservationViewModel.License);
-        Assert.Null(ObservationViewModel.taxon);
+        Assert.Null(ObservationViewModel.Taxon);
     }
 
     [Fact]
     public void GetObservationViewModelsConvertCorrectlyFromCommentDTO()
     {
         //Arrange
-        var TestCommentDTO = new CommentDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
+        var TestCommentDTO = new CommentDTO(){PostId = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
         var CommentDTOList = new List<CommentDTO>{ TestCommentDTO };
 
         //Act
@@ -90,13 +90,13 @@ public class PostServiceUnit
         Assert.Equal(TestCommentDTO.TimeStamp, ObservationViewModel.Timestamp);
         Assert.Equal(typeof(Comment), ObservationViewModel.type);
         Assert.Null(ObservationViewModel.License);
-        Assert.Null(ObservationViewModel.taxon);
+        Assert.Null(ObservationViewModel.Taxon);
     }
     [Fact]
     public void GetObservationViewModelsConvertCorrectlyFromProposalDTO()
     {
         //Arrange
-        var TestProposalDTO = new ProposalDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
+        var TestProposalDTO = new ProposalDTO(){PostId = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
         var ProposalDTOList = new List<ProposalDTO>{ TestProposalDTO };
 
         //Act
@@ -111,6 +111,6 @@ public class PostServiceUnit
         Assert.Equal(TestProposalDTO.TimeStamp, ObservationViewModel.Timestamp);
         Assert.Equal(typeof(Proposal), ObservationViewModel.type);
         Assert.Null(ObservationViewModel.License);
-        Assert.Equal(TestProposalDTO.Taxon, ObservationViewModel.taxon);
+        Assert.Equal(TestProposalDTO.Taxon, ObservationViewModel.Taxon);
     }
 }

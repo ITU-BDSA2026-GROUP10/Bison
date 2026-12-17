@@ -7,5 +7,5 @@ public record ObservationViewModel (
     int? PostId, 
     Type? type, 
     string? License, 
-    string? taxon
+    string? Taxon
 );

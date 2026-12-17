@@ -42,7 +42,6 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
             comments.Add(new CommentDTO
             {
                 PostId = comment.PostId,
-                AuthorID = comment.AuthorId,
                 AuthorName = comment.Author.Name,
                 Text = comment.Text,
                 TimeStamp = comment.TimeStamp.ToString()

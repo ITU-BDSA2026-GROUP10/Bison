@@ -41,7 +41,6 @@ public class FakePostRepository : IPostRepository
             posts.Add(new ObservationDTO
             {
                 PostId = obs.PostId,
-                AuthorID = obs.Author.AuthorId,
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString()

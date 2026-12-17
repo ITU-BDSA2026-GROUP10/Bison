@@ -17,7 +17,7 @@ public class FakeProposalRepository : IProposalRepository
     List <TaxonDTO> taxonDTO = new List<TaxonDTO>();
     public async Task<int> AddProposals(Proposal proposal)
     {
-        ProposalDTO propdto = new ProposalDTO {PostId = proposal.PostId, AuthorID = proposal.AuthorId, AuthorName = proposal.Author.Name, TimeStamp = proposal.TimeStamp.ToString()};
+        ProposalDTO propdto = new ProposalDTO {PostId = proposal.PostId, AuthorName = proposal.Author.Name, TimeStamp = proposal.TimeStamp.ToString()};
         proposaltDTO.Add(propdto);
         if (proposal.Taxon != null)
         {

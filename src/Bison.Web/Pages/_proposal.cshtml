@@ -23,14 +23,14 @@
                         </strong>
                         @if(proposal.Message == null)
                         {
-                            <p>I think this is a @proposal.taxon</p>
+                            <p>I think this is a @proposal.Taxon</p>
                         }
                         else
                         {
                             @proposal.Message
                         }
                         <small>&mdash; @proposal.Timestamp</small>
-                        <small><a href="/filter/@proposal.taxon">@proposal.taxon</a></small>
+                        <small><a href="/filter/@proposal.Taxon">@proposal.Taxon</a></small>
                     </p>
                     </div>
                 </li>

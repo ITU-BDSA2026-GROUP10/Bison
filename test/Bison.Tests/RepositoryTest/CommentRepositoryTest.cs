@@ -90,7 +90,6 @@ public class CommentRepositoryTest
         //Assert
         Assert.Equal(CommentDTOs.Count(), TestComments.Count());
         Assert.Equal(CommentDTO.PostId, TestComment.PostId);
-        Assert.Equal(CommentDTO.AuthorID, TestComment.AuthorId);
         Assert.Equal(CommentDTO.AuthorName, TestComment.Author.Name);
         Assert.Equal(CommentDTO.Text, TestComment.Text);
         Assert.Equal(CommentDTO.TimeStamp, TestComment.TimeStamp.ToString());
@@ -115,7 +114,7 @@ public class CommentRepositoryTest
     public async Task ReadCommentsByAuthorReturnsCorrectDTOs()
     {
         //Arrange
-        var commentDTO = new CommentDTO {PostId = comment2.PostId, AuthorID = comment2.Author.AuthorId, AuthorName = comment2.Author.Name, Text = comment2.Text, TimeStamp = comment2.TimeStamp.ToString()};
+        var commentDTO = new CommentDTO {PostId = comment2.PostId, AuthorName = comment2.Author.Name, Text = comment2.Text, TimeStamp = comment2.TimeStamp.ToString()};
         using var context = new BisonDBContext(options);
         
         //Act
@@ -133,7 +132,7 @@ public class CommentRepositoryTest
     public async Task ReadCommentsWithIDReturnsCorrectDTOs()
     {
         //Arrange
-        var commentDTO = new CommentDTO {PostId = comment1.PostId, AuthorID = comment1.Author.AuthorId, AuthorName = comment1.Author.Name, Text = comment1.Text, TimeStamp = comment1.TimeStamp.ToString()};
+        var commentDTO = new CommentDTO {PostId = comment1.PostId, AuthorName = comment1.Author.Name, Text = comment1.Text, TimeStamp = comment1.TimeStamp.ToString()};
         using var context = new BisonDBContext(options);
         
         //Act
