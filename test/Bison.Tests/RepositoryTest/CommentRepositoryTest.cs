@@ -57,7 +57,7 @@ public class CommentRepositoryTest
         comment1 = new Comment{PostId = 3, Author = author2, Text = "that is the ugliest bird I have ever seen", AuthorId = author2.AuthorId, Observation = observation1};
         comment2 = new Comment{PostId = 4, Author = author1, Text = "that is a plane", AuthorId = author1.AuthorId, Observation = observation2};
     }
-    public void SetUp(BisonDBContext context)
+    private void SetUp(BisonDBContext context)
     {
         context.Database.EnsureCreated();
 

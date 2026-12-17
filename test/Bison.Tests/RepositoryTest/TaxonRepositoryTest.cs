@@ -107,7 +107,7 @@ public class TaxonRepositoryTests
             .Options;
     }
 
-    public void SetUp(BisonDBContext context)
+    private void SetUp(BisonDBContext context)
     {
         context.Database.EnsureCreated();
 
@@ -345,7 +345,7 @@ public class TaxonRepositoryTests
     }
 
     [Fact]
-    public async Task ReadTaxFromVernacularNameWorks()
+    public void ReadTaxFromVernacularNameWorks()
     {
         //arrange
         using (var context = new BisonDBContext(options))
@@ -365,7 +365,7 @@ public class TaxonRepositoryTests
     }
     
     [Fact]
-    public async Task ReadTaxFromDWCNameWorks()
+    public void ReadTaxFromDWCNameWorks()
     {
         //arrange
         using (var context = new BisonDBContext(options))
