@@ -16,7 +16,7 @@
                 <div>
                     <label for="Pro">Select your proposal here: </label>
                     <input type="text" name="proposal" value="" />
-                    <select name="TaxonId">
+                    <select name="TaxonId" aria-label="Select taxon">
                         @foreach (var taxon in Model.Taxons)
                         {
                             @if (@taxon.VernacularName != null)

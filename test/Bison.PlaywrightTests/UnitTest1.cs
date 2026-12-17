@@ -74,7 +74,7 @@ public class Tests : PageTest
         await Expect(Page).ToHaveURLAsync(new Regex(".*Register"));
 
         //Check for accessibility violations using axe
-        //var results = await Page.RunAxe(); 
+       //var results = await Page.RunAxe(); 
         //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
@@ -87,8 +87,8 @@ public class Tests : PageTest
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Public Timeline" })).ToBeVisibleAsync();
 
         //Check for accessibility violations using axe
-        //var results = await Page.RunAxe(); 
-        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
+        var results = await Page.RunAxe();
+        Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
     [Test]
