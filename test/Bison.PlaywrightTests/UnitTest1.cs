@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using Microsoft.Playwright.NUnit;
 using System.Diagnostics;
+using Deque.AxeCore.Playwright;
 
 //Link used for kill process:
 //https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.kill?view=net-11.0
@@ -49,6 +50,10 @@ public class Tests : PageTest
 
         // Expects the URL to contain Login.
         await Expect(Page).ToHaveURLAsync(new Regex(".*Login"));
+        
+        //Check for accessibility violations using axe
+        //var results = await Page.RunAxe(); 
+        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
     [Test]
@@ -67,6 +72,10 @@ public class Tests : PageTest
 
         // Expects the URL to contain Login
         await Expect(Page).ToHaveURLAsync(new Regex(".*Register"));
+
+        //Check for accessibility violations using axe
+        //var results = await Page.RunAxe(); 
+        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
     [Test]
@@ -77,6 +86,9 @@ public class Tests : PageTest
         // Expect an attribute "to be strictly equal" to the value
         await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Public Timeline" })).ToBeVisibleAsync();
 
+        //Check for accessibility violations using axe
+        //var results = await Page.RunAxe(); 
+        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
     [Test]
@@ -95,5 +107,9 @@ public class Tests : PageTest
 
         // Expect that the observation box is not visible
         await Expect(Page.GetByRole(AriaRole.Textbox)).Not.ToBeVisibleAsync();
+
+        //Check for accessibility violations using axe
+        var results = await Page.RunAxe();
+        Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 }
