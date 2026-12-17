@@ -56,6 +56,25 @@ public class AboutMeModel : PageModel
         return RedirectToPage("AboutMe");
     }
 
+/// <summary>
+/// This returns to a different page where you can choose different options for forgetting
+/// </summary>
+/// <param name="author"></param>
+/// <returns>page</returns>
+    public async Task<IActionResult> OnPostForget([FromRoute] string author)
+    {
+        if (User.Identity.IsAuthenticated && User.Identity.Name == author)
+        {
+            return RedirectToPage("ForgetMe", new { author = author }); 
+        }
+        else
+        {
+            return Forbid();
+        }
+
+    }
+
+
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
@@ -75,5 +94,4 @@ public class AboutMeModel : PageModel
         //likedPosts = (List<int>) auth.FavoritePosts;
         return Page();
     }
-
 }

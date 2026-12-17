@@ -12,7 +12,6 @@ public class MyFavoritesModel : PageModel
 {
     private readonly IObservationService _observationService;
     private readonly IPostService _postService;
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
     public int CurrentPage { get; set; }
@@ -32,7 +31,7 @@ public class MyFavoritesModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         
-        var auth = await _postService.GetAuthor(name, email); 
+        var auth = await _postService.GetAuthor(email, email); 
         CurrentPage = _postService.ValidPageNumber(page);
         Observations = await _observationService.GetFavoritesFromAuthor(auth, CurrentPage);
         likedPosts = (List<int>) auth.FavoritePosts;
@@ -47,7 +46,7 @@ public class MyFavoritesModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now due to uniqueness
         await _observationService.RemoveFavorites(auth, id);
         //return RedirectToPage("Public");
         return RedirectToPage("MyFavorites");

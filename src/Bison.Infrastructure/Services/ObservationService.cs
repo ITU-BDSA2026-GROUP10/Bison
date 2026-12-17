@@ -16,6 +16,7 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page);
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
+    public Task DeleteObservationsByAuthor(string author, int page);
 }
 
 public class ObservationService : PostService, IObservationService
@@ -45,6 +46,7 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
+
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
     {
 
@@ -58,6 +60,7 @@ public class ObservationService : PostService, IObservationService
         var observationDTOs = await observationRepository.ReadPostWithID(id);     
         return GetObservationViewModels(observationDTOs); 
     }
+
 
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
@@ -127,6 +130,14 @@ public class ObservationService : PostService, IObservationService
             observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostId, typeof(Observation), DTO.License));
         }
         return observations;*/
-        return GetObservationViewModels(observationDTOs);
+        if (observationDTOs.Any() && observationDTOs != null)
+        {
+            return GetObservationViewModels(observationDTOs);
+        }
+        return observations;
+    }
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        await observationRepository.DeleteObservationsByAuthor(author, page);
     }
 }

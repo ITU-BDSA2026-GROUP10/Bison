@@ -55,4 +55,9 @@ public class FakeObservationRepository : IObservationRepository
      public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
         throw new NotImplementedException();
     }
+
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        throw new NotImplementedException();
+    }
 }
