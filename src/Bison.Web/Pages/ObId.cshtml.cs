@@ -33,68 +33,87 @@ public class ObIdModel : PageModel
         _observationService = observationService;
     }
 
-    public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
+    public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id, [FromQuery] int page)
     {  
-        //save to database
-        //start by making a observation and then call repos method addPost()
-        if (User.Identity.IsAuthenticated)
-        {
-            string email = User.Identity.Name;
-            var parts = email.Split('@');
-            string name = parts[0];
+        if (comment != null) {
+            //save to database
+            //start by making a observation and then call repos method addPost()
+            if (User.Identity.IsAuthenticated)
+            {
+                string email = User.Identity.Name;
+                var parts = email.Split('@');
+                string name = parts[0];
+            
+                var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+                await _commentService.AddCommentPost(auth, comment, id);
+                return RedirectToPage("/ObId", new { id = id });
+                //evt send back which page to redirect to
+            }
+            else
+            {
+                return Forbid();
+            }
+        } else {
+            return await OnGetAsync(id, page);
+        }
         
-            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
-            await _commentService.AddCommentPost(auth, comment, id);
-            return RedirectToPage("/ObId", new { id = id });
-            //evt send back which page to redirect to
-        }
-        else
-        {
-            return Forbid();
-        }
     }
 
-    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
+    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromQuery] int page, [FromForm] string taxonId)
     {
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database
         //start by making a observation and then call repos method addPost()
-        if (User.Identity.IsAuthenticated)
-        {
-            string email = User.Identity.Name;
-            var parts = email.Split('@');
-            string name = parts[0];
+        if(proposal != null) {
+            if (User.Identity.IsAuthenticated)
+            {
+                string email = User.Identity.Name;
+                var parts = email.Split('@');
+                string name = parts[0];
+            
+                var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+                await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
+                return RedirectToPage("/ObId", new { id = id });
+                //evt send back which page to redirect to
+            }
+            else
+            {
+                return Forbid();
+            }
+        } else {
+            /*CurrentPage = _postService.ValidPageNumber(page);
+            Observations = await _observationService.GetObservationFromID(id, page);
+            Taxons = await _taxonService.GetAllTaxons();
+            Comments = await _commentService.GetCommentsFromObID(id, page);
+            Proposals = await _proposalService.GetProposalsFromObID(id, page);*/
+            return await OnGetAsync(id, page);
+        }
         
-            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
-            await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
-            return RedirectToPage("/ObId", new { id = id });
-            //evt send back which page to redirect to
-        }
-        else
-        {
-            return Forbid();
-        }
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
-        string email = User.Identity.Name;
-        var parts = email.Split('@');
-        string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
-        await _observationService.AddFavorites(auth, id);
-        likedPosts.Add(id);
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            await _observationService.AddFavorites(auth, id);
+            likedPosts.Add(id);
+        }
         return RedirectToPage("ObId", new { id = id });
     }
 
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
-        string email = User.Identity.Name;
-        var parts = email.Split('@');
-        string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
-        await _observationService.RemoveFavorites(auth, id);
-        likedPosts.Remove(id);
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            await _observationService.RemoveFavorites(auth, id);
+            likedPosts.Remove(id);
+        }
         return RedirectToPage("ObId", new { id = id });
     }
     /*public async Task<ActionResult> OnGet([FromQuery] int id, [FromQuery] int page)

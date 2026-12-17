@@ -65,6 +65,7 @@ public class PublicModel : PageModel
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
+        
         Observations = await _observationService.GetObservations(page);
         if(User.Identity.IsAuthenticated) {
             string email = User.Identity.Name;

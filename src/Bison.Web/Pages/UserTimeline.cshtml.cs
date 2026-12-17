@@ -60,7 +60,7 @@ public class UserTimelineModel : PageModel
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
     }
 
-    public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromForm] string TaxonId, [FromRoute] string author)
+    public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromForm] string TaxonId, [FromRoute] string author, [FromQuery] int page)
     {
         Text = observation;
         Photo = photo;
@@ -70,37 +70,43 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        
-        if (User.Identity.IsAuthenticated && name == author)
-        {   
-            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
-            //_service.AddObservationPost(auth, observation);
-            Console.WriteLine("Dette er min observation: " + Text);
-            int id = 0;
-            if(Photo == null)
-            {
-                id = _observationService.AddObservationPost(auth, Text);
-            } 
+        if(observation != null) {
+            if (User.Identity.IsAuthenticated && name == author)
+            {   
+                var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
+                //_service.AddObservationPost(auth, observation);
+                Console.WriteLine("Dette er min observation: " + Text);
+                int id = 0;
+                if(Photo == null)
+                {
+                    id = _observationService.AddObservationPost(auth, Text);
+                } 
 
-            if(Photo != null && Photo.Length > 0)
-            {
-                id = _observationService.AddObservationPostWithPicture(auth, Text, License);
-                var path = Path.Combine("wwwroot/uploads", id.ToString());
-                path = path + ".png";
-                await using var stream = new FileStream(path, FileMode.Create);
-                await Photo.CopyToAsync(stream);
-            } 
+                if(Photo != null && Photo.Length > 0)
+                {
+                    id = _observationService.AddObservationPostWithPicture(auth, Text, License);
+                    var path = Path.Combine("wwwroot/uploads", id.ToString());
+                    path = path + ".png";
+                    await using var stream = new FileStream(path, FileMode.Create);
+                    await Photo.CopyToAsync(stream);
+                } 
 
-            if(TaxonId != "---") {
-                _taxonService.AddTaxonToObservation(id, TaxonId);
+                if(TaxonId != "---") {
+                    _taxonService.AddTaxonToObservation(id, TaxonId);
+                }
+                Console.WriteLine(author + " har lavet denne observation " + Text);
+                return RedirectToPage("/UserTimeline", new { authorId = auth.AuthorId });
+                //evt send back which page to redirect to
+            } else
+            {
+                return Forbid();
             }
-            Console.WriteLine(author + " har lavet denne observation " + Text);
-            return RedirectToPage("/UserTimeline", new { authorId = auth.AuthorId });
-            //evt send back which page to redirect to
-        } else
-        {
-            return Forbid();
+        } else {
+            
+            //Taxons = await _taxonService.GetAllTaxons();
+            return await OnGet(author, page);
         }
+        
     }
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
@@ -108,7 +114,7 @@ public class UserTimelineModel : PageModel
         CurrentPage = _postService.ValidPageNumber(page);
         Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
         Observations = await obsTask;
-        if(User.Identity.IsAuthenticated) {
+        if(User.Identity.IsAuthenticated && User.Identity.Name is not null) {
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];

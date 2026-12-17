@@ -38,7 +38,10 @@
         <em>There are no observations so far.</em>
     }
     @{
-        ViewData["ObservationCount"] = Model.Observations.Count;
+        @if (Model.Observations is not null && Model.Observations.Count() > 0)
+        {
+            ViewData["ObservationCount"] = Model.Observations.Count;
+            <partial name="_PaginationPartial" model="Model.CurrentPage" />
+        }
     }
-    <partial name="_PaginationPartial" model="Model.CurrentPage" />
 </div>
