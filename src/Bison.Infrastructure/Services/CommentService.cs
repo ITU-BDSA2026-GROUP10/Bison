@@ -6,7 +6,6 @@ namespace Bison.Infrastructure.Services;
 
 public interface ICommentService
 {
-    public Task<List<ObservationViewModel>> ReadCommentsWithID(int obID, int page);
     public Task AddCommentPost(Author author, string text, int obID);
     public Task<List<ObservationViewModel>> GetCommentsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetCommentsFromObID(int id, int page);
@@ -24,15 +23,6 @@ public class CommentService : PostService, ICommentService
         this.postRepository = postRepository;
         this.commentRepository = commentRepository;
         this.observationRepository = observationRepository;
-    }
-    public async Task<List<ObservationViewModel>> ReadCommentsWithID(int obID, int page)
-    {
-        page = ValidPageNumber(page);
-        
-        List<ObservationViewModel> comments = new List<ObservationViewModel>();
-        var commentDTOs = await commentRepository.ReadCommentsWithID(obID);
-
-        return GetObservationViewModels(commentDTOs);
     }
 
     public async Task AddCommentPost(Author author, string text, int obId)

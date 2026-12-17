@@ -12,7 +12,7 @@
 
 <div>
     <h2> @routeName's Observations </h2>
-    @if (SignInManager.IsSignedIn(User)) //&& routeName.ToString() == User.Identity.Name)
+    @if (SignInManager.IsSignedIn(User)) 
     {
         string @email = User.Identity.Name;
         var parts = email.Split('@');

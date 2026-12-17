@@ -49,7 +49,7 @@ public class ObservationRepositoryTest
 
         //Act
         var authors = new List<Author>(){author1, author2};
-        //context.Authors.AddRange(authors);
+        context.Authors.AddRange(authors);
         //context.Authors.Add(author2);
 
         context.Observations.Add(observation1);
@@ -108,7 +108,7 @@ public class ObservationRepositoryTest
         TearDown();
     }
 
-    /*[Fact]
+    [Fact]
     public async Task LoggedInUsersCanAddPosts()
     {
         using var context = new BisonDBContext(options);
@@ -118,5 +118,5 @@ public class ObservationRepositoryTest
         var id = await _observationRepository.AddPost(observation1);
 
         Assert.Equal(observation1.PostId, id);
-    }*/
+    }
 }

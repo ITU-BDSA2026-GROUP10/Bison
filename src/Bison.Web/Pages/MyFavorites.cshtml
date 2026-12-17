@@ -32,7 +32,6 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <form asp-page="MyFavorites" method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
-                                <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
                                 <button>Unsave</button>
                             </form>
                         } 
