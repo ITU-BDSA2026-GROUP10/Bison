@@ -2,6 +2,7 @@ using Bison.Core.Models;
 using Bison.Core.DTOs;
 using Bison.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
+using SQLitePCL;
 
 namespace Bison.Infrastructure.Repositories;
 
@@ -17,6 +18,8 @@ public interface IPostRepository
     public Task<int> AddAuthor(Author author, int authorId);
 
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
+    public Task DeleteAuthor(Author author);
+    public Task AnonymizeAuthor(Author author);
 }
 public class PostRepositoryClass : IPostRepository
 {
@@ -41,10 +44,11 @@ public class PostRepositoryClass : IPostRepository
         return max;
     }
 
+
     public async Task<Author> GetAuthorFromDatabase(string name, string email)
     {
         var author = await _context.Authors
-            .FirstOrDefaultAsync(a => a.Name == name && a.Email == email);
+            .FirstOrDefaultAsync(a => a.Email == email);
 
         if (author != null)
         {
@@ -108,6 +112,10 @@ public class PostRepositoryClass : IPostRepository
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         var posts = new List<ObservationDTO>();
+        if (queryResult.Count == 0)
+        {
+            return posts;
+        }
         foreach (var obs in queryResult)
         {
             string t = "";
@@ -129,9 +137,33 @@ public class PostRepositoryClass : IPostRepository
                 Text = obs.Text,
                 License = obs.License,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = t
+                Taxon = t,
+                IsDeleted = obs.IsDeleted
             });
         }
         return posts;
+    }
+    public async Task DeleteAuthor(Author author)
+    {
+        var authid = author.AuthorId;
+        var auth = await _context.Authors.FindAsync(authid);
+        if (auth is null) {
+            throw new Exception("Unable to find the author");
+        }
+        auth.IsDeleted = true;
+        auth.Name = "DeletedUser";
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task AnonymizeAuthor(Author author)
+    {
+        var authid = author.AuthorId;
+        var auth = await _context.Authors.FindAsync(authid);
+        if (auth is null)
+        {
+            throw new Exception("Unable to find the author");
+        }
+        auth.Name = "DeletedUser";
+        await _context.SaveChangesAsync();
     }
 }

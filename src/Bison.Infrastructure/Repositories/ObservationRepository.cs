@@ -17,6 +17,7 @@ public interface IObservationRepository
     public Task<int> RemoveFavorites(Author author, int id);
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
+    public Task DeleteObservationsByAuthor(string author, int page);
     public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page);
 }
 
@@ -45,8 +46,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         int numberOfObs = 32;
 
         var query = _context.Observations
-            .Include(observation => observation.Author) 
-            .Where(observation => observation.Author.Name == author)
+            .Include(observation => observation.Author)
+            .Where(observation => (observation.Author.Name == author || observation.Author.Email == author) && observation.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
@@ -62,6 +63,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
+            .Where(obs => obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
         
@@ -88,7 +90,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {   
         var observationQuery = _context.Observations
         .Include(observation => observation.Author)
-        .Where(observation => observation.Taxon.dwc_TaxonID == id);
+        .Where(observation => observation.Taxon.dwc_TaxonID == id
+        && observation.IsDeleted == false);
         var result = await observationQuery.ToListAsync();
 
         return GetObservationDTOs(result);
@@ -98,7 +101,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID
+             && observation.IsDeleted == false);
 
         var result = await observationQuery.ToListAsync();
         
@@ -106,6 +110,10 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     }
     public ObservationDTO GetObservationsFromId(Observation obs)
     {
+        if (obs == null)
+        {
+            return null;
+        }
         string t = "";
             if (obs.Taxon != null)
             {
@@ -123,7 +131,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = t
+                Taxon = t,
+                IsDeleted = obs.IsDeleted
             };
         
         return posts;
@@ -132,7 +141,8 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID 
+            && observation.IsDeleted == false);
 
         var result = await observationQuery.ToListAsync();
         
@@ -145,12 +155,15 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         {
             author.FavoritePosts = new List<int>();
         }
-        var ids = author.FavoritePosts;
-         foreach (var id in ids)
+        if (author.FavoritePosts.Any())
         {
-            var post = await ReadOnePostWithID(id);
-            
-            observationDTOs.Add(post);
+            var ids = author.FavoritePosts;
+            foreach (var id in ids)
+            {
+                var post = await ReadOnePostWithID(id);
+                
+                observationDTOs.Add(post);
+            }
         }
         return observationDTOs;
     }
@@ -183,19 +196,37 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     {
         var observationQuery = _context.Observations
             .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
+            .Where(observation => observation.PostId == ID
+            && observation.IsDeleted == false);
 
         var result = observationQuery.ToList();
         var obs = result.FirstOrDefault();
 
         return obs;
     }
+
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        var observations = await ReadPostsByAuthor(author, page);
+        
+        foreach (var ob in observations)
+        {
+            var obid = ob.PostId;
+            var obs = await _context.Posts.FindAsync(obid);
+            if (obs is null) {
+                throw new Exception("Unable to find the observation");
+            }
+            obs.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
     public async Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
         int numberOfObs = 32;
 
         var query = _context.Observations
         .Include(observation => observation.Author)
-        .Where(observation => author.FavoritePosts.Contains(observation.PostId))
+        .Where(observation => author.FavoritePosts.Contains(observation.PostId) && observation.IsDeleted != true)
         .OrderByDescending(observation => observation.TimeStamp)
         .Skip((page-1) * numberOfObs).Take(numberOfObs);
 

@@ -90,6 +90,11 @@ public class SinglePostRepository : IPostRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) {
         throw new NotImplementedException();
     }
+
+    public Task DeleteAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         throw new NotImplementedException();
@@ -99,6 +104,10 @@ public class SinglePostRepository : IPostRepository
         throw new NotImplementedException();
     }
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    {
+        throw new NotImplementedException();
+    }
+    public Task AnonymizeAuthor(Author author)
     {
         throw new NotImplementedException();
     }

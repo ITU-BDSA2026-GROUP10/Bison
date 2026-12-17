@@ -12,6 +12,7 @@ public interface IProposalRepository
     public Taxon ReadTaxFromVernacularName(string VernacularName);
     public Task<List<ProposalDTO>> ReadProposalsWithID(int ID);
     public Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page);
+    public Task DeleteProposalsByAuthor(string author, int page);
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult);
 }
 
@@ -63,7 +64,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var query = _context.Proposals
             .Include(proposal => proposal.Author)
             .Include(proposal => proposal.Taxon)
-            .Where(proposal => proposal.Author.Name == author)
+            .Where(proposal => (proposal.Author.Name == author || proposal.Author.Email == author) 
+            && proposal.IsDeleted == false)
             .OrderByDescending(proposal => proposal.TimeStamp)
             .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
@@ -76,10 +78,44 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
         var proposalQuery = _context.Proposals
             .Include(proposal => proposal.Author)
             .Include(proposal => proposal.Taxon)
-            .Where(proposal => proposal.Observation.PostId == ID);
+            .Where(proposal => proposal.Observation.PostId == ID 
+            && proposal.IsDeleted == false);
         var result = await proposalQuery.ToListAsync();
 
         return GetProposalDTOs(result);
+    }
+    public async Task DeleteProposalsByAuthor(string author, int page)
+    {
+        var proposals = await GetProposalsByAuthor(author, page);
+        
+        foreach (var proposal in proposals)
+        {
+            var proposalid = proposal.PostId;
+            var p = await _context.Posts.FindAsync(proposalid);
+            if (p is null) {
+                throw new Exception("Unable to find the proposal");
+            }
+            p.IsDeleted = true;
+        }
+
+        await _context.SaveChangesAsync();
+    }
+
+    private async Task<List<Proposal>> GetProposalsByAuthor(string author, int page)
+    {
+        int numberOfObs = 32;
+
+        var query = _context.Proposals
+            .Include(proposal => proposal.Author)
+            .Include(proposal => proposal.Taxon)
+            .Where(proposal => (proposal.Author.Name == author || proposal.Author.Email == author) 
+            && proposal.IsDeleted != true)
+            .OrderByDescending(proposal => proposal.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
+
+        var result = await query.ToListAsync();
+
+        return result;
     }
 
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)

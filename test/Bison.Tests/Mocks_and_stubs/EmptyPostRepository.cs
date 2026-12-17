@@ -106,10 +106,21 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
+
+    public Task DeleteAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)
     {
         throw new NotImplementedException();
     }
+
+    public Task AnonymizeAuthor(Author author)
+    {
+        throw new NotImplementedException();
+    }
+    
     /*public List<CommentDTO> GetCommentDTOs(List<Comment> queryResult)
     {
         throw new NotImplementedException();

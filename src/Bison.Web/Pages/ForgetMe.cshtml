@@ -1,0 +1,42 @@
+@page "/forget/{author}"
+@model Bison.Web.Pages.ForgetMeModel
+@using Microsoft.AspNetCore.Identity
+@using Bison.Core.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Bison";
+    Layout = "Shared/_Layout";
+    var routeName = HttpContext.GetRouteValue("author");
+}
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
+{
+    string @email = routeName.ToString();
+    string[] parts = email.Split('@');
+    string @name = parts[0];
+
+    <div>
+        <h1>Forget posts</h1>
+    </div>
+    <div>
+    <p> Would you like to make all your posts anonymous?</p>
+    <p> Notice this cannot be undone.</p>
+
+        <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAuthor">
+            <button  onclick="return confirm('Are you sure?')">Yes, keep my posts</button>
+        </form>
+        <form asp-page="ForgetMe" method="post" asp-page-handler="ForgetAll">
+            <button  onclick="return confirm('Are you sure?')">No, delete my posts</button>
+        </form>
+        @*<form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" 
+                asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
+            <button  type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+        </form>*@
+    </div>
+
+<div>@{
+        ViewData["ObservationCount"] = Model.Observations.Count;
+    }
+    <partial name="_PaginationPartial" model="Model.CurrentPage" />
+    </div>
+}
