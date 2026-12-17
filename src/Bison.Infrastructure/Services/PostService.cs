@@ -8,7 +8,7 @@ namespace Bison.Infrastructure.Services;
 public interface IPostService
 {
     public int ValidPageNumber(int page);
-    public Task<Author> SetAuthor(string name, string email);
+    //public Task<Author> SetAuthor(string name, string email);
     public Task<Author> GetAuthor(string name, string email);
 }
 
@@ -31,21 +31,23 @@ public class PostService : IPostService
         return page;
     }
 
-    public async Task<Author> SetAuthor(string name, string email)
+    /*public async Task<Author> SetAuthor(string name, string email)
     {
-        Author author = new Author{Name = name, Email = email};
+        Author author; //= new Author{Name = name, Email = email};
         var result = 0;
-        if (await postRepository.DoesThisAuthorExist(author))
+        if (await postRepository.DoesThisAuthorExist(name))
         {
-            result = await postRepository.GetAuthorIdFromAuthor(author);
+            result = await postRepository.GetAuthorIdFromAuthor(name, email);
         } else
         {
             result = postRepository.GetMaxAuthorId()+1;
+            author = new Author{AuthorId = result, Name = name, Email = email};
             await postRepository.AddAuthor(author, result);
         }
-        author.AuthorId = result;
+        //author.AuthorId = result;
+        
         return author;
-    }
+    }*/
 
     public async Task<Author> GetAuthor(string name, string email)
     {

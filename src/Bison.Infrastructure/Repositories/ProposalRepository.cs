@@ -98,6 +98,7 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
             }
             proposals.Add(new ProposalDTO
             {
+                PostId = proposal.PostId,
                 AuthorName = proposal.Author.Name,
                 Text = proposal.Text,
                 Taxon = t,

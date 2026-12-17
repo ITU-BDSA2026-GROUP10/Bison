@@ -10,8 +10,8 @@ public interface IPostRepository
     public int GetMaxPostId();
 
     public Task<Author> GetAuthorFromDatabase(string name, string email);
-    public Task<Boolean> DoesThisAuthorExist(Author author);
-    public Task<int> GetAuthorIdFromAuthor(Author author);
+    public Task<Boolean> DoesThisAuthorExist(string authorName);
+    public Task<int> GetAuthorIdFromAuthor(string authorName, string authorEmail);
     public int GetMaxAuthorId();
 
     public Task<int> AddAuthor(Author author, int authorId);
@@ -51,17 +51,17 @@ public class PostRepositoryClass : IPostRepository
             return author;
         }
 
-        author = new Author{Name = name, Email = email};
-
+        int authorId = GetMaxAuthorId() + 1;
+        author = new Author{AuthorId = authorId, Name = name, Email = email};
         _context.Authors.Add(author);
         await _context.SaveChangesAsync();
 
         return author;
     }
 
-    public async Task<bool> DoesThisAuthorExist (Author author)
+    public async Task<bool> DoesThisAuthorExist (string name)
     {
-        var query = _context.Posts.Where(post => post.Author.Name == author.Name);
+        var query = _context.Posts.Where(post => post.Author.Name == name);
 
         var result = await query.ToListAsync();
         
@@ -73,17 +73,17 @@ public class PostRepositoryClass : IPostRepository
         }
     }
 
-    public async Task<int> GetAuthorIdFromAuthor(Author author)
+    public async Task<int> GetAuthorIdFromAuthor(string name, string email)
     {
-        var authorExists = await DoesThisAuthorExist(author);
+        var authorExists = await DoesThisAuthorExist(name);
         if (authorExists)
         {
             var query = _context.Authors
-            .Where(auth => auth.AuthorId == author.AuthorId);
+            .Where(auth => auth.Email == email);
             
             var result = await query.ToListAsync();
             var auth = result.FirstOrDefault();
-            return author.AuthorId;
+            return auth.AuthorId;
         } else
         {
             return GetMaxAuthorId() + 1;
@@ -92,7 +92,7 @@ public class PostRepositoryClass : IPostRepository
 
     public int GetMaxAuthorId()
     {
-        int max = _context.Observations.Max(row => row.AuthorId);
+        int max = _context.Observations.Max(row => row.Author.AuthorId);
         
         return max;
     }
@@ -113,7 +113,7 @@ public class PostRepositoryClass : IPostRepository
             string t = "";
             if (obs.Taxon != null)
             {
-                if(obs.Taxon.VernacularName != null)
+                if(obs.Taxon.VernacularName != null && obs.Taxon.VernacularName != "")
                 {
                     t = obs.Taxon.VernacularName;
                 } else
