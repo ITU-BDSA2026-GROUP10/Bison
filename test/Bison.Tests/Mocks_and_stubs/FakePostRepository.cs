@@ -98,11 +98,11 @@ public class FakePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<Boolean> DoesThisAuthorExist(Author author)
+    public Task<Boolean> DoesThisAuthorExist(string name)
     {
         throw new NotImplementedException();
     }
-    public Task<int> GetAuthorIdFromAuthor(Author author)
+    public Task<int> GetAuthorIdFromAuthor(string name, string email)
     {
         throw new NotImplementedException();
     }

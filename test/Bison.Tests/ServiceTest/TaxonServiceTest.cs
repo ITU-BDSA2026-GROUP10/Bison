@@ -45,8 +45,8 @@ public class TaxonServiceTest
         author2 = new Author {AuthorId = 2, Name = "Tekla", Email = "dk@dk.dk"};
         taxon = new Taxon{TaxonId = 1, VernacularName = "Fiskehejrer", dwc_TaxonID = "MSTSNM:Arter:c28811f4-f785-ea11-aa77-501ac539d1ea"};
         taxon2 = new Taxon{TaxonId = 2, VernacularName = "Skarv", dwc_TaxonID = "MSTSNM:Arter:c5f52bf9-f785-ea11-aa77-501ac539d1ea"};
-        obs1 = new Observation {PostId = 10, Author = author, AuthorId = author.AuthorId, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
-        obs2 = new Observation {PostId = 11, Author = author2, AuthorId = author2.AuthorId, Text ="Jeg har en skarv som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon2};
+        obs1 = new Observation {PostId = 10, Author = author, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
+        obs2 = new Observation {PostId = 11, Author = author2, Text ="Jeg har en skarv som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon2};
     }
 
     private void SetUp(BisonDBContext context)

@@ -12,10 +12,10 @@ public class TaxonTest
     Taxon unrelatedTaxon;
     public TaxonTest()
     {
-        rootTaxon = new Taxon{Parent = null};
-        childTaxon = new Taxon{Parent = rootTaxon};
-        grandChildTaxon = new Taxon{Parent = childTaxon};
-        unrelatedTaxon = new Taxon {Parent = null};
+        rootTaxon = new Taxon{TaxonId = 1, dwc_TaxonID = "", Parent = null};
+        childTaxon = new Taxon{TaxonId = 2, dwc_TaxonID = " ", Parent = rootTaxon};
+        grandChildTaxon = new Taxon{TaxonId = 3, dwc_TaxonID = "  ", Parent = childTaxon};
+        unrelatedTaxon = new Taxon {TaxonId = 4, dwc_TaxonID = "   ", Parent = null};
     }
     [Fact]
     public void ATaxonIsASubtaxonOfItsParent()

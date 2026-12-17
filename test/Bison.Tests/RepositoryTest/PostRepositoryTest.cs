@@ -33,7 +33,7 @@ public class PostRepositoryUnitTest
         //Arrange
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxon = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID", VernacularName = "VERNACULARNAME"};
-        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxon, License = "LICENSED"};
+        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, Taxon = TestTaxon, License = "LICENSED"};
         var TestObservations = new List<Observation> { TestObservation };
         
         //Act
@@ -57,7 +57,7 @@ public class PostRepositoryUnitTest
         //Arrange
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxon = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID"};
-        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxon, License = "LICENSED"};
+        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, Taxon = TestTaxon, License = "LICENSED"};
         var TestObservations = new List<Observation> { TestObservation };
         
         //Act
@@ -82,9 +82,9 @@ public class PostRepositoryUnitTest
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxonWithVernacularName = new Taxon{TaxonId = 1, dwc_TaxonID = "DWC_TAXONID", VernacularName = "VERNACULARNAME"};
         
-        var TestObservationWithVernacularName = new Observation{PostId = 1, Author = TestAuthor, Text = "I LOVE MY VERNACULARNAME", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxonWithVernacularName, License = "LICENSED"};
+        var TestObservationWithVernacularName = new Observation{PostId = 1, Author = TestAuthor, Text = "I LOVE MY VERNACULARNAME", TimeStamp = DateTime.Now, Taxon = TestTaxonWithVernacularName, License = "LICENSED"};
         
-        var ProposalVernacularName = new Proposal{PostId = 1, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithVernacularName, Taxon = TestTaxonWithVernacularName};
+        var ProposalVernacularName = new Proposal{PostId = 1, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", Observation = TestObservationWithVernacularName, Taxon = TestTaxonWithVernacularName, TimeStamp = DateTime.Now};
         var TestProposals = new List<Proposal> { ProposalVernacularName };
         
         //Act
@@ -107,9 +107,9 @@ public class PostRepositoryUnitTest
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
         var TestTaxonWithoutVernacularName = new Taxon{TaxonId = 2, dwc_TaxonID = "DWC_TAXONID"};
         
-        var TestObservationWithoutVernacularName = new Observation{PostId = 2, Author = TestAuthor, Text = "I HATE VERNACULARNAMES", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, Taxon = TestTaxonWithoutVernacularName, License = "LICENSED"};
+        var TestObservationWithoutVernacularName = new Observation{PostId = 2, Author = TestAuthor, Text = "I HATE VERNACULARNAMES", TimeStamp = DateTime.Now, Taxon = TestTaxonWithoutVernacularName, License = "LICENSED"};
         
-        var ProposalNoVernacularName = new Proposal{PostId = 2, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservationWithoutVernacularName, Taxon = TestTaxonWithoutVernacularName};
+        var ProposalNoVernacularName = new Proposal{PostId = 2, Author = TestAuthor, Text = "THIS IS A PROPOSAL!!", Observation = TestObservationWithoutVernacularName, Taxon = TestTaxonWithoutVernacularName, TimeStamp = DateTime.Now};
         var TestProposals = new List<Proposal> { ProposalNoVernacularName };
         
         //Act

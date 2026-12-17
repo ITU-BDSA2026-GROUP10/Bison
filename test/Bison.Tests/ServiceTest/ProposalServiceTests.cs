@@ -26,15 +26,15 @@ public class ProposalServiceUnitTest
         //arrange
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Author author2 = new Author {AuthorId = 1, Name = "Tekla", Email = "dk@dk.dk"};
-        Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
-        Observation obs1 = new Observation {PostId = 0, Author = author, AuthorId = author.AuthorId, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
-        Observation obs2 = new Observation {PostId = 1, Author = author2, AuthorId = author2.AuthorId, Text ="Jeg har en hejrer som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon};
-        Proposal prop1 = new Proposal {Observation = obs1, Taxon = taxon};
-        Proposal prop2 = new Proposal {Observation = obs2, Taxon = taxon};
+        Taxon taxon = new Taxon{TaxonId = 0, dwc_TaxonID = "", VernacularName = "hejrer"};
+        Observation obs1 = new Observation {PostId = 0, Author = author, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
+        Observation obs2 = new Observation {PostId = 1, Author = author2, Text ="Jeg har en hejrer som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon};
+        Proposal prop1 = new Proposal {PostId = 2, Author = author, Text = "", Observation = obs1, TimeStamp = DateTime.Now, Taxon = taxon};
+        Proposal prop2 = new Proposal {PostId = 3, Author = author2, Text = "", Observation = obs2, TimeStamp = DateTime.Now, Taxon = taxon};
         //act
         await _service.AddProposalPost(author, obs1.Text, obs1.PostId, taxon.VernacularName);
         await _service.AddProposalPost(author2, obs2.Text, obs2.PostId, taxon.VernacularName);
-        var prop = await _service.GetProposalsFromAuthor(author.Name,0);
+        var prop = await _service.GetProposalsFromAuthor(author.Name, 0);
         //assert
         Assert.NotEmpty(prop);
         Assert.Single(prop);
@@ -47,11 +47,11 @@ public class ProposalServiceUnitTest
         //arrange
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
         Author author2 = new Author {AuthorId = 1, Name = "Tekla", Email = "dk@dk.dk"};
-        Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
-        Observation obs1 = new Observation {PostId = 1, Author = author, AuthorId = author.AuthorId, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
-        Observation obs2 = new Observation {PostId = 1, Author = author2, AuthorId = author2.AuthorId, Text ="Jeg har en hejrer som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon};
-        Proposal prop1 = new Proposal {Observation = obs1, Taxon = taxon};
-        Proposal prop2 = new Proposal {Observation = obs2, Taxon = taxon};
+        Taxon taxon = new Taxon{TaxonId = 0, dwc_TaxonID = "", VernacularName = "hejrer"};
+        Observation obs1 = new Observation {PostId = 1, Author = author, Text = "Det her er nok den sejeste hejrer jeg nogensinde har set", TimeStamp = DateTime.Now, Taxon = taxon};
+        Observation obs2 = new Observation {PostId = 2, Author = author2, Text ="Jeg har en hejrer som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon};
+        Proposal prop1 = new Proposal {Author = author, PostId = 3, Observation = obs1, Text = "", TimeStamp = DateTime.Now, Taxon = taxon};
+        Proposal prop2 = new Proposal {Author = author2, PostId = 4, Observation = obs2, Text = "", TimeStamp = DateTime.Now, Taxon = taxon};
         // act
         await _service.AddProposalPost(author, obs1.Text, obs1.PostId, taxon.VernacularName);
         await _service.AddProposalPost(author2, obs2.Text, obs2.PostId, taxon.VernacularName);
