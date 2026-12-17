@@ -22,7 +22,7 @@ public class FakeObservationRepository : IObservationRepository
         obsDTO.Add(dto);
         return observation.PostId;
     }
-    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { throw new NotImplementedException(); }
+    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { throw new NotImplementedException(); }
     public async Task<List<ObservationDTO>> ReadPosts(int page)
     {
         int num = 0;
@@ -33,11 +33,11 @@ public class FakeObservationRepository : IObservationRepository
         }
         return result;
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) { throw new NotImplementedException(); }
-    public async Task<List<ObservationDTO>> ReadPostWithID(int ID) { throw new NotImplementedException(); } 
-    public async Task <int> AddFavorites(Author author, int id) { throw new NotImplementedException(); }
-    public async Task<int> RemoveFavorites(Author author, int id) { throw new NotImplementedException(); }
-    public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) { throw new NotImplementedException(); }
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page) { throw new NotImplementedException(); }
+    public Task<List<ObservationDTO>> ReadPostWithID(int ID) { throw new NotImplementedException(); } 
+    public Task <int> AddFavorites(Author author, int id) { throw new NotImplementedException(); }
+    public Task<int> RemoveFavorites(Author author, int id) { throw new NotImplementedException(); }
+    public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author) { throw new NotImplementedException(); }
     public Observation ReadObservationWithID(int ID)
     {
         foreach (ObservationDTO dto in obsDTO)
@@ -51,7 +51,7 @@ public class FakeObservationRepository : IObservationRepository
         return null;
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
+    public Task<List<ObservationDTO>> ReadPosts(){ throw new NotImplementedException(); }
      public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
         throw new NotImplementedException();
     }
