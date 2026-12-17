@@ -6,6 +6,7 @@
     </head>
     <body>
         <select name="TaxonId">
+            <option value="---">---</option>
             @foreach (var taxon in Model.Taxons)
             {
                 @if (@taxon.VernacularName != null)
