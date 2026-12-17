@@ -44,6 +44,10 @@ public class PublicModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         counter++;
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
@@ -57,6 +61,10 @@ public class PublicModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         Console.WriteLine("------------------------DISLIKED FROM PUBLIC----------------------");
