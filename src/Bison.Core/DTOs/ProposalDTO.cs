@@ -2,5 +2,5 @@ namespace Bison.Core.DTOs;
 
 public class ProposalDTO : PostDTO
 { 
-    public string Taxon {get; set;} = "";
+    public required string Taxon {get; set;} = "";
 }
