@@ -92,9 +92,7 @@ public class UserTimelineModel : PageModel
             } 
 
             if(TaxonId != "---") {
-                Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SAMMENLIGNING VIRKER");
-                Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ID ER " + id);
-                _observationService.AddTaxonToObservation(id, TaxonId);
+                _taxonService.AddTaxonToObservation(id, TaxonId);
             }
             Console.WriteLine(author + " har lavet denne observation " + Text);
             return RedirectToPage("/UserTimeline", new { authorId = auth.AuthorId });

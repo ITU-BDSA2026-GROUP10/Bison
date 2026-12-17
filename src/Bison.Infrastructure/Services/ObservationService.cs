@@ -16,7 +16,6 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page);
     public Task AddFavorites(Author author, int id);
     public Task RemoveFavorites(Author author, int id);
-    public Task AddTaxonToObservation(int id, string taxon);
 }
 
 public class ObservationService : PostService, IObservationService
@@ -24,13 +23,11 @@ public class ObservationService : PostService, IObservationService
     
     private IObservationRepository observationRepository;
     private IPostRepository postRepository;
-    private ITaxonRepository taxonRepository;
 
-    public ObservationService(IObservationRepository observationRepository, IPostRepository postRepository, ITaxonRepository taxonRepository) : base(postRepository)
+    public ObservationService(IObservationRepository observationRepository, IPostRepository postRepository) : base(postRepository)
     {
         this.observationRepository = observationRepository;
         this.postRepository = postRepository;
-        this.taxonRepository = taxonRepository;
     }
 
     public async Task<List<ObservationViewModel>> GetObservations(int page)
@@ -131,15 +128,5 @@ public class ObservationService : PostService, IObservationService
         }
         return observations;*/
         return GetObservationViewModels(observationDTOs);
-    }
-    public async Task AddTaxonToObservation(int id, string taxon) {
-        Taxon tax;
-        if(taxon.Contains(':')) {
-            tax = taxonRepository.ReadTaxFromDWCName(taxon);
-        } else {
-            tax = taxonRepository.ReadTaxFromVernacularName(taxon);
-        }
-        Console.WriteLine("################################################TAXON ID: " + tax.dwc_TaxonID);
-        await observationRepository.AddTaxonToObservation(id, tax);
     }
 }
