@@ -15,7 +15,8 @@ public class PublicModel : PageModel
     private readonly IObservationService _observationService;
     private readonly ITaxonService _taxonService;
     public List<ObservationViewModel> Observations { get; set; }
-    public List<TaxonDTO> Taxons {get; set;}
+    public List<TaxonDTO> Taxons { get; set; }
+    public bool isDeletedUser{ get; set; }
     
     //public List<CommentViewModel> Comments { get; set; }
 
@@ -79,6 +80,13 @@ public class PublicModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if(auth.Name == "DeletedUser")
+            {
+                isDeletedUser = true;
+            } else
+            {
+                isDeletedUser = false;
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
        
