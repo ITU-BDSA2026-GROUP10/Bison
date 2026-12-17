@@ -12,6 +12,7 @@ public interface ITaxonRepository
     public Task<List<TaxonDTO>> GetAllTaxons ();
     public Taxon ReadTaxFromVernacularName(string VernacularName);
     public Taxon ReadTaxFromDWCName(string TaxonDWC);
+    public Task<int> AddTaxonToObservation(Observation observation, Taxon taxon);
 }
 public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 {
@@ -45,7 +46,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var result = await query.ToListAsync();
 
         //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
-        GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
+        await GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
 
         List<Observation> paginatedObservations = new List<Observation>();
@@ -121,6 +122,14 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         
         return tax;
     }
+
+    public async Task<int> AddTaxonToObservation(Observation observation, Taxon taxon) {
+        //var ob = ReadObservationWithID(id);
+        observation.Taxon = taxon;
+        await _context.SaveChangesAsync();
+        return observation.PostId;
+    }
+
     public int ValidPageNumber(int page) 
     {
         if (page <= 0)

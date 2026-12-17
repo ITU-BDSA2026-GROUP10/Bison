@@ -1,11 +1,9 @@
 namespace Bison.Core.DTOs;
 
-public class PostDTO : AuthorDTO
+abstract public class PostDTO
 {
     public int PostId {get; set;}
     public string Text {get; set;} = "";
-    public string TimeStamp {get; set;}
-    public AuthorDTO Author {get; set;}
-    public string AuthorName { get; set; }
-    public bool? IsDeleted { get; set; } = false;
+    public required string TimeStamp {get; set;}
+    public required string AuthorName {get; set;}
 }

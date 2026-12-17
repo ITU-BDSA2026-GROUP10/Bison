@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc.Testing;
-//using Microsoft.VisualStudio.TestPlatform.TestHost;
-//using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.Repositories;
@@ -27,7 +25,7 @@ namespace Bison.Tests.RepositoryTest;
 
 public class TaxonRepositoryTests
 {
-    private DbContextOptions<BisonDBContext> options ;
+    private DbContextOptions<BisonDBContext> options;
     private IPostRepository _postRepository;
     private ITaxonRepository _taxonRepository;
     private Author author;
@@ -79,27 +77,24 @@ public class TaxonRepositoryTests
         };
         
         unrelatedDTO = new ObservationDTO{
-            AuthorID = UNRELATEDobservation.Author.AuthorId,
             AuthorName = UNRELATEDobservation.Author.Name,
             TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
-            PostID = UNRELATEDobservation.PostId,
+            PostId = UNRELATEDobservation.PostId,
             Taxon = UNRELATEDobservation.Taxon.VernacularName
         };
 
         relatedRootDTO = new ObservationDTO{
-            AuthorID = ROOTobservation.Author.AuthorId,
             AuthorName = ROOTobservation.Author.Name,
             TimeStamp = ROOTobservation.TimeStamp.ToString(),
-            PostID = ROOTobservation.PostId,
+            PostId = ROOTobservation.PostId,
             Text = null,
             Taxon = ROOTobservation.Taxon.VernacularName
         };
 
         relatedChildDTO = new ObservationDTO{
-            AuthorID = CHILDobservation.Author.AuthorId,
             AuthorName = CHILDobservation.Author.Name,
             TimeStamp = CHILDobservation.TimeStamp.ToString(),
-            PostID = CHILDobservation.PostId,
+            PostId = CHILDobservation.PostId,
             Text = null,
             Taxon = CHILDobservation.Taxon.VernacularName
         };
@@ -112,7 +107,7 @@ public class TaxonRepositoryTests
             .Options;
     }
 
-    public void SetUp(BisonDBContext context)
+    private void SetUp(BisonDBContext context)
     {
         context.Database.EnsureCreated();
 
@@ -259,10 +254,9 @@ public class TaxonRepositoryTests
             PostId = 4
         };
         var GrandChildDTO = new ObservationDTO{
-            AuthorID = GrandChildobservation.Author.AuthorId,
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
-            PostID = GrandChildobservation.PostId,
+            PostId = GrandChildobservation.PostId,
             Text = null,
             Taxon = GrandChildobservation.Taxon.VernacularName
         };
@@ -307,10 +301,9 @@ public class TaxonRepositoryTests
             PostId = 4
         };
         var GrandChildDTO = new ObservationDTO{
-            AuthorID = GrandChildobservation.Author.AuthorId,
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
-            PostID = GrandChildobservation.PostId,
+            PostId = GrandChildobservation.PostId,
             Text = null,
             Taxon = GrandChildobservation.Taxon.dwc_TaxonID
         };
@@ -352,7 +345,7 @@ public class TaxonRepositoryTests
     }
 
     [Fact]
-    public async Task ReadTaxFromVernacularNameWorks()
+    public void ReadTaxFromVernacularNameWorks()
     {
         //arrange
         using (var context = new BisonDBContext(options))
@@ -372,7 +365,7 @@ public class TaxonRepositoryTests
     }
     
     [Fact]
-    public async Task ReadTaxFromDWCNameWorks()
+    public void ReadTaxFromDWCNameWorks()
     {
         //arrange
         using (var context = new BisonDBContext(options))

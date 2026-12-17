@@ -10,6 +10,7 @@ public interface ITaxonService
 {
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
     public Task<List<TaxonDTO>> GetAllTaxons ();
+    public Task AddTaxonToObservation(int id, string taxon);
 }
 
 public class TaxonService : PostService, ITaxonService
@@ -34,6 +35,17 @@ public class TaxonService : PostService, ITaxonService
         List<ObservationDTO> filteredObservations = await taxonRepository.FilterByTaxon(page, id);
 
         return GetObservationViewModels(filteredObservations); 
+    }
+    
+    public async Task AddTaxonToObservation(int id, string taxon) {
+        Taxon tax;
+        if(taxon.Contains(':')) {
+            tax = taxonRepository.ReadTaxFromDWCName(taxon);
+        } else {
+            tax = taxonRepository.ReadTaxFromVernacularName(taxon);
+        }
+        var ob = observationRepository.ReadObservationWithID(id);
+        await taxonRepository.AddTaxonToObservation(ob, tax);
     }
 
     public async Task<List<TaxonDTO>> GetAllTaxons ()

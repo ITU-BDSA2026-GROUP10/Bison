@@ -35,15 +35,11 @@ public class EmptyPostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
+    public  Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
         throw new NotImplementedException();
     }
-    /*public async Task<List<ObservationDTO>> ReadPosts()
-    {
-        throw new NotImplementedException();
-    }*/
-
+    
     public int GetMaxPostId() { return 0; }
     public Task<int> AddPost(Observation observation)
     {

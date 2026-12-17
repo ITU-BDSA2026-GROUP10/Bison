@@ -27,7 +27,6 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
         postRepository = new SinglePostRepository();
         observationRepository = new SingleObservationRepository();
         observationService = new ObservationService(observationRepository, postRepository);
-        
     }
     
     [Fact] 

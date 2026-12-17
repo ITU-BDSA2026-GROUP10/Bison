@@ -39,11 +39,11 @@ public class EmptyObservationRepository : IObservationRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadPosts()
+    public Task<List<ObservationDTO>> ReadPosts()
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
         throw new NotImplementedException();
     }

@@ -47,4 +47,7 @@ public class FakeTaxonRepository : ITaxonRepository {
     }
     public Taxon ReadTaxFromVernacularName(string VernacularName){ throw new NotImplementedException (); }
     public Taxon ReadTaxFromDWCName(string TaxonDWC){ throw new NotImplementedException (); }
+    public Task<int> AddTaxonToObservation(Observation observation, Taxon taxon) {
+        throw new NotImplementedException();
+    }
 } 
