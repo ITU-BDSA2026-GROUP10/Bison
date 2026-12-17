@@ -18,6 +18,7 @@ public interface IObservationRepository
     public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
     public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page);
+    public Task<int> AddTaxonToObservation(int id, Taxon taxon);
 }
 
 public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepository
@@ -202,5 +203,12 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
 
         var result = query.ToList();
         return GetObservationDTOs(result);
+    }
+
+    public async Task<int> AddTaxonToObservation(int id, Taxon taxon) {
+        var ob = ReadObservationWithID(id);
+        ob.Taxon = taxon;
+        await _context.SaveChangesAsync();
+        return id;
     }
 }

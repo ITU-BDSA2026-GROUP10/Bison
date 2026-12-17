@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Bison.Infrastructure.Services;
 using Bison.Infrastructure.ViewModel;
+using Bison.Core.DTOs;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
@@ -14,6 +15,7 @@ public class UserTimelineModel : PageModel
 {
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
+    private readonly ITaxonService _taxonService;
     // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
@@ -24,14 +26,16 @@ public class UserTimelineModel : PageModel
     public IFormFile? Photo {get; set;}
     public string? License {get; set;}
     public List<int> likedPosts {get; set;} = new();
+    public List<TaxonDTO> Taxons {get; set;}
 
     //[BindProperty]
     //public InputModel Input {get; set;}
 
-    public UserTimelineModel(IPostService postService, IObservationService observationService)
+    public UserTimelineModel(IPostService postService, IObservationService observationService, ITaxonService taxonService)
     {
         _postService = postService;
         _observationService = observationService;
+        _taxonService = taxonService;
     }
     
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
@@ -56,11 +60,12 @@ public class UserTimelineModel : PageModel
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
     }
 
-    public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromRoute] string author)
+    public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromForm] string TaxonId, [FromRoute] string author)
     {
         Text = observation;
         Photo = photo;
         License = license;
+        Console.WriteLine("Chosen taxon: " + TaxonId);
         
         string email = User.Identity.Name;
         var parts = email.Split('@');
@@ -71,19 +76,25 @@ public class UserTimelineModel : PageModel
             var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             Console.WriteLine("Dette er min observation: " + Text);
-            int id;
+            int id = 0;
             if(Photo == null)
             {
                 id = _observationService.AddObservationPost(auth, Text);
-            }
+            } 
+
             if(Photo != null && Photo.Length > 0)
             {
                 id = _observationService.AddObservationPostWithPicture(auth, Text, License);
-                Console.WriteLine("Photo length is greater than 0");
                 var path = Path.Combine("wwwroot/uploads", id.ToString());
                 path = path + ".png";
                 await using var stream = new FileStream(path, FileMode.Create);
                 await Photo.CopyToAsync(stream);
+            } 
+
+            if(TaxonId != "---") {
+                Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SAMMENLIGNING VIRKER");
+                Console.WriteLine("%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% ID ER " + id);
+                _observationService.AddTaxonToObservation(id, TaxonId);
             }
             Console.WriteLine(author + " har lavet denne observation " + Text);
             return RedirectToPage("/UserTimeline", new { authorId = auth.AuthorId });
@@ -106,6 +117,7 @@ public class UserTimelineModel : PageModel
             var auth = await _postService.GetAuthor(name, email);
             likedPosts = (List<int>) auth.FavoritePosts;
         }
+        Taxons = await _taxonService.GetAllTaxons();
         return Page();
     }
 }
