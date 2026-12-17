@@ -53,7 +53,7 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromObservationDTO()
     {
         //Arrange
-        var TestObservationDTO = new ObservationDTO(){PostID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
+        var TestObservationDTO = new ObservationDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP", License = "by"};
         var ObservationDTOList = new List<ObservationDTO> { TestObservationDTO };
 
         //Act
@@ -62,7 +62,7 @@ public class PostServiceUnit
 
         //Assert
         Assert.Equal(ObservationDTOList.Count(), ObservationViewModels.Count());
-        Assert.Equal(TestObservationDTO.PostID, ObservationViewModel.PostId);
+        Assert.Equal(TestObservationDTO.PostId, ObservationViewModel.PostId);
         Assert.Equal(TestObservationDTO.AuthorName, ObservationViewModel.Author);
         Assert.Equal(TestObservationDTO.Text, ObservationViewModel.Message);
         Assert.Equal(TestObservationDTO.TimeStamp, ObservationViewModel.Timestamp);
@@ -75,7 +75,7 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromCommentDTO()
     {
         //Arrange
-        var TestCommentDTO = new CommentDTO(){postID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
+        var TestCommentDTO = new CommentDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", TimeStamp = "TIMESTAMP"};
         var CommentDTOList = new List<CommentDTO>{ TestCommentDTO };
 
         //Act
@@ -84,7 +84,7 @@ public class PostServiceUnit
 
         //Assert
         Assert.Equal(CommentDTOList.Count(), ObservationViewModels.Count());
-        Assert.Equal(TestCommentDTO.postID, ObservationViewModel.PostId);
+        Assert.Equal(TestCommentDTO.PostId, ObservationViewModel.PostId);
         Assert.Equal(TestCommentDTO.AuthorName, ObservationViewModel.Author);
         Assert.Equal(TestCommentDTO.Text, ObservationViewModel.Message);
         Assert.Equal(TestCommentDTO.TimeStamp, ObservationViewModel.Timestamp);
@@ -96,7 +96,7 @@ public class PostServiceUnit
     public void GetObservationViewModelsConvertCorrectlyFromProposalDTO()
     {
         //Arrange
-        var TestProposalDTO = new ProposalDTO(){postID = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
+        var TestProposalDTO = new ProposalDTO(){PostId = 0, AuthorID = 0, AuthorName = "NAME", Text = "TEXT", Taxon = "TAXON", TimeStamp = "TIMESTAMP"};
         var ProposalDTOList = new List<ProposalDTO>{ TestProposalDTO };
 
         //Act
@@ -105,7 +105,7 @@ public class PostServiceUnit
         
         //Assert
         Assert.Equal(ProposalDTOList.Count(), ObservationViewModels.Count());
-        Assert.Equal(TestProposalDTO.postID, ObservationViewModel.PostId);
+        Assert.Equal(TestProposalDTO.PostId, ObservationViewModel.PostId);
         Assert.Equal(TestProposalDTO.AuthorName, ObservationViewModel.Author);
         Assert.Equal(TestProposalDTO.Text, ObservationViewModel.Message);
         Assert.Equal(TestProposalDTO.TimeStamp, ObservationViewModel.Timestamp);

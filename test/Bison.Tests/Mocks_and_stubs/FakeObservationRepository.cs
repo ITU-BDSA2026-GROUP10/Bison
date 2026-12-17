@@ -16,7 +16,7 @@ public class FakeObservationRepository : IObservationRepository
     List <ObservationDTO> obsDTO = new List<ObservationDTO>();
     public async Task<int> AddPost(Observation observation)
     {
-        ObservationDTO dto = new ObservationDTO{PostID = observation.PostId, AuthorID = observation.AuthorId, 
+        ObservationDTO dto = new ObservationDTO{PostId = observation.PostId, AuthorID = observation.AuthorId, 
                                                 AuthorName = observation.Author.Name, Text = observation.Text, 
                                                 TimeStamp = observation.TimeStamp.ToString()};
         obsDTO.Add(dto);
@@ -42,7 +42,7 @@ public class FakeObservationRepository : IObservationRepository
     {
         foreach (ObservationDTO dto in obsDTO)
         {
-            if (dto.PostID == ID)
+            if (dto.PostId == ID)
             {
                 Observation observation = new Observation{PostId = ID, License = dto.License};
                 return observation;

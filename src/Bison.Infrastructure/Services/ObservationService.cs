@@ -124,7 +124,7 @@ public class ObservationService : PostService, IObservationService
         /*foreach(var DTO in observationDTOs)
         {
             //var post = await postRepository.ReadPostWithID();
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License));
+            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostId, typeof(Observation), DTO.License));
         }
         return observations;*/
         return GetObservationViewModels(observationDTOs);

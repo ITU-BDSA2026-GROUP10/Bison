@@ -115,7 +115,7 @@ public class SingleObservationRepository : IObservationRepository
             }
             posts.Add(new ObservationDTO
             {
-                PostID = obs.PostId,
+                PostId = obs.PostId,
                 AuthorID = obs.Author.AuthorId,
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,

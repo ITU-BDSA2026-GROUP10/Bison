@@ -119,7 +119,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
             }
         var posts = new ObservationDTO
             {
-                PostID = obs.PostId,
+                PostId = obs.PostId,
                 AuthorID = obs.Author.AuthorId,
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
