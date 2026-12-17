@@ -145,4 +145,41 @@ public class CommentRepositoryTest
         Assert.Equal(1, resultDTOs.Count());
         commentDTO.Should().BeEquivalentTo(resultDTO);
     }
+
+    [Fact]
+    public async Task DeleteCommentMakesCommentNotShowUpInReadCommentsWithIdMethod()
+    {
+        //Arrange
+        var postid = 6;
+        var commentToDelete = new Comment{PostId = postid, Author = author1, Text = "I can't see resemblance...", AuthorId = author2.AuthorId, Observation = observation1};
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        await _commentRepository.AddComments(commentToDelete);
+
+        //Act
+        await _commentRepository.DeleteCommentsByAuthor(author1.Name, 1);
+        var commentDTO = await _commentRepository.ReadCommentsWithID(postid);
+
+        //Assert
+        Assert.False(commentDTO.Any());
+    }
+
+    [Fact]
+    public async Task DeleteCommentMakesCommentNotShowUpInReadCommentsByAuthorMethod()
+    {
+        //Arrange
+        var NewAuthor = new Author{AuthorId = 3, Name = "Beauty Rose", Email = "email@hotmail.com"};
+        var commentToDelete = new Comment{PostId = 10, Author = NewAuthor, Text = "Please post something more relevant...", AuthorId = author2.AuthorId, Observation = observation1};
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        await _commentRepository.AddComments(commentToDelete);
+
+        //Act
+        await _commentRepository.DeleteCommentsByAuthor(NewAuthor.Name, 1);
+        var commentDTO = await _commentRepository.ReadCommentsByAuthor(NewAuthor.Name, 1);
+
+        //Assert
+        Assert.False(commentDTO.Any());
+    }
+
 }
