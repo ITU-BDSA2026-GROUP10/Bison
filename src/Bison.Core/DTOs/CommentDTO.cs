@@ -1,6 +1,6 @@
 namespace Bison.Core.DTOs;
 
-public class CommentDTO
+public class CommentDTO : PostDTO
 { 
     
 }

@@ -211,7 +211,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         foreach (var ob in observations)
         {
-            var obid = ob.PostID;
+            var obid = ob.PostId;
             var obs = await _context.Posts.FindAsync(obid);
             if (obs is null) {
                 throw new Exception("Unable to find the observation");
