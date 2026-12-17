@@ -67,7 +67,7 @@ public class FilterService : PostService
         //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
         foreach (var DTO in filteredObservations)
         {
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
+            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostId, typeof(Observation), DTO.License, null));
         }*/
         
         /*return GetObservationViewModels(filteredObservations); 

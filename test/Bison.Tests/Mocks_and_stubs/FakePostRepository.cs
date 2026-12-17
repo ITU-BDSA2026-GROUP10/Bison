@@ -40,8 +40,7 @@ public class FakePostRepository : IPostRepository
         {
             posts.Add(new ObservationDTO
             {
-                PostID = obs.PostId,
-                AuthorID = obs.Author.AuthorId,
+                PostId = obs.PostId,
                 AuthorName = obs.Author.Name,
                 Text = obs.Text,
                 TimeStamp = obs.TimeStamp.ToString()
@@ -65,7 +64,7 @@ public class FakePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public async Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
+    public Task<List<ObservationDTO>> ReadObservationsWithTaxonId(string id, int page/*, List<Observation> observations*/)
     {
         throw new NotImplementedException();
     }
@@ -74,22 +73,22 @@ public class FakePostRepository : IPostRepository
         throw new NotImplementedException();
     }
     //The following are simply not written yet:
-    public async Task<List<ProposalDTO>> ReadProposalsWithID(int p)
+    public Task<List<ProposalDTO>> ReadProposalsWithID(int p)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<List<ObservationDTO>> ReadPostWithID(int p)
+    public Task<List<ObservationDTO>> ReadPostWithID(int p)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int p)
+    public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int p)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<List<CommentDTO>> ReadCommentsWithID(int p)
+    public Task<List<CommentDTO>> ReadCommentsWithID(int p)
     {
         throw new NotImplementedException();
     }

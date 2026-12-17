@@ -42,8 +42,7 @@ public class PostRepositoryUnitTest
 
         //Assert
         Assert.Equal(ObservationDTOs.Count(), TestObservations.Count());
-        Assert.Equal(ObservationDTO.PostID, TestObservation.PostId);
-        Assert.Equal(ObservationDTO.AuthorID, TestObservation.AuthorId);
+        Assert.Equal(ObservationDTO.PostId, TestObservation.PostId);
         Assert.Equal(ObservationDTO.AuthorName, TestObservation.Author.Name);
         Assert.Equal(ObservationDTO.Text, TestObservation.Text);
         Assert.Equal(ObservationDTO.TimeStamp, TestObservation.TimeStamp.ToString());
@@ -67,8 +66,7 @@ public class PostRepositoryUnitTest
 
         //Assert
         Assert.Equal(ObservationDTOs.Count(), TestObservations.Count());
-        Assert.Equal(ObservationDTO.PostID, TestObservation.PostId);
-        Assert.Equal(ObservationDTO.AuthorID, TestObservation.AuthorId);
+        Assert.Equal(ObservationDTO.PostId, TestObservation.PostId);
         Assert.Equal(ObservationDTO.AuthorName, TestObservation.Author.Name);
         Assert.Equal(ObservationDTO.Text, TestObservation.Text);
         Assert.Equal(ObservationDTO.TimeStamp, TestObservation.TimeStamp.ToString());

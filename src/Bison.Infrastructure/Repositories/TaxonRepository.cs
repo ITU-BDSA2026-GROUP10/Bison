@@ -46,7 +46,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var result = await query.ToListAsync();
 
         //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
-        GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
+        await GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
 
         List<Observation> paginatedObservations = new List<Observation>();

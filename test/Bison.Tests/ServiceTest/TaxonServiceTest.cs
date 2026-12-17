@@ -49,7 +49,7 @@ public class TaxonServiceTest
         obs2 = new Observation {PostId = 11, Author = author2, AuthorId = author2.AuthorId, Text ="Jeg har en skarv som kæledyr", TimeStamp = DateTime.Now, Taxon = taxon2};
     }
 
-    public void SetUp(BisonDBContext context)
+    private void SetUp(BisonDBContext context)
     {
         context.Database.EnsureCreated();
 
