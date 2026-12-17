@@ -12,34 +12,43 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Bison.Infrastructure.Context;
+using System.ComponentModel;
+using FluentAssertions;
 
 namespace Bison.Tests.RepositoryTest;
 
 public class ObservationRepositoryTest
 { 
     private DbContextOptions<BisonDBContext> options;
-    private SqliteConnection connection;
+    //private SqliteConnection connection;
     private IObservationRepository _observationRepository;
     private Author author1;
     private Author author2;
     private Observation observation1;
     private Observation observation2;
+    private ObservationDTO observationDTO1;
+    private ObservationDTO observationDTO2;
     
     public ObservationRepositoryTest()
     {
-        connection = new SqliteConnection("DataSource=:memory:");
+        _observationRepository = new ObservationRepositoryClass(null);
+
+        var connection = new SqliteConnection("DataSource=:memory:");
         connection.Open();
 
         options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite()
-        .Options;
-
+            .UseSqlite(connection)
+            .Options;
+        
         //making authors and observations:
-        author1 = new Author{AuthorId = 1, Name = "real name", Email = "email@email.email"};
-        author2 = new Author{AuthorId = 2, Name = "realer name", Email = "emailiest@email.toEverEmail"};
+        author1 = new Author{AuthorId = 1, Name = "real name", Email = "email@email.email", Posts = new List<Post>(), FavoritePosts = new List<int>()};
+        author2 = new Author{AuthorId = 2, Name = "realer name", Email = "emailiest@email.toEverEmail", Posts = new List<Post>(), FavoritePosts = new List<int>()};
 
         observation1 = new Observation{PostId = 1, Author = author1, Text = "look at this beautiful bird", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
         observation2 = new Observation{PostId = 2, Author = author2, Text = "bird flying:)", TimeStamp = DateTime.Now, AuthorId = author2.AuthorId, License = "UNLICENSED"};
+
+        observationDTO1 = new ObservationDTO{PostId = observation1.PostId, AuthorName = observation1.Author.Name, Text = observation1.Text, TimeStamp = observation1.TimeStamp.ToString(), Taxon = "", License = observation1.License};
+        observationDTO2 = new ObservationDTO{PostId = observation2.PostId, AuthorName = observation2.Author.Name, Text = observation2.Text, TimeStamp = observation2.TimeStamp.ToString(), Taxon = "", License = observation2.License};
     }
 
     private void SetUp(BisonDBContext context) {
@@ -48,9 +57,8 @@ public class ObservationRepositoryTest
         _observationRepository = new ObservationRepositoryClass(context);
 
         //Act
-        var authors = new List<Author>(){author1, author2};
-        //context.Authors.AddRange(authors);
-        //context.Authors.Add(author2);
+        context.Authors.Add(author1);
+        context.Authors.Add(author2);
 
         context.Observations.Add(observation1);
         context.Observations.Add(observation2);
@@ -58,9 +66,9 @@ public class ObservationRepositoryTest
         context.SaveChanges();
     }
 
-    private void TearDown() {
+    /*private void TearDown() {
         connection.Close();
-    }
+    }*/
 
     [Fact] 
     public async Task AddFavoritesWorks() {
@@ -82,7 +90,7 @@ public class ObservationRepositoryTest
         Assert.NotEmpty(author.FavoritePosts);
         Assert.True(author.FavoritePosts.Contains(postId));
         Assert.Equal(postId, id);
-        TearDown();
+        //TearDown();
     }
 
     [Fact] 
@@ -105,18 +113,254 @@ public class ObservationRepositoryTest
         Assert.Empty(author.FavoritePosts);
         Assert.False(author.FavoritePosts.Contains(postId));
         Assert.Equal(postId, id);
-        TearDown();
+        //TearDown();
     }
 
-    /*[Fact]
+    [Fact]
     public async Task LoggedInUsersCanAddPosts()
     {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED" };
+        
+        //Act
+        var id = await _observationRepository.AddPost(observation);
+
+        //Assert
+        Assert.Equal(observation.PostId, id);
+    }
+
+    [Fact]
+    public async Task LoggedInUsersCanAddPostsAndWeCanReadIt()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED" };
+        var newObservationDTO = new ObservationDTO{PostId = observation.PostId, AuthorName = observation.Author.Name, Text = observation.Text, TimeStamp = observation.TimeStamp.ToString(), Taxon = "", License = observation.License};
+        
+        //Act
+        var id = await _observationRepository.AddPost(observation);
+        var result = await _observationRepository.ReadPostWithID(id);
+        var observationDTO = result[0];
+
+        //Assert
+        Assert.Equal(observation.PostId, id);
+        newObservationDTO.Should().BeEquivalentTo(observationDTO);
+    }
+
+    [Fact]
+    public async Task WeCanReadPostsByAuthor()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadPostsByAuthor(author1.Name, 1);
+        var DTO = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        observationDTO1.Should().BeEquivalentTo(DTO);
+    }
+
+    [Fact]
+    public async Task ReadPostsByAuthorReturnsEmptyListForPageNumbersGreaterThanTheNumberOfObservationsTheyHaveWritten()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadPostsByAuthor(author1.Name, 100);
+
+        //Assert
+        Assert.Empty(DTOs);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(0)]
+    [InlineData(1)]
+    public async Task ReadPostsReturnTheSamePostsForPage1AndNegativePages(int pageNumber)
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadPosts(pageNumber);
+        var obDTO1 = DTOs[1];
+        var obDTO2 = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        Assert.Equal(2, DTOs.Count());
+        observationDTO1.Should().BeEquivalentTo(obDTO1);
+        observationDTO2.Should().BeEquivalentTo(obDTO2);
+    }
+
+    [Fact]
+    public async Task ReadPostsReturnsEmptyForEmptyPage()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadPosts(1000);
+        
+        //Assert
+        Assert.Empty(DTOs);
+    }
+
+    [Fact]
+    public async Task ReadPostsReturnAllPosts()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadPosts();
+        var obDTO1 = DTOs[1];
+        var obDTO2 = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        Assert.Equal(2, DTOs.Count());
+        observationDTO1.Should().BeEquivalentTo(obDTO1);
+        observationDTO2.Should().BeEquivalentTo(obDTO2);
+    }
+
+    [Fact]
+    public async Task ReadObservationsWithTaxonIdReturnsCorrectly()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        
+        var taxonForOb1 = new Taxon{TaxonId = 10, dwc_TaxonID = "MST: TAXON DWC", VernacularName = "TAXON VERNACULAR", Parent = null};
+        observation1.Taxon = taxonForOb1;
+        var taxonName = observation1.Taxon.dwc_TaxonID;
+        var taxonVernacularName = observation1.Taxon.VernacularName;
+        observationDTO1.Taxon = taxonVernacularName;
+
+        SetUp(context);
+
+        //Act
+        var DTOs = await _observationRepository.ReadObservationsWithTaxonId(taxonName, 0);
+        var obDTO1 = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        Assert.Equal(1, DTOs.Count());
+        observationDTO1.Should().BeEquivalentTo(obDTO1);
+    }
+
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 2)]
+    public async Task ReadObservationsWithIdReturnsCorrectly(int dtoIndex, int obId)
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        var observationDTOs = new List<ObservationDTO>{observationDTO1, observationDTO2};
+        var expectedDTO = observationDTOs[dtoIndex];
+
+        //Act
+        var DTOs = await _observationRepository.ReadPostWithID(obId);
+        var observationDTO = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        expectedDTO.Should().BeEquivalentTo(observationDTO);
+    }
+
+    [Fact]
+    public async Task GetFavoritesFromAuthorReturnsEmpty()
+    {
+        //Arrange
         using var context = new BisonDBContext(options);
         SetUp(context);
         
-        observation1 = new Observation{PostId = 1, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
-        var id = await _observationRepository.AddPost(observation1);
+        //Act
+        var DTOs = await _observationRepository.ReadFavoriteObservationsFromAuthor(author1, 1);
+        
+        //Assert
+        Assert.Empty(DTOs);
+    }
 
-        Assert.Equal(observation1.PostId, id);
-    }*/
+    [Fact]
+    public async Task GetFavoritesFromAuthorReturnsCorrectly()
+    {
+        //Arrange
+        author1.FavoritePosts = new List<int>(){1};
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        
+        //Act
+        var DTOs = await _observationRepository.ReadFavoriteObservationsFromAuthor(author1, 1);
+        var observationDTO = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        observationDTO1.Should().BeEquivalentTo(observationDTO);
+    }
+
+    [Fact]
+    public async Task WeCanAddAFavoritePostAndItGetsReturnedWhenWeCallGetFavoritesFromAuthor()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        
+        //Act
+        var likedId = await _observationRepository.AddFavorites(author1, 1);
+        var DTOs = await _observationRepository.ReadFavoriteObservationsFromAuthor(author1, 1);
+        var observationDTO = DTOs[0];
+
+        //Assert
+        Assert.NotEmpty(DTOs);
+        observationDTO1.Should().BeEquivalentTo(observationDTO);
+    }
+
+    [Fact]
+    public async Task WeCanAddAFavoritePostAndRemoveThemAgainAndWhenWeReadFavoritesItReturnsEmpty()
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        
+        //Act
+        var likedId = await _observationRepository.AddFavorites(author1, 1);
+        var unlikedId = await _observationRepository.RemoveFavorites(author1, 1);
+        var DTOs = await _observationRepository.ReadFavoriteObservationsFromAuthor(author1, 1);
+        //var observationDTO = DTOs[0];
+
+        //Assert
+        Assert.Empty(DTOs);
+        Assert.Equal(likedId, unlikedId);
+    }
+    
+    [Theory]
+    [InlineData(0, 1)]
+    [InlineData(1, 2)]
+    public void ReadObservationWithIdReturnsCorrectObservation(int obIndex, int obId)
+    {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        var observations = new List<Observation>{observation1, observation2};
+        var expectedOb = observations[obIndex];
+
+        //Act
+        var observation = _observationRepository.ReadObservationWithID(obId);
+        
+        //Assert
+        expectedOb.Should().BeEquivalentTo(observation);
+    }
 }
