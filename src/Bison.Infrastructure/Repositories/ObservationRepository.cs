@@ -15,7 +15,6 @@ public interface IObservationRepository
     public Task<List<ObservationDTO>> ReadPostWithID(int ID);
     public Task <int> AddFavorites(Author author, int id);
     public Task<int> RemoveFavorites(Author author, int id);
-    //public Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author);
     public Observation ReadObservationWithID(int ID);
     public Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page);
 }
@@ -104,57 +103,6 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         
         return GetObservationDTOs(result);
     }
-    /*public ObservationDTO GetObservationsFromId(Observation obs)
-    {
-        string t = "";
-            if (obs.Taxon != null)
-            {
-                if(obs.Taxon.VernacularName != null)
-                {
-                    t = obs.Taxon.VernacularName;
-                } else
-                {
-                    t = obs.Taxon.dwc_TaxonID;
-                }
-            }
-        var posts = new ObservationDTO
-            {
-                PostId = obs.PostId,
-                AuthorName = obs.Author.Name,
-                Text = obs.Text,
-                License = obs.License,
-                TimeStamp = obs.TimeStamp.ToString(),
-                Taxon = t
-            };
-        
-        return posts;
-    }
-    public async Task<ObservationDTO> ReadOnePostWithID(int ID)
-    {
-        var observationQuery = _context.Observations
-            .Include(observation => observation.Author)
-            .Where(observation => observation.PostId == ID);
-
-        var result = await observationQuery.ToListAsync();
-        
-        return GetObservationsFromId(result.FirstOrDefault());
-    }*/
-    /*public async Task<List<ObservationDTO>> GetFavoritesFromAuthor(Author author)
-    {
-        List<ObservationDTO> observationDTOs = new List<ObservationDTO>();
-        if (author.FavoritePosts == null)
-        {
-            author.FavoritePosts = new List<int>();
-        }
-        var ids = author.FavoritePosts;
-         foreach (var id in ids)
-        {
-            var post = await ReadPostWithID(id);//ReadOnePostWithID(id);
-            
-            observationDTOs.Add(post.FirstOrDefault());
-        }
-        return observationDTOs;
-    }*/
 
     public async Task<int> AddFavorites(Author author, int id)
     {
