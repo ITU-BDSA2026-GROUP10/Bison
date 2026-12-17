@@ -81,4 +81,30 @@ public class ObservationRepositoryUnitTest
         Assert.Equal(postId, id);
         TearDown();
     }
+
+    [Fact] 
+    public async Task DeleteObservations() {
+        //Arrange
+        SetUp();
+
+        Author author;
+        int postId = 2;
+        Observation observation;
+        //int id;
+        using (var context = new BisonDBContext(options)) {
+            context.Database.EnsureCreated();
+
+            var observationRepository = new ObservationRepositoryClass(context);
+            author = new Author{AuthorId = 99, Name = "Testing authwer", Email = "test@hotmail.dk", Posts = new List<Post>(), FavoritePosts = new List<int>()};
+            var observationToDelete = new Observation{PostId = postId, Author = author, Text = "birds are moving south", TimeStamp = DateTime.Now, License = "UNLICENSED"};
+            
+
+            //Act
+            await observationRepository.AddPost(observationToDelete);
+            await observationRepository.DeleteObservationsByAuthor(author.Name, 1);
+            observation = observationRepository.ReadObservationWithID(postId);
+        }
+
+        Assert.Null(observation); 
+      }
 }
