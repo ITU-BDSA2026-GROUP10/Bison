@@ -39,7 +39,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
-            .Where(obs => obs.Taxon != null /*&& (obs.Taxon.dwc_TaxonID == TaxonId || obs.Taxon.VernacularName == TaxonId)*/)
+            .Where(obs => obs.Taxon != null && obs.IsDeleted == false /*&& (obs.Taxon.dwc_TaxonID == TaxonId || obs.Taxon.VernacularName == TaxonId)*/)
             .OrderByDescending(observation => observation.TimeStamp);
             //.Skip((page-1) * numberOfObs).Take(numberOfObs);
         

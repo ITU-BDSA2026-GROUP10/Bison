@@ -7,7 +7,7 @@
 </head>
 @foreach (var ob in Model.Observations)
 {
-    @if (SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)))
+    @if (SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)) && !Model.isDeletedUser)
     {
         <form asp-page="ObId" method="post" asp-page-handler="Comment" asp-route-id="@ob.PostId">
             <fieldset name="writeComment">

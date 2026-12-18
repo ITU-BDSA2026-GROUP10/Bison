@@ -15,7 +15,8 @@ public class PublicModel : PageModel
     private readonly IObservationService _observationService;
     private readonly ITaxonService _taxonService;
     public List<ObservationViewModel> Observations { get; set; }
-    public List<TaxonDTO> Taxons {get; set;}
+    public List<TaxonDTO> Taxons { get; set; }
+    public bool isDeletedUser{ get; set; }
     
     //public List<CommentViewModel> Comments { get; set; }
 
@@ -44,6 +45,10 @@ public class PublicModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         counter++;
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
@@ -57,6 +62,10 @@ public class PublicModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         Console.WriteLine("------------------------DISLIKED FROM PUBLIC----------------------");
@@ -71,6 +80,13 @@ public class PublicModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if(auth.Name == "DeletedUser")
+            {
+                isDeletedUser = true;
+            } else
+            {
+                isDeletedUser = false;
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
        

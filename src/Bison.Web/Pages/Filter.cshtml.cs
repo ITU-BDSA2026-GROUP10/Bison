@@ -13,6 +13,7 @@ public class FilterModel : PageModel
     public List<ObservationViewModel> Observations { get; set; }
     public List<int> likedPosts {get; set;} = new();
     public int CurrentPage { get; set; }
+    public bool isDeletedUser { get; set; }
 
     public FilterModel(ITaxonService service, IPostService postService, IObservationService observationService)
     {
@@ -26,6 +27,10 @@ public class FilterModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("Filter", new {taxonid = taxonid});
@@ -37,6 +42,10 @@ public class FilterModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("Filter");
@@ -53,6 +62,14 @@ public class FilterModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if (auth.Name == "DeletedUser")
+            {
+                isDeletedUser = true;
+            }
+            else
+            {
+                isDeletedUser = false;
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         
