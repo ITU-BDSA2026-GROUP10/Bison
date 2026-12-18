@@ -30,7 +30,6 @@ sealed public class CSVDatabase<T> : IDatabaseRepository<T>
         using StreamReader reader = new StreamReader(path);
         using var csv = new CsvReader(reader, CultureInfo.InvariantCulture);
         objects = csv.GetRecords<T>();
-        Console.WriteLine("!!!!!!!!!!!!!!!!! " + objects);
         List<T> objectsList = objects.ToList<T>();
         return objectsList;
     }
@@ -51,9 +50,7 @@ sealed public class CSVDatabase<T> : IDatabaseRepository<T>
                 {
                     comments.Add(obj);
                 }
-            } else {
-                Console.WriteLine("!!!!!!! FEJL");
-            }
+            } 
         }
         return comments;
     }
@@ -82,7 +79,6 @@ sealed public class CSVDatabase<T> : IDatabaseRepository<T>
 
     public IEnumerable<Taxon>  ReadTaxon()
     {
-        Console.WriteLine("reading taxons");
 
         var embeddedProvider = new EmbeddedFileProvider(Assembly.GetExecutingAssembly());
         using var reader = embeddedProvider.GetFileInfo("joined.csv").CreateReadStream();
@@ -183,7 +179,7 @@ sealed public class CSVDatabase<T> : IDatabaseRepository<T>
            {
                ++recordsLength;
            }
-           recordsLength--; // line 1 doesn't count because there are column headers in first row.
+           recordsLength--; 
            return recordsLength;
        }
    }

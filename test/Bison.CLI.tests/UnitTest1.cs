@@ -52,15 +52,4 @@ public class UnitTest1
         //Assert
         Assert.True(am == dateTimeString || dk == dateTimeString || uk == dateTimeString);
     }
-  
-    /*[Fact]
-    public void CommentToNonExistingObservationReturnsFalse()
-    {
-        //Arrange
-        Comment comment = new Comment(Environment.UserName, "This is a test comment", DateTimeOffset.Now.ToUnixTimeSeconds() + 7200, 10);
-        //Act
-
-        //Assert
-        Assert.False(UserInterface.ObservationExists(2, comment.ObservationId));
-    } */
 }

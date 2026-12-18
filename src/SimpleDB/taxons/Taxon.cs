@@ -2,23 +2,23 @@ public record Taxon(
     
 string taxonID,
 
-string parentNameUsageID, //they can be this whole thing: MSTSNM:Arter:3e4e67e4-f785-ea11-aa77-501ac539d1ea
+string parentNameUsageID, 
 
-string? acceptedNameUsageID, //this is always null in the given csv file but maybe it will change later
+string? acceptedNameUsageID, 
 
-string taxonomicStatus, //e.g. accepted or denied. maybe this should be a string?
+string taxonomicStatus, 
 
-string taxonRank, //e.g. order, genus or family
+string taxonRank, 
 
-string scientificName, //e.g. Pelecaniformes
+string scientificName, 
 
 string? scientificNameAuthorship, 
 
-string? language, //which is only indicated by three letters
+string? language, 
 
-string? vernacularName, //their danish name
+string? vernacularName, 
 
-bool? merged// false, null or true
+bool? merged
 )
 {
     public List<Taxon> subtaxons = new List<Taxon>();

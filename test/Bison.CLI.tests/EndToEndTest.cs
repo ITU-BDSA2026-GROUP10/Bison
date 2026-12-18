@@ -47,35 +47,4 @@ public async Task ProgramExistsCorrectlyAfterReadCommand ()
        //Assert
        Assert.Equal(0, result);
    }
-
-/*[Fact]
-public async Task ProgramReturnsCorrectOutputAfterReadCommand ()
-{
-    //Arrange
-    var args = new string[] { "read" };
-
-    var originalOutput = Console.Out;
-    var output = new StringWriter();
-    Console.SetOut(output);
-
-    
-
-    //Act
-    await Program.Main(args);
-    string result = output.ToString(); 
-
-    //Assert
-
-   
-
-    Console.SetOut(originalOutput); 
-
-}
-
-[Fact]
-public async Task ObserveCommandStoresPenguinInDatabase ()
-{
-    
-} */
-
 }

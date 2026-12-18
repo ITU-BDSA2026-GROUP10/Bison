@@ -57,7 +57,6 @@ public class Program
         commentCommand.Arguments.Add(observationIdArgument);
         discussionCommand.Arguments.Add(discussionArgument);
         locationCommand.Arguments.Add(locationArgumentForLocationCommand);
-        //proposal:
         proposalCommand.Arguments.Add(proposalArgument);
         proposalCommand.Arguments.Add(observationIdArgument);
         proposalsCommand.Arguments.Add(proposalsArgument);

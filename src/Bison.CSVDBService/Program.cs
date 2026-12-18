@@ -33,7 +33,7 @@ app.MapGet("/proposals", (long observationId) =>
 app.MapPost("/proposal", (string taxonId, long observationId) => {
     string proposalpath = "../Bison.CLI/bison_proposal_cli_db.csv";
     string observationPath = "../Bison.CLI/bison_observe_cli_db.csv";
-    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; //+7200 is to make the time match our time-zone
+    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; 
     string userName = Environment.UserName;
     Proposal pro = new Proposal(userName, taxonId, localTime, observationId);
     databasePro.StoreProposal(pro, proposalpath, observationPath, observationId);
@@ -41,15 +41,13 @@ app.MapPost("/proposal", (string taxonId, long observationId) => {
 
 app.MapPost("/observation", (string observation,  string location) =>
 {
-    Console.WriteLine("trying to post!!!");
     
     string path = "../Bison.CLI/bison_observe_cli_db.csv";
-    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; //+7200 is to make the time match our time-zone
+    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; 
     long id = databaseObs.GetNumberOfLinesInAFile(path);
     string userName = Environment.UserName;
 
     Observations obs = new Observations(userName, observation, localTime, id, location);
-    //string path = "../Bison.CLI/bison_observe_cli_db.csv";
     databaseObs.Store(obs, path, location);
 });
 
@@ -59,13 +57,10 @@ app.MapPost("/comment", (string comment, string id) =>
     string commentPath = "../Bison.CLI/bison_comment_cli_db.csv";
     
     long idAsLong = long.Parse(id);
-    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; //+7200 is to make the time match our time-zone
+    long localTime = DateTimeOffset.Now.ToUnixTimeSeconds() + 7200; 
     string userName = Environment.UserName;
 
     Comment com = new Comment(userName, comment, localTime, idAsLong);
-
-    //databaseCom.StoreComment(comment,observationPath, commentPath, idAsLong);
-    //databaseCom.StoreComment(comment,comment.Observation,comment.ObservationId);
     
     databaseCom.StoreComment(com, observationPath, commentPath, idAsLong);
 }); 

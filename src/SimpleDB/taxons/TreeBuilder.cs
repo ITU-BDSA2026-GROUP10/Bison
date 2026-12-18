@@ -18,7 +18,6 @@ sealed public class TreeBuilder {
     
 public void build(IEnumerable<Taxon> taxons)
     {
-        Console.WriteLine("building tree!!");
         foreach (var parent in taxons)
         {
             foreach(var child in taxons)

@@ -101,9 +101,6 @@ public class FuzzEndToEndTest
 
             //Assert
             Assert.Equal(0, result);
-            
-            //Cleanup
-            //editObsFile(path);
         }
     }
 
@@ -124,10 +121,6 @@ public class FuzzEndToEndTest
 
             //Assert
             Assert.Equal(0, result);
-            
-            //Cleanup
-            //var path = "../../../../../src/Bison.CLI/bison_proposal_cli_db.csv";
-            //editProFile(path);
         }
     }
 
@@ -148,10 +141,6 @@ public class FuzzEndToEndTest
 
             //Assert
             Assert.Equal(0, result);
-            
-            //Cleanup
-            //var path = "../../../../../src/Bison.CLI/bison_comment_cli_db.csv";
-            //editComFile(path);
         }
     }
 
@@ -184,13 +173,7 @@ public class FuzzEndToEndTest
     
     public static string generateTaxonID()
     {
-        /*Random rand = new Random();
-        Treebuilder tb = Treebuilder.getInstance();
-        HashSet<string> set = tb.getIdToTaxonDictionary.Keys;
-        string element = set.ElementAtOrDefault(rand.Next(set.Count()));
-        return element;*/
-        //okay so the above is commented-out because this class for some reason doesnt recognize TreeBuilder but this is how it would work to give random taxons.
-        return "MSTSNM:Arter:eeb1f9f3-f785-ea11-aa77-501ac539d1ea"; //just until we have the actual method
+        return "MSTSNM:Arter:eeb1f9f3-f785-ea11-aa77-501ac539d1ea"; 
     }
     
     /*
@@ -207,7 +190,7 @@ public class FuzzEndToEndTest
         {
             var id = observerecords[i].ID.ToString();
             if (addedIdentifierObs.Contains(id))
-            { //this doesnt account for duplicates of observations
+            { 
                 observerecords.RemoveAt(i);
             }
         }
@@ -217,15 +200,6 @@ public class FuzzEndToEndTest
             {
                 database.Store(obs, path, obs.Location);
             }
-            /*csvWriter.NextRecord();
-            csvWriter.WriteHeader<Observations>();
-            csvWriter.NextRecord();
-            foreach (var record in observerecords)
-            {
-                csvWriter.WriteRecord(record);
-                csvWriter.NextRecord();
-            }*/
-            //this isn't writing the records correctly into the file so instead use the store method from csvdatabase
         
     }
     
@@ -239,7 +213,7 @@ public class FuzzEndToEndTest
             var taxonId = proposalrecords[i].TaxonId;
             var id = proposalrecords[i].ObservationId.ToString();
             if (addedIdentifierPro.Contains(id) && addedIdentifierPro.Contains(taxonId))
-            { //we cannot remove proposals only based on their obs id since it would remove more than the ones from the test
+            { 
                 proposalrecords.RemoveAt(i);
             }
         }     
@@ -248,7 +222,6 @@ public class FuzzEndToEndTest
         using (var csvWriter = new CsvWriter(writer, CultureInfo.InvariantCulture))
         {
             csvWriter.WriteRecords(proposalrecords);
-            //this isn't writing the records correctly into the file so instead use the store method from csvdatabase
         }
     }
     
@@ -261,7 +234,7 @@ public class FuzzEndToEndTest
             var comment = commentrecords[i].Observation;
             var id = commentrecords[i].ObservationId.ToString();
             if (addedIdentifierCom.Contains(id) && addedIdentifierCom.Contains(comment))
-            { //we cannot remove comments on simply their obs id since that would remove more than the ones from this test
+            { 
                 commentrecords.RemoveAt(i);
             }
         }
@@ -270,7 +243,6 @@ public class FuzzEndToEndTest
         using (var csvWriter = new CsvWriter(writer, CultureInfo.InvariantCulture))
         {
             csvWriter.WriteRecords(commentrecords);
-            //this isn't writing the records correctly into the file so instead use the store method from csvdatabase
         }
     }
 }
