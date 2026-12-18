@@ -36,24 +36,22 @@ public class ObIdModel : PageModel
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id, [FromQuery] int page)
     {  
-        if (comment != null) {
-            //save to database
-            //start by making a observation and then call repos method addPost()
-            /*f (User.Identity.IsAuthenticated)
-            {
-                string mail = User.Identity.Name;
-                var parts = mail.Split('@');
-                string name = parts[0];
-            
-                var auth = await _postService.GetAuthor(mail, mail); //supposed to be name and then email, but both are email right now?
-                await _commentService.AddCommentPost(auth, comment, id);  */
+        if (comment != null) { return await OnGetAsync(id, page); }
+        if (User.Identity.IsAuthenticated)
+        {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+        
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
+            if (auth.Name == "DeletedUser")
+            {            
+                //var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+                await _commentService.AddCommentPost(auth, comment, id); 
             if (User.Identity.IsAuthenticated)
             {
-                string email = User.Identity.Name;
-                var parts2 = email.Split('@');
-                string name2 = parts2[0];
         
-                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+                //var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
                 if (auth.Name == "DeletedUser")
                 {
                     return RedirectToPage("/ObId", new { id = id });
@@ -66,6 +64,7 @@ public class ObIdModel : PageModel
             } else {
                 return Forbid();
             }
+            }
         } else
         {
             return await OnGetAsync(id, page);
@@ -74,11 +73,15 @@ public class ObIdModel : PageModel
 
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromQuery] int page, [FromForm] string taxonId)
     {
-        //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
-        //save to database
-        //start by making a observation and then call repos method addPost()
-        if(proposal != null) { 
-            if (User.Identity.IsAuthenticated)
+        if(proposal != null) { return await OnGetAsync(id, page); }
+        if (User.Identity.IsAuthenticated)
+        {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+        
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
+            if (auth.Name == "DeletedUser")
             {
                 string email = User.Identity.Name;
                 var parts = email.Split('@');

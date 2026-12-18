@@ -26,15 +26,18 @@ public class MyFavoritesModel : PageModel
         _postService = postService;
     }
     
-    public async Task<ActionResult> OnGet([FromQuery] int page)
+    public async Task<ActionResult> OnGet([FromQuery] int page, [FromRoute] string author)
     {
-        
+        if (author != User.Identity.Name)
+        {
+            return NotFound();
+        }
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
 
 
-        var auth = await _postService.GetAuthor(email, email); 
+        var auth = await _postService.GetAuthor(name, email); 
         if(auth.Name == "DeletedUser")
         {
             return NotFound();
@@ -51,7 +54,7 @@ public class MyFavoritesModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now due to uniqueness
+        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now due to uniqueness
         await _observationService.RemoveFavorites(auth, id);
         return RedirectToPage("MyFavorites");
     }
