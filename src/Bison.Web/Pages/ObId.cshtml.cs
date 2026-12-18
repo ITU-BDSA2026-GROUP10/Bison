@@ -34,8 +34,9 @@ public class ObIdModel : PageModel
         _observationService = observationService;
     }
 
-    public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
+    public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id, [FromQuery] int page)
     {  
+        if (comment != null) {
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -54,10 +55,15 @@ public class ObIdModel : PageModel
         {
             return Forbid();
         }
+        } else
+        {
+            return await OnGetAsync(id, page); 
+        }
     }
 
-    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
+    public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromQuery] int page, [FromForm] string taxonId)
     {
+        if(proposal != null) {
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -76,35 +82,43 @@ public class ObIdModel : PageModel
         {
             return Forbid();
         }
+        } else
+        {
+            return await OnGetAsync(id, page);
+        }
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
-        string email = User.Identity.Name;
-        var parts = email.Split('@');
-        string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
-        if (auth.Name == "DeletedUser")
-        {
-            return Forbid();
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            if (auth.Name == "DeletedUser")
+            {
+                return Forbid();
+            }
+            await _observationService.AddFavorites(auth, id);
+            likedPosts.Add(id);
         }
-        await _observationService.AddFavorites(auth, id);
-        likedPosts.Add(id);
         return RedirectToPage("ObId", new { id = id });
     }
 
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
-        string email = User.Identity.Name;
-        var parts = email.Split('@');
-        string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
-        if (auth.Name == "DeletedUser")
-        {
-            return Forbid();
+        if(User.Identity.IsAuthenticated) {
+            string email = User.Identity.Name;
+            var parts = email.Split('@');
+            string name = parts[0];
+            var auth = await _postService.GetAuthor(name, email);
+            if (auth.Name == "DeletedUser")
+            {
+                return Forbid();
+            }
+            await _observationService.RemoveFavorites(auth, id);
+            likedPosts.Remove(id);
         }
-        await _observationService.RemoveFavorites(auth, id);
-        likedPosts.Remove(id);
         return RedirectToPage("ObId", new { id = id });
     }
 
@@ -132,5 +146,4 @@ public class ObIdModel : PageModel
         }
         return Page();
     }
-
 }

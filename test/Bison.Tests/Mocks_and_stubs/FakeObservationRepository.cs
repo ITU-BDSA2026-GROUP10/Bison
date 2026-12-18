@@ -44,7 +44,7 @@ public class FakeObservationRepository : IObservationRepository
         {
             if (dto.PostId == ID)
             {
-                Observation observation = new Observation{PostId = ID, License = dto.License};
+                Observation observation = new Observation{PostId = ID, Author = new Author{AuthorId = 1, Name = "", Email = ""}, Text = "", TimeStamp = DateTime.Now, License = dto.License};
                 return observation;
             }
         }

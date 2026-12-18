@@ -16,7 +16,7 @@ public class FakeCommentRepository : ICommentRepository
     List <CommentDTO> commentDTO = new List<CommentDTO>();
     public async Task<int> AddComments(Comment comment)
     {
-        CommentDTO dto = new CommentDTO{PostId = comment.PostId, AuthorName = comment.Author.Name, TimeStamp = comment.TimeStamp.ToString()};
+        CommentDTO dto = new CommentDTO{PostId = comment.PostId, AuthorName = comment.Author.Name, Text = "", TimeStamp = comment.TimeStamp.ToString()};
         commentDTO.Add(dto);
         return comment.PostId;
     }

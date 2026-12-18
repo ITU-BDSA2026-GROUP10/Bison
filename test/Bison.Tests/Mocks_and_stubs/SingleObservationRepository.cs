@@ -11,16 +11,13 @@ using Microsoft.Extensions.Configuration;
 namespace Bison.Tests.MocksAndStubs;
 public class SingleObservationRepository : IObservationRepository
 {
-    //private readonly BisonDBContext _context;
-    // new BisonDBContext(Configuration.ConnectionStrings["FakeRepoTest"].ConnectionString);
-
-    public SingleObservationRepository(/*BisonDBContext context*/)
+    public SingleObservationRepository()
     {
-        //_context = context;
     }
     public Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page) { 
         ObservationDTO observation = new ObservationDTO
         {
+            PostId = 1,
             AuthorName = author,
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
@@ -30,6 +27,7 @@ public class SingleObservationRepository : IObservationRepository
     public async Task<List<ObservationDTO>> ReadPosts(int page) {
         ObservationDTO observation = new ObservationDTO
         {
+            PostId = 1,
             AuthorName = "Raamin",
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
@@ -44,6 +42,7 @@ public class SingleObservationRepository : IObservationRepository
     {
         ObservationDTO observation = new ObservationDTO
         {
+            PostId = 1,
             AuthorName = "Test Name",
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",

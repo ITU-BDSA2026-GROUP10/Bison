@@ -31,7 +31,7 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
     public async Task<int> AddPost (Observation obs)
     {
         var auth = obs.Author;
-        if (await DoesThisAuthorExist(auth))
+        if (await DoesThisAuthorExist(auth.Name))
         {
             auth = await GetAuthorFromDatabase(auth.Name, auth.Email);
         }

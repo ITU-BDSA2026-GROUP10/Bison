@@ -21,15 +21,36 @@ public class CommentServiceUnit
     }
 
     [Fact]
+    public async Task GetCommentsWithId ()
+    {
+        // arrange
+        Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
+        //Author author2 = new Author{AuthorId = 0, Name = "Tekla", Email = "dk@dk.dk"};
+        Taxon taxon = new Taxon{TaxonId = 0, dwc_TaxonID = "", VernacularName = "hejrer"};
+        Observation obs1 = new Observation {PostId = 1, Author = author, Text = "", Taxon = taxon, TimeStamp = DateTime.Now};
+        //Observation obs2 = new Observation {PostId = 2, Author = author2, Text = "", TimeStamp = DateTime.Now};
+        Comment comment1 = new Comment {PostId = 3, Observation = obs1, Author = author, Text = "", TimeStamp = DateTime.Now};
+        //Comment comment2 = new Comment {PostId = 4, Observation = obs1, Author = author2, Text = "", TimeStamp = DateTime.Now};
+
+        var id1 = await _commentRepository.AddComments(comment1);
+        //var id2 = await _commentRepository.AddComments(comment2);
+        //act
+        var comments = await _service.GetCommentsFromObID(id1,0);
+        //assert
+        Assert.NotEmpty(comments);
+        Assert.Equal(1, comments.Count());
+    }
+
+    [Fact]
     public async Task GetCommentsByAuthor ()
     {
         // arrange
         Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
-        Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
-        Observation obs1 = new Observation {Author = author, Taxon = taxon};
-        Observation obs2 = new Observation {Author = author};
-        Comment comment1 = new Comment {Observation = obs1, Author = author};
-        Comment comment2 = new Comment {Observation = obs2, Author = author};
+        Taxon taxon = new Taxon{TaxonId = 0, dwc_TaxonID = "", VernacularName = "hejrer"};
+        Observation obs1 = new Observation {PostId = 1, Author = author, Text = "", TimeStamp = DateTime.Now, Taxon = taxon};
+        Observation obs2 = new Observation {PostId = 2, Author = author, Text = "", TimeStamp = DateTime.Now};
+        Comment comment1 = new Comment {PostId = 3, Observation = obs1, Text = "", TimeStamp = DateTime.Now, Author = author};
+        Comment comment2 = new Comment {PostId = 4, Observation = obs2, Text = "", TimeStamp = DateTime.Now, Author = author};
 
         var id1 = await _commentRepository.AddComments(comment1);
         var id2 = await _commentRepository.AddComments(comment2);

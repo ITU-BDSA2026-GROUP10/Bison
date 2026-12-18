@@ -16,6 +16,7 @@
                 <div>
                     <label for="Pro">Select your proposal here: </label>
                     <input type="text" name="proposal" value="" />
+                    @Html.ValidationMessage("Pro")
                     <select name="TaxonId" aria-label="Select taxon">
                         @foreach (var taxon in Model.Taxons)
                         {
@@ -33,7 +34,6 @@
                             }
                         }
                     </select>
-                    @Html.ValidationMessage("proposal")
                 </div>
                 <div>
                     <input type="submit" value="Share Proposal">

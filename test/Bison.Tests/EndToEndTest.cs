@@ -30,8 +30,8 @@ public class EndToEndTests : IClassFixture<CustomWebApplicationFactory<Program>>
     public async Task UsersNotLoggedInCannotPostObservations ()
     {
         // arrange
-        Author author = new Author {Name = "Sofie", Email = "verysecret@mail.com"};
-        var observation = new Post {Author = author, Text = "I saw a heron eating icecream", TimeStamp = DateTime.Now};
+        Author author = new Author {AuthorId = 1, Name = "Sofie", Email = "verysecret@mail.com"};
+        var observation = new Post {PostId = 1, Author = author, Text = "I saw a heron eating icecream", TimeStamp = DateTime.Now};
 
         // act
         var response = await _client.PostAsJsonAsync("/obs",observation);

@@ -51,11 +51,11 @@ public class CommentRepositoryTest
         author1 = new Author{AuthorId = 1, Name = "real name", Email = "email@email.email"};
         author2 = new Author{AuthorId = 2, Name = "realer name", Email = "emailiest@email.toEverEmail"};
         
-        observation1 = new Observation{PostId = 1, Author = author1, Text = "look at this beautiful bird", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
-        observation2 = new Observation{PostId = 2, Author = author2, Text = "bird flying:)", TimeStamp = DateTime.Now, AuthorId = author2.AuthorId, License = "UNLICENSED"};
+        observation1 = new Observation{PostId = 1, Author = author1, Text = "look at this beautiful bird", TimeStamp = DateTime.Now, License = "LICENSED"};
+        observation2 = new Observation{PostId = 2, Author = author2, Text = "bird flying:)", TimeStamp = DateTime.Now, License = "UNLICENSED"};
         
-        comment1 = new Comment{PostId = 3, Author = author2, Text = "that is the ugliest bird I have ever seen", AuthorId = author2.AuthorId, Observation = observation1};
-        comment2 = new Comment{PostId = 4, Author = author1, Text = "that is a plane", AuthorId = author1.AuthorId, Observation = observation2};
+        comment1 = new Comment{PostId = 3, Author = author2, Text = "that is the ugliest bird I have ever seen", Observation = observation1, TimeStamp = DateTime.Now};
+        comment2 = new Comment{PostId = 4, Author = author1, Text = "that is a plane", Observation = observation2, TimeStamp = DateTime.Now};
     }
     private void SetUp(BisonDBContext context)
     {
@@ -79,8 +79,8 @@ public class CommentRepositoryTest
     {
         //Arrange
         var TestAuthor = new Author{AuthorId = 1, Name = "NAME", Email = "EMAIL"};
-        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = TestAuthor.AuthorId, License = "LICENSED"};
-        var TestComment = new Comment{PostId = 0, Author = TestAuthor, Text = "THIS IS A COMMENT!!", AuthorId = TestAuthor.AuthorId, Observation = TestObservation};
+        var TestObservation = new Observation{PostId = 1, Author = TestAuthor, Text = "TEXT", TimeStamp = DateTime.Now, License = "LICENSED"};
+        var TestComment = new Comment{PostId = 0, Author = TestAuthor, Text = "THIS IS A COMMENT!!", Observation = TestObservation, TimeStamp = DateTime.Now};
         var TestComments = new List<Comment> { TestComment };
         
         //Act
@@ -99,7 +99,7 @@ public class CommentRepositoryTest
     public async Task AddCommentsReturnsCorrectId()
     {
         //Arrange
-        var newComment = new Comment{PostId = 5, Author = author1, Text = "idk I'd give it like a 3/10", AuthorId = author2.AuthorId, Observation = observation1};
+        var newComment = new Comment{PostId = 5, Author = author1, Text = "idk I'd give it like a 3/10", Observation = observation1, TimeStamp = DateTime.Now};
         using var context = new BisonDBContext(options);
         SetUp(context);
 
@@ -114,8 +114,8 @@ public class CommentRepositoryTest
     public async Task WeCanAddCommentsAndReadTheCommentWeJustAdded()
     {
         //Arrange
-        var TestObservation = new Observation{PostId = 5, Author = author1, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
-        var newComment = new Comment{PostId = 6, Author = author1, Text = "idk I'd give it like a 3/10", AuthorId = author2.AuthorId, Observation = TestObservation};
+        var TestObservation = new Observation{PostId = 5, Author = author1, Text = "TEXT", TimeStamp = DateTime.Now, License = "LICENSED"};
+        var newComment = new Comment{PostId = 6, Author = author1, Text = "idk I'd give it like a 3/10", Observation = TestObservation, TimeStamp = DateTime.Now};
         var newCommentDTO = new CommentDTO{PostId = newComment.PostId, AuthorName = newComment.Author.Name, Text = newComment.Text, TimeStamp = newComment.TimeStamp.ToString()};
         using var context = new BisonDBContext(options);
         SetUp(context);
@@ -172,7 +172,7 @@ public class CommentRepositoryTest
     {
         //Arrange
         var postid = 6;
-        var commentToDelete = new Comment{PostId = postid, Author = author1, Text = "I can't see resemblance...", AuthorId = author2.AuthorId, Observation = observation1};
+        var commentToDelete = new Comment{PostId = postid, Author = author1, Text = "I can't see resemblance...", Observation = observation1, TimeStamp = DateTime.Now};
         using var context = new BisonDBContext(options);
         SetUp(context);
         await _commentRepository.AddComments(commentToDelete);
@@ -190,7 +190,7 @@ public class CommentRepositoryTest
     {
         //Arrange
         var NewAuthor = new Author{AuthorId = 3, Name = "Beauty Rose", Email = "email@hotmail.com"};
-        var commentToDelete = new Comment{PostId = 10, Author = NewAuthor, Text = "Please post something more relevant...", AuthorId = author2.AuthorId, Observation = observation1};
+        var commentToDelete = new Comment{PostId = 10, Author = NewAuthor, Text = "Please post something more relevant...", Observation = observation1, TimeStamp = DateTime.Now};
         using var context = new BisonDBContext(options);
         SetUp(context);
         await _commentRepository.AddComments(commentToDelete);

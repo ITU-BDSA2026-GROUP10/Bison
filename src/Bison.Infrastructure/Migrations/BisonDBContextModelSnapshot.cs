@@ -124,6 +124,7 @@ namespace Bison.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Text")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("TimeStamp")
@@ -312,7 +313,6 @@ namespace Bison.Infrastructure.Migrations
                     b.HasBaseType("Bison.Core.Models.Post");
 
                     b.Property<string>("License")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("TaxonId")

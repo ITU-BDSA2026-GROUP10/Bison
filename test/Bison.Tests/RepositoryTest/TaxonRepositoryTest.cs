@@ -55,6 +55,7 @@ public class TaxonRepositoryTests
 
         ROOTobservation = new Observation{
             Author = author, 
+            Text = "",
             Taxon = rootTaxon,
             TimeStamp = timestamp,
             PostId = 1
@@ -63,6 +64,7 @@ public class TaxonRepositoryTests
         CHILDobservation = new Observation
         {
             Author = author, 
+            Text = "",
             Taxon = firstChildTaxon,
             TimeStamp = timestamp,
             PostId = 3
@@ -71,6 +73,7 @@ public class TaxonRepositoryTests
         UNRELATEDobservation = new Observation
         {
             Author = author, 
+            Text = "",
             Taxon = unrelatedTaxon,
             TimeStamp = timestamp,
             PostId = 2
@@ -78,6 +81,7 @@ public class TaxonRepositoryTests
         
         unrelatedDTO = new ObservationDTO{
             AuthorName = UNRELATEDobservation.Author.Name,
+            Text = "",
             TimeStamp = UNRELATEDobservation.TimeStamp.ToString(),
             PostId = UNRELATEDobservation.PostId,
             Taxon = UNRELATEDobservation.Taxon.VernacularName
@@ -87,7 +91,7 @@ public class TaxonRepositoryTests
             AuthorName = ROOTobservation.Author.Name,
             TimeStamp = ROOTobservation.TimeStamp.ToString(),
             PostId = ROOTobservation.PostId,
-            Text = null,
+            Text = "",
             Taxon = ROOTobservation.Taxon.VernacularName
         };
 
@@ -95,7 +99,7 @@ public class TaxonRepositoryTests
             AuthorName = CHILDobservation.Author.Name,
             TimeStamp = CHILDobservation.TimeStamp.ToString(),
             PostId = CHILDobservation.PostId,
-            Text = null,
+            Text = "",
             Taxon = CHILDobservation.Taxon.VernacularName
         };
         
@@ -183,9 +187,9 @@ public class TaxonRepositoryTests
             SetUp(context);
 
             //In this test the taxons should not have vernacular names
-            rootTaxon.VernacularName = null;
-            firstChildTaxon.VernacularName = null;
-            unrelatedTaxon.VernacularName = null;
+            rootTaxon.VernacularName = "";
+            firstChildTaxon.VernacularName = "";
+            unrelatedTaxon.VernacularName = "";
             
             //Change the DTO taxons to match with dwc
             relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;
@@ -218,9 +222,9 @@ public class TaxonRepositoryTests
             SetUp(context);
 
             //In this test the taxons should not have vernacular names
-            rootTaxon.VernacularName = null;
-            firstChildTaxon.VernacularName = null;
-            unrelatedTaxon.VernacularName = null;
+            rootTaxon.VernacularName = "";
+            firstChildTaxon.VernacularName = "";
+            unrelatedTaxon.VernacularName = "";
             
             //Change the DTO taxons to match with dwc
             relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;
@@ -249,6 +253,7 @@ public class TaxonRepositoryTests
         var GrandChildobservation = new Observation
         {
             Author = author, 
+            Text = "",
             Taxon = GrandChildTaxon,
             TimeStamp = timestamp,
             PostId = 4
@@ -257,7 +262,7 @@ public class TaxonRepositoryTests
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
             PostId = GrandChildobservation.PostId,
-            Text = null,
+            Text = "",
             Taxon = GrandChildobservation.Taxon.VernacularName
         };
 
@@ -292,10 +297,11 @@ public class TaxonRepositoryTests
     public async Task FilterWorksWithGrandChildrenWithDWC(string taxonId, int expectedAmount, string firstDWC, string secondDWC, string thirdDWC)
     {
         //Arrange
-        var GrandChildTaxon = new Taxon{TaxonId = 13, dwc_TaxonID = "MST:GRANDCHILD TAXON DWC", VernacularName = null, Parent = firstChildTaxon};
+        var GrandChildTaxon = new Taxon{TaxonId = 13, dwc_TaxonID = "MST:GRANDCHILD TAXON DWC", VernacularName = "", Parent = firstChildTaxon};
         var GrandChildobservation = new Observation
         {
             Author = author, 
+            Text = "",
             Taxon = GrandChildTaxon,
             TimeStamp = timestamp,
             PostId = 4
@@ -304,7 +310,7 @@ public class TaxonRepositoryTests
             AuthorName = GrandChildobservation.Author.Name,
             TimeStamp = GrandChildobservation.TimeStamp.ToString(),
             PostId = GrandChildobservation.PostId,
-            Text = null,
+            Text = "",
             Taxon = GrandChildobservation.Taxon.dwc_TaxonID
         };
 
@@ -317,9 +323,9 @@ public class TaxonRepositoryTests
             context.SaveChanges();
 
             //In this test the taxons should not have vernacular names
-            rootTaxon.VernacularName = null;
-            firstChildTaxon.VernacularName = null;
-            unrelatedTaxon.VernacularName = null;
+            rootTaxon.VernacularName = "";
+            firstChildTaxon.VernacularName = "";
+            unrelatedTaxon.VernacularName = "";
             
             //Change the DTO taxons to match with dwc
             relatedRootDTO.Taxon = ROOTobservation.Taxon.dwc_TaxonID;

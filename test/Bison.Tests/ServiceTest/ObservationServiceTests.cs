@@ -141,8 +141,10 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
             var text = "Test observation";
 
             var observation = new Observation{
+                PostId = 1, 
                 Author = author, 
-                Text = text};
+                Text = text,
+                TimeStamp = DateTime.Now};
 
             //Act
             context.Observations.Add(observation);
@@ -183,8 +185,10 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
             var text = "Test observation";
 
             var observation = new Observation{
+                PostId = 1, 
                 Author = author, 
-                Text = text};
+                Text = text,
+                TimeStamp = DateTime.Now};
 
             //Act
             context.Observations.Add(observation);
@@ -226,8 +230,10 @@ public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory
             var text = "Test observation";
 
             var observation = new Observation{
+                PostId = 1, 
                 Author = author, 
-                Text = text};
+                Text = text,
+                TimeStamp = DateTime.Now};
 
             //Act
             context.Observations.Add(observation);

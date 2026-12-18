@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Bison.Infrastructure.Migrations
 {
     [DbContext(typeof(BisonDBContext))]
-    [Migration("20261204144514_deletable")]
-    partial class deletable
+    [Migration("20261218145424_RequiredMigration")]
+    partial class RequiredMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -127,6 +127,7 @@ namespace Bison.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Text")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("TimeStamp")
@@ -315,7 +316,6 @@ namespace Bison.Infrastructure.Migrations
                     b.HasBaseType("Bison.Core.Models.Post");
 
                     b.Property<string>("License")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("TaxonId")

@@ -15,6 +15,7 @@ public class SinglePostRepository : IPostRepository
     {
         ObservationDTO observation = new ObservationDTO
         {
+            PostId = 1,
             AuthorName = "Raamin",
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
@@ -32,6 +33,7 @@ public class SinglePostRepository : IPostRepository
     {
         ObservationDTO observation = new ObservationDTO
         {
+            PostId = 1,
             AuthorName = author,
             Text = "I saw a penguin",
             TimeStamp = "10/25/26 12:00:00",
@@ -65,10 +67,10 @@ public class SinglePostRepository : IPostRepository
     {
         throw new NotImplementedException();
     }
-    public Task<bool> DoesThisAuthorExist (Author author) { 
+    public Task<bool> DoesThisAuthorExist (string name) { 
         throw new NotImplementedException();
     }
-    public Task<int> GetAuthorIdFromAuthor (Author author) { 
+    public Task<int> GetAuthorIdFromAuthor (string name, string email) { 
         throw new NotImplementedException();
     }
     public Task <Author> GetAuthorFromDatabase(string name, string email) {
