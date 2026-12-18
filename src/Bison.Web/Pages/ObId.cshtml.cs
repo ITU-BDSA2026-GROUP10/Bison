@@ -36,7 +36,7 @@ public class ObIdModel : PageModel
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id, [FromQuery] int page)
     {  
-        if (comment != null) { return await OnGetAsync(id, page); }
+        if (comment != null) {
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -45,35 +45,25 @@ public class ObIdModel : PageModel
         
             var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
             if (auth.Name == "DeletedUser")
-            {            
-                //var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
-                await _commentService.AddCommentPost(auth, comment, id); 
-            if (User.Identity.IsAuthenticated)
             {
-        
-                //var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
-                if (auth.Name == "DeletedUser")
-                {
-                    return RedirectToPage("/ObId", new { id = id });
-                    //evt send back which page to redirect to
-                }
-                else
-                {
-                    return Forbid();
-                }
-            } else {
-                return Forbid();
+                return RedirectToPage("/ObId", new { id = id });
             }
-            }
+            await _commentService.AddCommentPost(auth, comment, id);
+            return RedirectToPage("/ObId", new { id = id });
+        }
+        else
+        {
+            return Forbid();
+        }
         } else
         {
-            return await OnGetAsync(id, page);
+            return await OnGetAsync(id, page); 
         }
     }
 
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromQuery] int page, [FromForm] string taxonId)
     {
-        if(proposal != null) { return await OnGetAsync(id, page); }
+        if(proposal != null) {
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -101,13 +91,13 @@ public class ObIdModel : PageModel
                 return Forbid();
             }
             } else {
-                /*CurrentPage = _postService.ValidPageNumber(page);
-                Observations = await _observationService.GetObservationFromID(id, page);
-                Taxons = await _taxonService.GetAllTaxons();
-                Comments = await _commentService.GetCommentsFromObID(id, page);
-                Proposals = await _proposalService.GetProposalsFromObID(id, page);*/
+                
                 return await OnGetAsync(id, page);
             }
+        } else
+        {
+            return await OnGetAsync(id, page);
+        }
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
