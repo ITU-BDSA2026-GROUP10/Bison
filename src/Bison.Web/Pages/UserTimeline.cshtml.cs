@@ -118,7 +118,7 @@ public class UserTimelineModel : PageModel
         var pageAuthor = await _postService.GetAuthor(authorName, mail);
 
         //this user is not allowed to be deleted and another than themselves
-        if (pageAuthor.Email != User.Identity.Name && UserTimelineModel.Identity.IsAuthenticated)
+        if (pageAuthor.Email != User.Identity.Name && User.Identity.IsAuthenticated)
         {
             //Do not return here becuase this page also gets used for seeing any authors posts
             return NotFound();
