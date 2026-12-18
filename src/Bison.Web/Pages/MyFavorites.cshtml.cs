@@ -26,9 +26,12 @@ public class MyFavoritesModel : PageModel
         _postService = postService;
     }
     
-    public async Task<ActionResult> OnGet([FromQuery] int page)
+    public async Task<ActionResult> OnGet([FromQuery] int page, [FromRoute] string author)
     {
-        
+        if (author != User.Identity.Name)
+        {
+            return NotFound();
+        }
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];

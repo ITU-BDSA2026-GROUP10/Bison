@@ -107,7 +107,7 @@ public class ForgetMeModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
-        if (author == User.Identity.Name)
+        if (author != User.Identity.Name)
         {
             return NotFound();
         }
