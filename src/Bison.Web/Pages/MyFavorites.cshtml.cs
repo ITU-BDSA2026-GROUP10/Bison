@@ -42,8 +42,6 @@ public class MyFavoritesModel : PageModel
         CurrentPage = _postService.ValidPageNumber(page);
         Observations = await _observationService.GetFavoritesFromAuthor(auth, CurrentPage);
         likedPosts = (List<int>) auth.FavoritePosts;
-        /*Task <List<ObservationViewModel>> obsTask = await _service.GetFavoritesFromAuthor(auth);
-        Observations =  obsTask;*/
         
         return Page();
     }
@@ -55,7 +53,6 @@ public class MyFavoritesModel : PageModel
         string name = parts[0];
         var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now due to uniqueness
         await _observationService.RemoveFavorites(auth, id);
-        //return RedirectToPage("Public");
         return RedirectToPage("MyFavorites");
     }
 }
