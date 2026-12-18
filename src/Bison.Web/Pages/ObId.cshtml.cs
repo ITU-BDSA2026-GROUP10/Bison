@@ -91,6 +91,10 @@ public class ObIdModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("ObId", new { id = id });
@@ -102,6 +106,10 @@ public class ObIdModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("ObId", new { id = id });
