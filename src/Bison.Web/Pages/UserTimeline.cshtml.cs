@@ -43,7 +43,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -54,7 +54,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -73,7 +73,7 @@ public class UserTimelineModel : PageModel
         
         if (User.Identity.IsAuthenticated && email == author)
         {   
-            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             if (auth.Name == "DeletedUser")
             {
@@ -120,7 +120,7 @@ public class UserTimelineModel : PageModel
 
         if (pageAuthor.Name == "DeletedUser")
         {
-            return NotFound();
+            //return NotFound();
         }
 
         CurrentPage = _postService.ValidPageNumber(page);
@@ -130,7 +130,7 @@ public class UserTimelineModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(email, email);
+            var auth = await _postService.GetAuthor(name, email);
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         Taxons = await _taxonService.GetAllTaxons();
