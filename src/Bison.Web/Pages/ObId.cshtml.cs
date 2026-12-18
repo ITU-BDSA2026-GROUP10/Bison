@@ -20,7 +20,8 @@ public class ObIdModel : PageModel
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
-    public List<int> likedPosts {get; set;} = new();
+    public List<int> likedPosts { get; set; } = new();
+    public bool isDeletedUser { get; set; }
 
     public int CurrentPage { get; set; }
 
@@ -83,6 +84,10 @@ public class ObIdModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("ObId", new { id = id });
@@ -94,6 +99,10 @@ public class ObIdModel : PageModel
         var parts = email.Split('@');
         string name = parts[0];
         var auth = await _postService.GetAuthor(name, email);
+        if (auth.Name == "DeletedUser")
+        {
+            return Forbid();
+        }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("ObId", new { id = id });
@@ -112,6 +121,13 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if(auth.Name == "DeletedUser")
+            {
+                isDeletedUser = true;
+            } else
+            {
+                isDeletedUser = false;
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         return Page();

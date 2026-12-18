@@ -104,6 +104,16 @@ public class UserTimelineModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        string mail = author;
+        var authorParts = mail.Split('@');
+        string authorName = authorParts[0];
+        var pageAuthor = await _postService.GetAuthor(authorName, mail);
+
+        if (pageAuthor.Name == "DeletedUser")
+        {
+            return NotFound();
+        }
+
         CurrentPage = _postService.ValidPageNumber(page);
         Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
         Observations = await obsTask;

@@ -38,7 +38,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
-            .Where(obs => obs.Taxon != null)
+            .Where(obs => obs.Taxon != null && obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp);
         
         var result = await query.ToListAsync();
