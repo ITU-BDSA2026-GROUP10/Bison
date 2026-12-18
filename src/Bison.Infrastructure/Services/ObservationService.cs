@@ -114,4 +114,9 @@ public class ObservationService : PostService, IObservationService
 
         return GetObservationViewModels(observationDTOs);
     }
+
+    public async Task DeleteObservationsByAuthor(string author, int page)
+    {
+        await observationRepository.DeleteObservationsByAuthor(author, page);
+    }
 }
