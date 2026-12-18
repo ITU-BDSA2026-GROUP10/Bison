@@ -24,6 +24,10 @@
         {
             isDeletedUser = fliterModel.isDeletedUser;
         }
+        else if (Model is ObIdModel obIdModel)
+        {
+            isDeletedUser = obIdModel.isDeletedUser;
+        }
     }
         @foreach (var obs in Model.Observations)
             {
