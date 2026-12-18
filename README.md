@@ -5,12 +5,15 @@ This is our Command Line version of Bison. Below there will be a guide on how to
 ## How to run the application
 Start by opening a terminal window and redirect your current working directory, to the one listed below.
 > cd src/Bison.CSVDBService
+
 Then run the following command in your terminal:
 > dotnet run
+
 This ensures that the minimal Web API is hosted, to be able to run other command line commands.
 
 Open up a new terminal window and redirect your current working directory, to the one listed below.
 > cd src/Bison.CLI
+
 To read all observations stored in the CSV database, run:
 > dotnet run -- read
 
