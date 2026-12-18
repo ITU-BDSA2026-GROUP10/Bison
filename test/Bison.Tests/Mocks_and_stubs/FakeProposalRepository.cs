@@ -74,5 +74,13 @@ public class FakeProposalRepository : IProposalRepository
         }
         return result;
     }
-    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult){ throw new NotImplementedException(); }
+    public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
+    { 
+        throw new NotImplementedException(); 
+    }
+
+    public Task DeleteProposalsByAuthor(string author, int page)
+    {
+        throw new NotImplementedException(); 
+    }
 }

@@ -94,6 +94,9 @@ namespace Bison.Infrastructure.Migrations
                     b.Property<string>("FavoritePosts")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -116,6 +119,9 @@ namespace Bison.Infrastructure.Migrations
                         .IsRequired()
                         .HasMaxLength(13)
                         .HasColumnType("TEXT");
+
+                    b.Property<bool?>("IsDeleted")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Text")
                         .HasColumnType("TEXT");

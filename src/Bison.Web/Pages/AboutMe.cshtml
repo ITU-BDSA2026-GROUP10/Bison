@@ -13,7 +13,7 @@
     string @name = parts[0];
 }
 
-@if (SignInManager.IsSignedIn(User) && routeName.ToString() == @name)
+@if (SignInManager.IsSignedIn(User) && routeName.ToString() == User.Identity.Name)
 {
     <div>
         <h2> About Me </h2>
@@ -31,35 +31,44 @@
         {
             <ul id="messagelist" class="observations">
                 <partial name="_posts.cshtml">
-            </ul>
+                </ul>
     
-        }
+            }
         else
-        {
-            <em>There are no observations so far.</em>
-        }
-    </div>
-    <div>
-        <hr>
-        <h3> My Comments </h3>
-        <ul id="commentlist" class="observations">
-            <partial name="_comment.cshtml"></partial>
-        </ul>
+            {
+                <em>There are no observations so far.</em>
+            }
+        </div>
+        <div>
+            <hr>
+            <h3> My Comments </h3>
+            <ul id="commentlist" class="observations">
+                <partial name="_comment.cshtml"></partial>
+                </ul>
 
-    </div>
-    <div>
-        <hr>
-        <h3> My Proposals </h3>
-        <ul id="proposallist" class="observations">
-            <partial name="_proposal.cshtml"></partial>
-        </ul>
-    </div>
-    <div>@{
-        ViewData["ObservationCount"] = Model.Observations.Count;
-    }
-    <partial name="_PaginationPartial" model="Model.CurrentPage" />
-    </div>
-} else
+            </div>
+            <div>
+                <hr>
+                <h3> My Proposals </h3>
+                <ul id="proposallist" class="observations">
+                    <partial name="_proposal.cshtml"></partial>
+                    </ul>
+                </div>
+                <div>
+                    <form asp-page="AboutMe" method="post" asp-page-handler="Forget">
+                        <button style="background-color:red;">Forget me!</button>
+                        </form>
+                    </div>
+                <p>
+                    
+                </p> 
+                <hr />
+                <div>@{
+                    ViewData["ObservationCount"] = Model.Observations.Count;
+                }
+                <partial name="_PaginationPartial" model="Model.CurrentPage" />
+            </div>
+        } else
 {
     Forbid();
 }
