@@ -8,7 +8,6 @@ namespace Bison.Infrastructure.Repositories;
 public interface ITaxonRepository
 {
     public Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId);
-    public Taxon ReadTaxonWithID(int id);
     public Task<List<TaxonDTO>> GetAllTaxons ();
     public Taxon ReadTaxFromVernacularName(string VernacularName);
     public Taxon ReadTaxFromDWCName(string TaxonDWC);
@@ -39,14 +38,12 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
         var query = _context.Observations
             .Include(obs => obs.Author)
             .Include(obs => obs.Taxon)
-            .Where(obs => obs.Taxon != null && obs.IsDeleted == false /*&& (obs.Taxon.dwc_TaxonID == TaxonId || obs.Taxon.VernacularName == TaxonId)*/)
+            .Where(obs => obs.Taxon != null && obs.IsDeleted == false)
             .OrderByDescending(observation => observation.TimeStamp);
-            //.Skip((page-1) * numberOfObs).Take(numberOfObs);
         
         var result = await query.ToListAsync();
 
-        //var taxons = await GetAllTaxonsAGAIN(); //IK SLET - FÅR FILTER TIL AT VIRKE
-        await GetAllTaxonsForFilter(); //IK SLET - FÅR FILTER TIL AT VIRKE
+        await GetAllTaxonsForFilter(); 
         var filt = FilterWrapped.__default.filterObservations(tax, result.ToArray());
 
         List<Observation> paginatedObservations = new List<Observation>();
@@ -59,18 +56,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
 
         Console.WriteLine(filt.Count());
         Console.WriteLine("paginated list count: " + paginatedObservations.Count());
-        return GetObservationDTOs(paginatedObservations/*filt.ToList<Observation>()*/);
-    }
-
-    public Taxon ReadTaxonWithID(int id)
-    {
-        var taxonQuery = _context.Taxons
-           .Where(taxon => taxon.TaxonId == id);
-
-        var result = taxonQuery.ToList();
-        var tax = result.FirstOrDefault();
-        
-        return tax;
+        return GetObservationDTOs(paginatedObservations);
     }
     
     public async Task<List<TaxonDTO>> GetAllTaxons ()
@@ -124,7 +110,6 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     }
 
     public async Task<int> AddTaxonToObservation(Observation observation, Taxon taxon) {
-        //var ob = ReadObservationWithID(id);
         observation.Taxon = taxon;
         await _context.SaveChangesAsync();
         return observation.PostId;

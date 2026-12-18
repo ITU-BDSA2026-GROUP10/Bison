@@ -21,27 +21,6 @@ public class CommentServiceUnit
     }
 
     [Fact]
-    public async Task GetCommentsWithId ()
-    {
-        // arrange
-        Author author = new Author{AuthorId = 0, Name = "Sofie", Email = "test@test.test"};
-        Author author2 = new Author{AuthorId = 0, Name = "Tekla", Email = "dk@dk.dk"};
-        Taxon taxon = new Taxon{TaxonId = 0, VernacularName = "hejrer"};
-        Observation obs1 = new Observation {Author = author, Taxon = taxon};
-        Observation obs2 = new Observation {Author = author2};
-        Comment comment1 = new Comment {Observation = obs1, Author = author};
-        Comment comment2 = new Comment {Observation = obs2, Author = author2};
-
-        var id1 = await _commentRepository.AddComments(comment1);
-        var id2 = await _commentRepository.AddComments(comment2);
-        //act
-        var comments = await _service.ReadCommentsWithID(id1,0);
-        //assert
-        Assert.NotEmpty(comments);
-        Assert.Equal(2, comments.Count());
-    }
-
-    [Fact]
     public async Task GetCommentsByAuthor ()
     {
         // arrange

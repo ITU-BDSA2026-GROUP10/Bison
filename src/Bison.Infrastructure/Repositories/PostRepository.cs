@@ -12,10 +12,6 @@ public interface IPostRepository
 
     public Task<Author> GetAuthorFromDatabase(string name, string email);
     public Task<Boolean> DoesThisAuthorExist(Author author);
-    public Task<int> GetAuthorIdFromAuthor(Author author);
-    public int GetMaxAuthorId();
-
-    public Task<int> AddAuthor(Author author, int authorId);
 
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult);
     public Task DeleteAuthor(Author author);
@@ -75,38 +71,6 @@ public class PostRepositoryClass : IPostRepository
         } else {
             return true;
         }
-    }
-
-    public async Task<int> GetAuthorIdFromAuthor(Author author)
-    {
-        var authorExists = await DoesThisAuthorExist(author);
-        if (authorExists)
-        {
-            var query = _context.Authors
-            .Where(auth => auth.AuthorId == author.AuthorId);
-            
-            var result = await query.ToListAsync();
-            var auth = result.FirstOrDefault();
-            return author.AuthorId;
-        } else
-        {
-            return GetMaxAuthorId() + 1;
-        }
-    }
-
-    public int GetMaxAuthorId()
-    {
-        int max = _context.Observations.Max(row => row.AuthorId);
-        
-        return max;
-    }
-
-    public async Task<int> AddAuthor(Author author, int authorId)
-    {
-        if (author.AuthorId == 0 && authorId != 0){author.AuthorId = authorId;}
-        _context.Authors.Add(author);
-        await _context.SaveChangesAsync();
-        return author.AuthorId;
     }
 
     public List<ObservationDTO> GetObservationDTOs(List<Observation> queryResult)

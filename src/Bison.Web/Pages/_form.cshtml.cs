@@ -22,6 +22,6 @@ public class FormModel : PageModel
     {
         [Display (Name = "Description")]
         public string Text { get; set; } = "";
-        public IFormFile? Photo { get; set; } // optional
+        public IFormFile? Photo { get; set; } 
     }
 }

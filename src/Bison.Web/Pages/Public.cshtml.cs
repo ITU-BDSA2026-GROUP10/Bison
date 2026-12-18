@@ -17,8 +17,6 @@ public class PublicModel : PageModel
     public List<ObservationViewModel> Observations { get; set; }
     public List<TaxonDTO> Taxons { get; set; }
     public bool isDeletedUser{ get; set; }
-    
-    //public List<CommentViewModel> Comments { get; set; }
 
     public int CurrentPage { get; set; }
     public string Text {get; set;}
@@ -53,7 +51,6 @@ public class PublicModel : PageModel
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("Public");
-        //return Page();
     }
 
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
@@ -61,7 +58,7 @@ public class PublicModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(name, email);
         if (auth.Name == "DeletedUser")
         {
             return Forbid();

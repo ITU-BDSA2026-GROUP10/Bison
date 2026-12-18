@@ -84,7 +84,7 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
         
         foreach (var comment in comments)
         {
-            var commentid = comment.PostId; //Give a CommentDTO a postid or let it get it from postDTOs so we dont need to use getcomments but can use readcommentsbyauthor instead
+            var commentid = comment.PostId; 
             var com = await _context.Posts.FindAsync(commentid);
             if (com is null) {
                 throw new Exception("Unable to find the comment");

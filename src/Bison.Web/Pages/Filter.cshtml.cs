@@ -55,8 +55,7 @@ public class FilterModel : PageModel
     {
         CurrentPage = _postService.ValidPageNumber(page);
         Observations = await _service.GetObservationsFromTaxonID(taxonid, page);
-        /*Observations = await _service.GetObservationsFromTaxonId();
-        Observations = await _service.GetObservationFromID(id, page);*/
+        
         if(User.Identity.IsAuthenticated) {
             string email = User.Identity.Name;
             var parts = email.Split('@');

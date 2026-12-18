@@ -16,7 +16,6 @@ public class UserTimelineModel : PageModel
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
     private readonly ITaxonService _taxonService;
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
     public int CurrentPage { get; set; }
@@ -27,9 +26,6 @@ public class UserTimelineModel : PageModel
     public string? License {get; set;}
     public List<int> likedPosts {get; set;} = new();
     public List<TaxonDTO> Taxons {get; set;}
-
-    //[BindProperty]
-    //public InputModel Input {get; set;}
 
     public UserTimelineModel(IPostService postService, IObservationService observationService, ITaxonService taxonService)
     {
@@ -108,7 +104,6 @@ public class UserTimelineModel : PageModel
             }
             Console.WriteLine(author + " har lavet denne observation " + Text);
             return RedirectToPage("/UserTimeline", new { authorId = auth.AuthorId });
-            //evt send back which page to redirect to
         } else
         {
             return Forbid();
@@ -123,7 +118,7 @@ public class UserTimelineModel : PageModel
         var pageAuthor = await _postService.GetAuthor(authorName, mail);
 
         //this user is not allowed to be deleted and another than themselves
-        if (pageAuthor.Email != User.Identity.Name)
+        if (pageAuthor.Email != User.Identity.Name && UserTimelineModel.Identity.IsAuthenticated)
         {
             //Do not return here becuase this page also gets used for seeing any authors posts
             return NotFound();

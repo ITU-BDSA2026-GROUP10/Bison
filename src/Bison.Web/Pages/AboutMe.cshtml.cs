@@ -18,7 +18,6 @@ public class AboutMeModel : PageModel
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
 
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
