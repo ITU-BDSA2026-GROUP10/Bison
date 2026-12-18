@@ -50,10 +50,7 @@ public class Tests : PageTest
 
         // Expects the URL to contain Login.
         await Expect(Page).ToHaveURLAsync(new Regex(".*Login"));
-        
-        //Check for accessibility violations using axe
-        //var results = await Page.RunAxe(); 
-        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
+    
     }
 
     [Test]
@@ -72,10 +69,6 @@ public class Tests : PageTest
 
         // Expects the URL to contain Login
         await Expect(Page).ToHaveURLAsync(new Regex(".*Register"));
-
-        //Check for accessibility violations using axe
-       //var results = await Page.RunAxe(); 
-        //Assert.That(results.Violations.Select(v => v.Id), Is.Empty);
     }
 
     [Test]
