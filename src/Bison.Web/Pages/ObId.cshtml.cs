@@ -73,27 +73,15 @@ public class ObIdModel : PageModel
             var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
             if (auth.Name == "DeletedUser")
             {
-                string email = User.Identity.Name;
-                var parts = email.Split('@');
-                string name = parts[0];
-            
-                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
-                if (auth.Name == "DeletedUser")
-                {
-                    return RedirectToPage("/ObId", new { id = id });
-                    //evt send back which page to redirect to
-                }
-                await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
                 return RedirectToPage("/ObId", new { id = id });
             }
-            else
-            {
-                return Forbid();
-            }
-            } else {
-                
-                return await OnGetAsync(id, page);
-            }
+            await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
+            return RedirectToPage("/ObId", new { id = id });
+        }
+        else
+        {
+            return Forbid();
+        }
         } else
         {
             return await OnGetAsync(id, page);
