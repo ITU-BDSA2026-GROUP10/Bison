@@ -35,8 +35,6 @@ public class ObIdModel : PageModel
 
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
     {  
-        //save to database
-        //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -50,7 +48,6 @@ public class ObIdModel : PageModel
             }
             await _commentService.AddCommentPost(auth, comment, id);
             return RedirectToPage("/ObId", new { id = id });
-            //evt send back which page to redirect to
         }
         else
         {
@@ -60,9 +57,6 @@ public class ObIdModel : PageModel
 
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
-        //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
-        //save to database
-        //start by making a observation and then call repos method addPost()
         if (User.Identity.IsAuthenticated)
         {
             string email = User.Identity.Name;
@@ -76,7 +70,6 @@ public class ObIdModel : PageModel
             }
             await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
             return RedirectToPage("/ObId", new { id = id });
-            //evt send back which page to redirect to
         }
         else
         {
@@ -105,11 +98,6 @@ public class ObIdModel : PageModel
         likedPosts.Remove(id);
         return RedirectToPage("ObId", new { id = id });
     }
-    /*public async Task<ActionResult> OnGet([FromQuery] int id, [FromQuery] int page)
-    {
-        Observations = await _service.GetObservationFromID(id, page);
-        return Page();
-    } */
 
     public async Task<ActionResult> OnGetAsync ([FromQuery] int id, [FromQuery] int page)
     {
@@ -127,7 +115,6 @@ public class ObIdModel : PageModel
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         return Page();
-        //return RedirectToPage("/ObId", new { id = id });
     }
 
 }
