@@ -133,13 +133,13 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
-            /*if(auth.Name == "DeletedUser")
+            if(auth.Name == "DeletedUser")
             {
                 isDeletedUser = true;
             } else
             {
                 isDeletedUser = false;
-            }*/
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         return Page();
