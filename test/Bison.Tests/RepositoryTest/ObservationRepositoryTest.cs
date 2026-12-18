@@ -341,22 +341,42 @@ public class ObservationRepositoryTest
     }
 
     [Fact] 
-    public async Task DeleteObservations() {
+    public async Task DeleteObservationsMakeObservationNotAppearInReadObservationWithID() {
         //Arrange
         using var context = new BisonDBContext(options);
         SetUp(context);
         int postId = 33;
         context.Database.EnsureCreated();
-        var author = new Author{AuthorId = 99, Name = "Testing authwer", Email = "test@hotmail.dk", Posts = new List<Post>(), FavoritePosts = new List<int>()};
-        var observationToDelete = new Observation{PostId = postId, Author = author, Text = "birds are moving south", TimeStamp = DateTime.Now, License = "UNLICENSED"};
+        //var author = new Author{AuthorId = 99, Name = "Testing authwer", Email = "test@hotmail.dk", Posts = new List<Post>(), FavoritePosts = new List<int>()};
+        var observationToDelete = new Observation{PostId = postId, Author = author1, Text = "birds are moving south", TimeStamp = DateTime.Now, License = "UNLICENSED"};
             
 
         //Act
         await _observationRepository.AddPost(observationToDelete);
-        await _observationRepository.DeleteObservationsByAuthor(author.Name, 1);
+        await _observationRepository.DeleteObservationsByAuthor(author1.Name, 1);
         var observation = _observationRepository.ReadObservationWithID(postId);
         
-
+        //Assert
         Assert.Null(observation); 
+      }
+
+      [Fact] 
+    public async Task DeleteObservationsMakeObservationNotAppearInReadPostsByAuthor() {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        int postId = 34;
+        context.Database.EnsureCreated();
+        var newAuthor = new Author{AuthorId = 99, Name = "Testing authwer", Email = "test@hotmail.dk", Posts = new List<Post>(), FavoritePosts = new List<int>()};
+        var observationToDelete = new Observation{PostId = postId, Author = newAuthor, Text = "birds are moving south", TimeStamp = DateTime.Now, License = "UNLICENSED"};
+            
+
+        //Act
+        await _observationRepository.AddPost(observationToDelete);
+        await _observationRepository.DeleteObservationsByAuthor(newAuthor.Name, 1);
+        var observationDTO = await _observationRepository.ReadPostsByAuthor(newAuthor.Name, 1);
+        
+        //Assert
+        Assert.False(observationDTO.Any()); 
       }
 }
