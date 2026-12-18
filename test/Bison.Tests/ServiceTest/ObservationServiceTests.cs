@@ -1,0 +1,248 @@
+using Microsoft.AspNetCore.Mvc.Testing;
+using Bison.Infrastructure.Services;
+using Bison.Infrastructure.Repositories;
+using Bison.Core.Models;
+using Bison.Tests.MocksAndStubs;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Bison.Infrastructure.Context;
+
+namespace Bison.Tests.ServiceTest;
+public class ObservationServiceTests : IClassFixture<CustomWebApplicationFactory<Program>>
+{
+
+    private readonly CustomWebApplicationFactory<Program> _factory;
+    private readonly HttpClient _client;
+    IPostRepository postRepository;
+    IObservationRepository observationRepository;
+    IObservationService observationService;
+
+    public ObservationServiceTests(CustomWebApplicationFactory<Program> factory)
+    {
+        _factory = factory;
+        _client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            AllowAutoRedirect = false
+        });
+        postRepository = new SinglePostRepository();
+        observationRepository = new SingleObservationRepository();
+        observationService = new ObservationService(observationRepository, postRepository);
+    }
+    
+    [Fact] 
+    public async void GetObservationFromIDReturnsCorrectData()
+    {
+        //Act
+        var result = await observationService.GetObservationFromID(1, 1);
+        var observation = result[0];
+        //Assert
+        Assert.Single(result);
+        Assert.Equal("Test Name", observation.Author);
+        Assert.Equal("I saw a penguin", observation.Message);
+    }
+
+    [Fact]
+    public async Task EmptyObservationsReturnsEmptyList()
+    {
+        //Arrange 
+        IPostRepository repository = new EmptyPostRepository();
+        IObservationRepository observationRepository = new EmptyObservationRepository();
+        ObservationService observationService = new ObservationService(observationRepository, repository);
+
+        //Act
+        var result = await observationService.GetObservations(1);
+
+        //Assert
+        Assert.Empty(result);
+    }
+    
+    [Fact]
+    public async Task EmptyAuthorObservationsReturnsEmptyList()
+    {
+        //Arrange 
+        IPostRepository repository = new EmptyPostRepository();
+        IObservationRepository observationRepository = new EmptyObservationRepository();
+        ObservationService observationService = new ObservationService(observationRepository, repository);
+        string author = "Raamin";
+
+        //Act
+        var result = await observationService.GetObservationsFromAuthor(author, 1);
+
+
+        //Assert
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public async Task AuthorObservationsReturnsCorrectData()
+    {
+        //Arrange 
+        IPostRepository repository = new SinglePostRepository();
+        IObservationRepository observationRepository = new SingleObservationRepository();
+        PostService service = new PostService(repository);
+        ObservationService observationService = new ObservationService(observationRepository, repository);
+    
+        string author = "Raamin";
+
+        //Act
+        var result = await observationService.GetObservationsFromAuthor(author, 1);
+        var observation = result[0];
+
+        //Assert
+        Assert.NotEmpty(result);
+        Assert.Equal("Raamin", observation.Author);
+        Assert.Equal("I saw a penguin", observation.Message);
+        Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
+    }
+
+    [Fact]
+    public async Task GetObservationReturnsCorrectData()
+    {
+        //Arrange 
+        IPostRepository repository = new SinglePostRepository();
+        IObservationRepository observationRepository = new SingleObservationRepository();
+        PostService service = new PostService(repository);
+        ObservationService observationService = new ObservationService(observationRepository, repository);
+
+        //Act
+        var result = await observationService.GetObservations(1);
+        var observation = result[0];
+
+        //Assert
+        Assert.Single(result);
+        Assert.Equal("Raamin", observation.Author);
+        Assert.Equal("I saw a penguin", observation.Message);
+        Assert.Equal("10/25/26 12:00:00", observation.Timestamp);
+    }
+
+
+    /*For structure of the test see p. 909 in book*/
+    [Fact] 
+    public async void CanAddAndGetObservations()
+    {
+
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            context.SaveChanges();
+
+            var result = await service.GetObservations(1);
+            var firstObservation = result[0];
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal("Test author", firstObservation.Author);
+            Assert.Equal("Test observation", firstObservation.Message);
+        }
+    }
+
+    [Fact]
+    public async Task CanAddAndGetFavoritePosts()
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+
+            var result = await service.GetFavoritesFromAuthor(author, 0);
+            var firstObservation = result[0];
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.Equal("Test author", firstObservation.Author);
+            Assert.Equal("Test observation", firstObservation.Message);
+        }   
+    }
+
+    [Fact]
+    public async Task CanAddAndRemoveFavoritePosts()
+    {
+        //Arrange
+        var connection = new SqliteConnection("DataSource=:memory:");
+        connection.Open();
+
+        var options = new DbContextOptionsBuilder<BisonDBContext>()
+        .UseSqlite(connection)
+        .Options;
+
+        using (var context = new BisonDBContext(options))
+        {
+            context.Database.EnsureCreated();
+
+            postRepository = new PostRepositoryClass(context);
+            observationRepository = new ObservationRepositoryClass(context);            
+            var service = new ObservationService(observationRepository, postRepository);
+
+            var author = new Author{AuthorId = 100, Name = "Test author", Email = "Test@itu.dk"};
+            var text = "Test observation";
+
+            var observation = new Observation{
+                Author = author, 
+                Text = text};
+
+            //Act
+            context.Observations.Add(observation);
+            context.Posts.Add(observation);
+            service.AddObservationPost(author, text);
+            await service.AddFavorites(author, 1);
+            context.SaveChanges();
+            
+            await service.RemoveFavorites(author, 1);
+            context.SaveChanges();
+
+            var result = await service.GetFavoritesFromAuthor(author, 0);
+
+            //Assert
+            Assert.Empty(result);
+        }   
+    }
+}

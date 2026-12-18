@@ -7,9 +7,10 @@ on:
   push:
     branches:
       - main
+      - beforeDeployment
       - dafnyWorkflow
   pull_request:
-    branches: [ "main" ]
+    branches: [ "beforeDeployment" ]
 
 jobs:
   build_and_test:

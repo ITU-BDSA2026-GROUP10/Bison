@@ -1,14 +1,13 @@
-@page "/filter"
+@page "/filter/{taxonid}"
 @model Bison.Web.Pages.FilterModel
 @{
     ViewData["Title"] = "Bison";
     Layout = "Shared/_Layout";
-    var routeName = HttpContext.GetRouteValue("filter");
+    var routeName = HttpContext.GetRouteValue("taxonid");
 }
 
 <div>
-    <h2> Public Timeline </h2>
-
+    <h2> Observations of @routeName </h2>
     @if (Model.Observations.Any())
     {
         <ul id="messagelist" class="observations">
@@ -19,4 +18,8 @@
     {
         <em>There are no observations with that taxon id so far.</em>
     }
+    @{
+        ViewData["ObservationCount"] = Model.Observations.Count;
+    }
+    <partial name="_PaginationPartial" model="Model.CurrentPage" />
 </div>

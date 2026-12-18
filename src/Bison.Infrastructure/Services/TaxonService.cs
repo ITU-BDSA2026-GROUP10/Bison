@@ -1,106 +1,56 @@
 
-
-using System.ComponentModel.DataAnnotations;
 using Bison.Infrastructure.Repositories; 
+using Bison.Infrastructure.ViewModel;
 using Bison.Core.Models;
 using Bison.Core.DTOs;
-
-//using Filter;
 
 namespace Bison.Infrastructure.Services;
 
 public interface ITaxonService
 {
     public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
-    public void filteredObservations(List<Observation> observations);
     public Task<List<TaxonDTO>> GetAllTaxons ();
+    public Task AddTaxonToObservation(int id, string taxon);
 }
 
-public class TaxonService : ITaxonService
+public class TaxonService : PostService, ITaxonService
 {
+    private ITaxonRepository taxonRepository;
     private IPostRepository postRepository;
+    private IObservationRepository observationRepository;
 
-    public TaxonService(IPostRepository postRepository)
+    public TaxonService(ITaxonRepository taxonRepository, IPostRepository postRepository, IObservationRepository observationRepository) : base(postRepository)
     {
+        this.taxonRepository = taxonRepository;
         this.postRepository = postRepository;
+        this.observationRepository = observationRepository;
     }
-
-    public List<ObservationDTO> Filter(string id, List<ObservationDTO> observations){
-        List <ObservationDTO> filteredObservations = new List<ObservationDTO>();
-        foreach(var ob in observations){
-            if(ob.Taxon != null)
-            {
-                if(ob.Taxon.dwc_TaxonID.Equals(id)) {
-                    filteredObservations.Add(ob);
-                } else {
-                    if(ob.Taxon.Children != null)
-                    {
-                        foreach (var child in ob.Taxon.Children){
-                            if(child.dwc_TaxonID.Equals(id)){
-                                filteredObservations.Add(ob);
-                            }
-                        }
-                    }
-                    
-                }
-            }
-            
-        }
-        return filteredObservations;
-    }
-
 
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
         page = ValidPageNumber(page);
 
-        var observationDTOs = await postRepository.ReadPosts();
+        var observationDTOs = await observationRepository.ReadPosts();
 
-        List<ObservationDTO> filteredObservations = Filter(id, observationDTOs);
-        List<ObservationViewModel> observations = new List<ObservationViewModel>();
-        //var observationDTOs = await postRepository.ReadObservationsWithTaxonId(id, page);
-        foreach (var DTO in filteredObservations)
-        {
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostID, typeof(Observation), DTO.License, null));
+        List<ObservationDTO> filteredObservations = await taxonRepository.FilterByTaxon(page, id);
+
+        return GetObservationViewModels(filteredObservations); 
+    }
+    
+    public async Task AddTaxonToObservation(int id, string taxon) {
+        Taxon tax;
+        if(taxon.Contains(':')) {
+            tax = taxonRepository.ReadTaxFromDWCName(taxon);
+        } else {
+            tax = taxonRepository.ReadTaxFromVernacularName(taxon);
         }
-        
-        return observations; 
+        var ob = observationRepository.ReadObservationWithID(id);
+        await taxonRepository.AddTaxonToObservation(ob, tax);
     }
-
-    public static int ValidPageNumber(int page) {
-        if (page <= 0)
-        {
-            page = 1;
-        }
-
-        return page;
-    }
-    public void filteredObservations(List<Observation> observations)
-    {
-        //Filter.__default.FilterWrapped(observations);
-
-    }
-
-    /*public List<Observation> GetObservationsFromTaxonIdRECURSION(Taxon taxon, List<Observation> observations)
-    {
-        if(observations.Count() == 0)
-        {
-            return new List<Observation>();
-        } else
-        {
-            GetObservationsFromTaxonIdRECURSION1(taxon, )
-            return null;
-        }
-    }
-
-    public Observation GetObservationsFromTaxonIdRECURSION1(Taxon taxon, List<Observation> observations)
-    {
-        return null;
-    }*/
 
     public async Task<List<TaxonDTO>> GetAllTaxons ()
     {
-        List<TaxonDTO> taxonDTOs = await postRepository.GetAllTaxons();
+        List<TaxonDTO> taxonDTOs = await taxonRepository.GetAllTaxons();
         
         return taxonDTOs; 
     }

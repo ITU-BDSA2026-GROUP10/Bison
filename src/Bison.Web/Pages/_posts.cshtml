@@ -1,4 +1,10 @@
 @using Bison.Core.Models
+@using Bison.Web.Pages
+@using Microsoft.AspNetCore.Http;
+@using Microsoft.AspNetCore.Http.Extensions;
+@using Microsoft.AspNetCore.Razor.Language.Intermediate
+@using Microsoft.CodeAnalysis.CSharp.Syntax
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -6,43 +12,56 @@
         <title>Post Page</title>
     </head>
     <body>
+    @{
+        var likedPosts = Model.likedPosts;
+        bool isDeletedUser = false;
+
+        if (Model is PublicModel publicModel)
+        {
+            isDeletedUser = publicModel.isDeletedUser;
+        }
+        else if (Model is FilterModel fliterModel)
+        {
+            isDeletedUser = fliterModel.isDeletedUser;
+        }
+        else if (Model is ObIdModel obIdModel)
+        {
+            isDeletedUser = obIdModel.isDeletedUser;
+        }
+    }
         @foreach (var obs in Model.Observations)
             {
+                
                 <li>
                     <div>
                     <p>
                         <strong>
                             <a href="/obs/@obs.Author">@obs.Author</a>
                         </strong>
-                        @if (obs.type == typeof(Proposal)){
-                            <p>I think this is a @obs.taxon</p>
-                        }
                         @obs.Message
                         <small>&mdash; @obs.Timestamp</small>
-                        @if (obs.type == typeof(Observation))
+                        
+                        <img src="/uploads/@{@obs.PostId}.png" onerror="this.onerror=null; this.remove();" alt="picture" style="float:right;max-height:50px; max-width:330px; height: auto; width: auto; padding: 0 10px 0 0;"/>
+                        @{
+                            var liked = likedPosts != null && likedPosts.Contains(obs.PostId);
+                        }
+                        @if (User.Identity?.IsAuthenticated == true && !isDeletedUser)
                         {
-                            <img src="/uploads/@{@obs.PostId}.png" onerror="this.onerror=null; this.remove();" alt="picture" style="float:right;max-height:50px; max-width:330px; height: auto; width: auto; padding: 0 10px 0 0;"/>
-                            @if (User.Identity?.IsAuthenticated == true)
-                            {
-                                <form asp-page="Public" method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
-                                    <!--<button style="background:#e29494;padding:1%;color:#7e2c2c;" >Save</button>--> <!--this is an example of how we can change the look of the button-->
-                                    <button>Save</button>
+                            if(!liked) {
+                                <form method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 
+                                    <button class="save" type="toggle">Save</button>
                                 </form>
-                            }
-                            @if(obs.License != "" && obs.License !="---" && obs.License != null)
-                            {
-                                <small>License: @obs.License</small>
-                            }
-                            <div><a href="/ob?id=@obs.PostId">See comments and proposals</a></div>
-                        }
-                        @if (obs.type == typeof(Comment))
+                            } else {
+                                <form method="post" asp-page-handler="Dislike" asp-route-id="@obs.PostId"> 
+                                    <button class="save">Unsave</button>
+                                 </form> 
+                            }  
+                        } 
+                        @if(obs.License != "" && obs.License !="---" && obs.License != null)
                         {
-                            <small>&mdash; Comment</small>
-                        } else if (obs.type == typeof(Proposal))
-                        {
-                             <small>&mdash; Proposal</small>
-                             <small>(@obs.taxon)</small>
+                            <small>License: @obs.License</small>
                         }
+                        <div><a href="/ob?id=@obs.PostId">See comments and proposals</a></div>
                     </p>
                     </div>
                 </li>
