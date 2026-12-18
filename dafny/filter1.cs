@@ -5,7 +5,7 @@
 // Optionally, you may want to include compiler switches like
 //     /debug /nowarn:162,164,168,183,219,436,1717,1718
 
-using System;
+using System;// her er en kommentar
 using System.Numerics;
 using System.Collections;
 using Bison.Core.Models;
