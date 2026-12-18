@@ -43,7 +43,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -54,7 +54,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -73,7 +73,7 @@ public class UserTimelineModel : PageModel
         
         if (User.Identity.IsAuthenticated && email == author)
         {   
-            var auth = await _postService.GetAuthor(author, email); //supposed to be name and then email
+            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email
             //_service.AddObservationPost(auth, observation);
             if (auth.Name == "DeletedUser")
             {
@@ -109,15 +109,24 @@ public class UserTimelineModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
-        string mail = author;
+        string mail = User.Identity.Name;
         var authorParts = mail.Split('@');
         string authorName = authorParts[0];
-        var pageAuthor = await _postService.GetAuthor(author, mail);
+        var pageAuthor = await _postService.GetAuthor(authorName, mail);
 
+        //this user is not allowed to be deleted and another than themselves
+        if (pageAuthor.Email != User.Identity.Name)
+        {
+            //Do not return here becuase this page also gets used for seeing any authors posts
+            return NotFound();
+        }
         if (pageAuthor.Name == "DeletedUser")
         {
             return NotFound();
         }
+        
+        string email1 = author;
+        var pageAuthor1 = await _postService.GetAuthor(author, email1);        
 
         CurrentPage = _postService.ValidPageNumber(page);
         Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
@@ -126,7 +135,7 @@ public class UserTimelineModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(email, email);
+            var auth = await _postService.GetAuthor(name, email);
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         Taxons = await _taxonService.GetAllTaxons();

@@ -40,7 +40,7 @@ public class AboutMeModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("AboutMe");
@@ -51,7 +51,7 @@ public class AboutMeModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("AboutMe");
@@ -102,7 +102,7 @@ public class AboutMeModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(author, email);
+            var auth = await _postService.GetAuthor(name, email);
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         //likedPosts = (List<int>) auth.FavoritePosts;

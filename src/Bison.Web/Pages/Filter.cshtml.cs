@@ -26,7 +26,7 @@ public class FilterModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         if (auth.Name == "DeletedUser")
         {
             return Forbid();
@@ -41,7 +41,7 @@ public class FilterModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(email, email);
+        var auth = await _postService.GetAuthor(name, email);
         if (auth.Name == "DeletedUser")
         {
             return Forbid();
@@ -61,7 +61,7 @@ public class FilterModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(email, email);
+            var auth = await _postService.GetAuthor(name, email);
             if (auth.Name == "DeletedUser")
             {
                 isDeletedUser = true;
