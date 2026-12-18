@@ -61,7 +61,7 @@ public class PublicModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now?
+        var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now?
         if (auth.Name == "DeletedUser")
         {
             return Forbid();
@@ -79,7 +79,7 @@ public class PublicModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(name, email);
+            var auth = await _postService.GetAuthor(email, email);
             if(auth.Name == "DeletedUser")
             {
                 isDeletedUser = true;

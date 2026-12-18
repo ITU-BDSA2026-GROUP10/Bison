@@ -43,7 +43,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
+        var auth = await _postService.GetAuthor(email, email);
         await _observationService.AddFavorites(auth, id);
         likedPosts.Add(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -54,7 +54,7 @@ public class UserTimelineModel : PageModel
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email);
+        var auth = await _postService.GetAuthor(email, email);
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
@@ -112,7 +112,7 @@ public class UserTimelineModel : PageModel
         string mail = author;
         var authorParts = mail.Split('@');
         string authorName = authorParts[0];
-        var pageAuthor = await _postService.GetAuthor(authorName, mail);
+        var pageAuthor = await _postService.GetAuthor(author, mail);
 
         if (pageAuthor.Name == "DeletedUser")
         {
@@ -126,7 +126,7 @@ public class UserTimelineModel : PageModel
             string email = User.Identity.Name;
             var parts = email.Split('@');
             string name = parts[0];
-            var auth = await _postService.GetAuthor(name, email);
+            var auth = await _postService.GetAuthor(email, email);
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         Taxons = await _taxonService.GetAllTaxons();
