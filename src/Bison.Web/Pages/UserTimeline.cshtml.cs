@@ -109,6 +109,10 @@ public class UserTimelineModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        if (author == User.Identity.Name)
+        {
+            return NotFound();
+        }
         string mail = author;
         var authorParts = mail.Split('@');
         string authorName = authorParts[0];

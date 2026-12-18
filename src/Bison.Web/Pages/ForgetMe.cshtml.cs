@@ -107,6 +107,10 @@ public class ForgetMeModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        if (author == User.Identity.Name)
+        {
+            return NotFound();
+        }
         CurrentPage = _postService.ValidPageNumber(page);
         Task<List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author, page);
         Task<List<ObservationViewModel>> commentTask = _commentService.GetCommentsFromAuthor(author, page);

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Identity;
 using Bison.Core.Models;
 using System.ComponentModel.Design;
 using Bison.Infrastructure.Servies;
+using System.Reflection.Metadata;
 
 namespace Bison.Web.Pages;
 
@@ -77,6 +78,10 @@ public class AboutMeModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        if (author == User.Identity.Name)
+        {
+            return NotFound();
+        }
         string mail = author;
         var authorParts = mail.Split('@');
         string authorName = authorParts[0];
