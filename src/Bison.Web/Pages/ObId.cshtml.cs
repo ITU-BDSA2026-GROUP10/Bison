@@ -20,7 +20,8 @@ public class ObIdModel : PageModel
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
     public List<TaxonDTO> Taxons {get; set;}
-    public List<int> likedPosts {get; set;} = new();
+    public List<int> likedPosts { get; set; } = new();
+    public bool isDeletedUser { get; set; }
 
     public int CurrentPage { get; set; }
 
@@ -38,25 +39,37 @@ public class ObIdModel : PageModel
         if (comment != null) {
             //save to database
             //start by making a observation and then call repos method addPost()
+            /*f (User.Identity.IsAuthenticated)
+            {
+                string mail = User.Identity.Name;
+                var parts = mail.Split('@');
+                string name = parts[0];
+            
+                var auth = await _postService.GetAuthor(mail, mail); //supposed to be name and then email, but both are email right now?
+                await _commentService.AddCommentPost(auth, comment, id);  */
             if (User.Identity.IsAuthenticated)
             {
                 string email = User.Identity.Name;
-                var parts = email.Split('@');
-                string name = parts[0];
-            
-                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now?
-                await _commentService.AddCommentPost(auth, comment, id);
-                return RedirectToPage("/ObId", new { id = id });
-                //evt send back which page to redirect to
-            }
-            else
-            {
+                var parts2 = email.Split('@');
+                string name2 = parts2[0];
+        
+                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+                if (auth.Name == "DeletedUser")
+                {
+                    return RedirectToPage("/ObId", new { id = id });
+                    //evt send back which page to redirect to
+                }
+                else
+                {
+                    return Forbid();
+                }
+            } else {
                 return Forbid();
             }
-        } else {
+        } else
+        {
             return await OnGetAsync(id, page);
         }
-        
     }
 
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromQuery] int page, [FromForm] string taxonId)
@@ -64,31 +77,34 @@ public class ObIdModel : PageModel
         //proposal = "I suggest this bird is actually: "; //Just for now until you can post text with your proposal
         //save to database
         //start by making a observation and then call repos method addPost()
-        if(proposal != null) {
+        if(proposal != null) { 
             if (User.Identity.IsAuthenticated)
             {
                 string email = User.Identity.Name;
                 var parts = email.Split('@');
                 string name = parts[0];
             
-                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now?
+                var auth = await _postService.GetAuthor(email, email); //supposed to be name and then email, but both are email right now
+                if (auth.Name == "DeletedUser")
+                {
+                    return RedirectToPage("/ObId", new { id = id });
+                    //evt send back which page to redirect to
+                }
                 await _proposalService.AddProposalPost(auth, proposal, id, taxonId);
                 return RedirectToPage("/ObId", new { id = id });
-                //evt send back which page to redirect to
             }
             else
             {
                 return Forbid();
             }
-        } else {
-            /*CurrentPage = _postService.ValidPageNumber(page);
-            Observations = await _observationService.GetObservationFromID(id, page);
-            Taxons = await _taxonService.GetAllTaxons();
-            Comments = await _commentService.GetCommentsFromObID(id, page);
-            Proposals = await _proposalService.GetProposalsFromObID(id, page);*/
-            return await OnGetAsync(id, page);
-        }
-        
+            } else {
+                /*CurrentPage = _postService.ValidPageNumber(page);
+                Observations = await _observationService.GetObservationFromID(id, page);
+                Taxons = await _taxonService.GetAllTaxons();
+                Comments = await _commentService.GetCommentsFromObID(id, page);
+                Proposals = await _proposalService.GetProposalsFromObID(id, page);*/
+                return await OnGetAsync(id, page);
+            }
     }
 
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
@@ -98,6 +114,10 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if (auth.Name == "DeletedUser")
+            {
+                return Forbid();
+            }
             await _observationService.AddFavorites(auth, id);
             likedPosts.Add(id);
         }
@@ -111,16 +131,15 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if (auth.Name == "DeletedUser")
+            {
+                return Forbid();
+            }
             await _observationService.RemoveFavorites(auth, id);
             likedPosts.Remove(id);
         }
         return RedirectToPage("ObId", new { id = id });
     }
-    /*public async Task<ActionResult> OnGet([FromQuery] int id, [FromQuery] int page)
-    {
-        Observations = await _service.GetObservationFromID(id, page);
-        return Page();
-    } */
 
     public async Task<ActionResult> OnGetAsync ([FromQuery] int id, [FromQuery] int page)
     {
@@ -135,10 +154,15 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
             var auth = await _postService.GetAuthor(name, email);
+            if(auth.Name == "DeletedUser")
+            {
+                isDeletedUser = true;
+            } else
+            {
+                isDeletedUser = false;
+            }
             likedPosts = (List<int>) auth.FavoritePosts;
         }
         return Page();
-        //return RedirectToPage("/ObId", new { id = id });
     }
-
 }

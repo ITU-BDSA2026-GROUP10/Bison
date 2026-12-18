@@ -17,7 +17,6 @@ public class AboutMeModel : PageModel
     private readonly ICommentService _commentService;
     private readonly IProposalService _proposalService;
 
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
     public List<ObservationViewModel> Comments { get; set; }
     public List<ObservationViewModel> Proposals { get; set; }
@@ -77,6 +76,15 @@ public class AboutMeModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        string mail = author;
+        var authorParts = mail.Split('@');
+        string authorName = authorParts[0];
+        var pageAuthor = await _postService.GetAuthor(authorName, mail);
+
+        if (pageAuthor.Name == "DeletedUser")
+        {
+            return NotFound();
+        }
         CurrentPage = _postService.ValidPageNumber(page);
         Task<List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author, page);
         Task<List<ObservationViewModel>> commentTask = _commentService.GetCommentsFromAuthor(author, page);

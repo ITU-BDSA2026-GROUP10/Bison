@@ -12,9 +12,23 @@
         <title>Post Page</title>
     </head>
     <body>
-        @{
-            var likedPosts = Model.likedPosts;
+    @{
+        var likedPosts = Model.likedPosts;
+        bool isDeletedUser = false;
+
+        if (Model is PublicModel publicModel)
+        {
+            isDeletedUser = publicModel.isDeletedUser;
         }
+        else if (Model is FilterModel fliterModel)
+        {
+            isDeletedUser = fliterModel.isDeletedUser;
+        }
+        else if (Model is ObIdModel obIdModel)
+        {
+            isDeletedUser = obIdModel.isDeletedUser;
+        }
+    }
         @foreach (var obs in Model.Observations)
             {
                 
@@ -31,7 +45,7 @@
                         @{
                             var liked = likedPosts != null && likedPosts.Contains(obs.PostId);
                         }
-                        @if (User.Identity?.IsAuthenticated == true)
+                        @if (User.Identity?.IsAuthenticated == true && !isDeletedUser)
                         {
                             if(!liked) {
                                 <form method="post" asp-page-handler="Like" asp-route-id="@obs.PostId"> 

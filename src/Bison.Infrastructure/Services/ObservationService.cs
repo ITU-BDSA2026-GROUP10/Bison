@@ -10,7 +10,6 @@ public interface IObservationService
     public Task<List<ObservationViewModel>> GetObservations(int page);
     public Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page);
     public Task<List<ObservationViewModel>> GetObservationFromID(int id, int page);
-    public Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page);
     public int AddObservationPost(Author author, string text);
     public int AddObservationPostWithPicture(Author author, string text, string license);
     public Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page);
@@ -59,15 +58,6 @@ public class ObservationService : PostService, IObservationService
         }
         var observationDTOs = await observationRepository.ReadPostWithID(id);     
         return GetObservationViewModels(observationDTOs); 
-    }
-
-
-    public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
-    {
-
-        page = ValidPageNumber(page);
-        var observationDTOs = await observationRepository.ReadObservationsWithTaxonId(id, page);
-        return GetObservationViewModels(observationDTOs);
     }
 
     public static string UnixTimeStampToDateTimeString(double unixTimeStamp)
@@ -119,23 +109,12 @@ public class ObservationService : PostService, IObservationService
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
 
-        //var observationDTOs = author.FavoritePosts;//await postRepository.GetFavoritesFromAuthor(author);
-
-        //var observationDTOs = await observationRepository.GetFavoritesFromAuthor(author);
         page = ValidPageNumber(page);
         var observationDTOs = await observationRepository.ReadFavoriteObservationsFromAuthor(author, page);
-        /*foreach(var DTO in observationDTOs)
-        {
-            //var post = await postRepository.ReadPostWithID();
-            observations.Add(new ObservationViewModel(DTO.AuthorName, DTO.Text, DTO.TimeStamp.ToString(), DTO.PostId, typeof(Observation), DTO.License));
-        }
-        return observations;*/
-        if (observationDTOs.Any() && observationDTOs != null)
-        {
-            return GetObservationViewModels(observationDTOs);
-        }
-        return observations;
+
+        return GetObservationViewModels(observationDTOs);
     }
+
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
         await observationRepository.DeleteObservationsByAuthor(author, page);

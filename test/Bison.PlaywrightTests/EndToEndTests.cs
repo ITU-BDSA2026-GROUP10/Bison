@@ -27,7 +27,7 @@ public class EndToEndTests : PageTest
     }
 
     [Test]
-    [Ignore("Requires a seperate test database")]
+    [Ignore("Process cannot access database because it is being used by another process (windows)")]
     public async Task UserCanCreateObservationWithCorrectAuthor()
     {
         await Page.GotoAsync("http://localhost:5273");
@@ -36,56 +36,43 @@ public class EndToEndTests : PageTest
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "My Observations" })).Not.ToBeVisibleAsync();
 
         // Click the Register link
+        await Page.GetByText("Public Timeline Filter by:").ClickAsync();
         await Page.GetByRole(AriaRole.Link, new() { Name = "Register" }).ClickAsync();
 
-        // Click on the email field
-        await Page.GetByPlaceholder("name@example.com").ClickAsync();
+        // Creating a new user
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).FillAsync("test");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).PressAsync("Alt+@");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).FillAsync("test@test.test");
 
-        //Fill out the email
-        await Page.GetByPlaceholder("name@example.com").FillAsync("test@example.com");
+        // Writing the password for the new user
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Password", Exact = true }).ClickAsync();
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Password", Exact = true }).FillAsync("test123");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Confirm Password" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Confirm Password" }).FillAsync("test123");
 
-        // Click on the Password field
-        await Page.GetByLabel("Password", new() { Exact = true }).ClickAsync();
-
-        // Fill out the password
-        await Page.GetByLabel("Password", new() { Exact = true }).FillAsync("test123");
-
-        // Click on Confirm Password field
-        await Page.GetByLabel("Confirm Password").ClickAsync();
-
-        // Fill out the password again
-        await Page.GetByLabel("Confirm Password").FillAsync("test123");
-
-        // Click Register button
+        // Clicking the register button
         await Page.GetByRole(AriaRole.Button, new() { Name = "Register" }).ClickAsync();
 
-        // Click on link to confirm registration
-        await Page.GetByRole(AriaRole.Link, new() { Name = "Click here to confirm your" }).ClickAsync();
+        // Confirming account
+        await Page.GetByRole(AriaRole.Link, new() { Name = "Click here to confirm your account" }).ClickAsync();
 
-        // Click the Login link
+        // Logging in with the new user
         await Page.GetByRole(AriaRole.Link, new() { Name = "Login" }).ClickAsync();
-
-        // Click on the email field
-        await Page.GetByPlaceholder("name@example.com").ClickAsync();
-
-        //Fill out the email
-        await Page.GetByPlaceholder("name@example.com").FillAsync("test@example.com");
-
-        // Click on the Password field
-        await Page.GetByPlaceholder("password").ClickAsync();
-
-        // Fill out the password
-        await Page.GetByPlaceholder("password").FillAsync("test123");
-
-        // Click Login button
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).FillAsync("test");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).PressAsync("Alt+@");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Email" }).FillAsync("test@test.test");
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).FillAsync("test123");
         await Page.GetByRole(AriaRole.Button, new() { Name = "Log in" }).ClickAsync();
 
         // Expect that the My Observations link is visible after login
         await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "My Observations" })).ToBeVisibleAsync();
 
-
         // Click the My Observations link
         await Page.GetByRole(AriaRole.Link, new() { Name = "My Observations" }).ClickAsync();
+
 
         // Expect that the observation box is visible 
         await Expect(Page.GetByRole(AriaRole.Textbox)).ToBeVisibleAsync();
@@ -94,7 +81,7 @@ public class EndToEndTests : PageTest
         await Page.GetByRole(AriaRole.Textbox).ClickAsync();
 
         // Write a observation
-        await Page.GetByRole(AriaRole.Textbox).FillAsync("This is a test observation");
+        await Page.GetByRole(AriaRole.Textbox).FillAsync("this is a test observation");
 
         // Click on the Post button
         await Page.GetByRole(AriaRole.Button, new() { Name = "Post" }).ClickAsync();
@@ -103,10 +90,9 @@ public class EndToEndTests : PageTest
         await Page.GetByRole(AriaRole.Link, new() { Name = "Public Observations" }).ClickAsync();
 
         // Expect that the observation is visible with the correct author
-        await Expect(Page.Locator("li").Filter(new() { HasText = "test@example.com This is a test observation" })).ToBeVisibleAsync();
+        await Expect(Page.Locator("li").Filter(new() { HasText = "test this is a test observation" })).ToBeVisibleAsync();
+        Console.WriteLine(Directory.GetCurrentDirectory());
 
-
-        // Click the author's link
-        //await Page.GetByRole(AriaRole.Link, new() { Name = "test@example.com" }).ClickAsync();
+        File.Delete("../../../../../src/Bison.Web/mybison.db");
     }
 }

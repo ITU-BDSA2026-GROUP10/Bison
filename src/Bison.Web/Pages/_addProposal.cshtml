@@ -7,7 +7,7 @@
 </head>
 @foreach (var ob in Model.Observations)
 {
-    @if (SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)))
+    @if (SignInManager.IsSignedIn(User) && (ob.type == typeof(Observation)) && !Model.isDeletedUser)
     {
         <form asp-page="ObId" method="post" asp-page-handler="Proposal" asp-route-id="@ob.PostId"
                 enctype="multipart/form-data">
@@ -17,7 +17,7 @@
                     <label for="Pro">Select your proposal here: </label>
                     <input type="text" name="proposal" value="" />
                     @Html.ValidationMessage("Pro")
-                    <select name="TaxonId">
+                    <select name="TaxonId" aria-label="Select taxon">
                         @foreach (var taxon in Model.Taxons)
                         {
                             @if (@taxon.VernacularName != null)

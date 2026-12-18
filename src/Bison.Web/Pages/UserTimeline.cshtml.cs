@@ -16,7 +16,6 @@ public class UserTimelineModel : PageModel
     private readonly IPostService _postService;
     private readonly IObservationService _observationService;
     private readonly ITaxonService _taxonService;
-    // This is a comment
     public List<ObservationViewModel> Observations { get; set; }
 
     public int CurrentPage { get; set; }
@@ -27,9 +26,6 @@ public class UserTimelineModel : PageModel
     public string? License {get; set;}
     public List<int> likedPosts {get; set;} = new();
     public List<TaxonDTO> Taxons {get; set;}
-
-    //[BindProperty]
-    //public InputModel Input {get; set;}
 
     public UserTimelineModel(IPostService postService, IObservationService observationService, ITaxonService taxonService)
     {
@@ -116,6 +112,16 @@ public class UserTimelineModel : PageModel
 
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
+        string mail = author;
+        var authorParts = mail.Split('@');
+        string authorName = authorParts[0];
+        var pageAuthor = await _postService.GetAuthor(authorName, mail);
+
+        if (pageAuthor.Name == "DeletedUser")
+        {
+            return NotFound();
+        }
+
         CurrentPage = _postService.ValidPageNumber(page);
         Task <List<ObservationViewModel>> obsTask = _observationService.GetObservationsFromAuthor(author,page);
         Observations = await obsTask;
