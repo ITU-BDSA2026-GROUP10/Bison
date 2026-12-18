@@ -378,5 +378,32 @@ public class ObservationRepositoryTest
         
         //Assert
         Assert.False(observationDTO.Any()); 
+    }
+
+    [Fact] 
+    public async Task DeleteObservationsMakeObservationNotAppearInReadPosts() {
+        //Arrange
+        using var context = new BisonDBContext(options);
+        SetUp(context);
+        int postId = 35;
+        context.Database.EnsureCreated();
+        var observationToDelete = new Observation{PostId = postId, Author = author1, Text = "birds are moving south", TimeStamp = DateTime.Now, License = "UNLICENSED"};
+            
+
+        //Act
+        await _observationRepository.AddPost(observationToDelete);
+        await _observationRepository.DeleteObservationsByAuthor(author1.Name, 1); //should this be page 2? i dont know which page we are on in this test
+        var observationDTO = await _observationRepository.ReadPosts();
+        
+        //Assert
+        var count = 0;
+        foreach (var dto in observationDTO)
+        {
+            if (dto.PostId == postId)
+            {
+                count++;
+            }
+        }
+        Assert.True(count == 0); 
       }
 }
