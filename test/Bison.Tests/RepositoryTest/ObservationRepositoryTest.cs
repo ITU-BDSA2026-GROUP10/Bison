@@ -25,7 +25,7 @@ public class ObservationRepositoryUnitTest
         connection.Open();
 
         options = new DbContextOptionsBuilder<BisonDBContext>()
-        .UseSqlite()
+        .UseSqlite(connection)
         .Options;
     }
 
