@@ -35,7 +35,7 @@ public class CommentServiceUnit
         var id1 = await _commentRepository.AddComments(comment1);
         //var id2 = await _commentRepository.AddComments(comment2);
         //act
-        var comments = await _service.ReadCommentsWithID(id1,0);
+        var comments = await _service.GetCommentsFromObID(id1,0);
         //assert
         Assert.NotEmpty(comments);
         Assert.Equal(1, comments.Count());

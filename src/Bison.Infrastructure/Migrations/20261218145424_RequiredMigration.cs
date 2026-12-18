@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Bison.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class TestMigration : Migration
+    public partial class RequiredMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

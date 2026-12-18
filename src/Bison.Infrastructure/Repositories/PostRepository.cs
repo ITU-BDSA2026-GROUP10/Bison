@@ -96,7 +96,8 @@ public class PostRepositoryClass : IPostRepository
 
     public int GetMaxAuthorId()
     {
-        int max = _context.Observations.Max(row => row.Author.AuthorId);
+        //int max = _context.Observations.Max(row => row.Author.AuthorId);
+        int max = _context.Authors.Max(author => author.AuthorId);
         
         return max;
     }

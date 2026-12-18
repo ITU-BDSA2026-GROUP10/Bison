@@ -44,8 +44,8 @@ public class ObservationRepositoryTest
         author1 = new Author{AuthorId = 1, Name = "real name", Email = "email@email.email", Posts = new List<Post>(), FavoritePosts = new List<int>()};
         author2 = new Author{AuthorId = 2, Name = "realer name", Email = "emailiest@email.toEverEmail", Posts = new List<Post>(), FavoritePosts = new List<int>()};
 
-        observation1 = new Observation{PostId = 1, Author = author1, Text = "look at this beautiful bird", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
-        observation2 = new Observation{PostId = 2, Author = author2, Text = "bird flying:)", TimeStamp = DateTime.Now, AuthorId = author2.AuthorId, License = "UNLICENSED"};
+        observation1 = new Observation{PostId = 1, Author = author1, Text = "look at this beautiful bird", TimeStamp = DateTime.Now, License = "LICENSED"};
+        observation2 = new Observation{PostId = 2, Author = author2, Text = "bird flying:)", TimeStamp = DateTime.Now, License = "UNLICENSED"};
 
         observationDTO1 = new ObservationDTO{PostId = observation1.PostId, AuthorName = observation1.Author.Name, Text = observation1.Text, TimeStamp = observation1.TimeStamp.ToString(), Taxon = "", License = observation1.License};
         observationDTO2 = new ObservationDTO{PostId = observation2.PostId, AuthorName = observation2.Author.Name, Text = observation2.Text, TimeStamp = observation2.TimeStamp.ToString(), Taxon = "", License = observation2.License};
@@ -123,7 +123,7 @@ public class ObservationRepositoryTest
         using var context = new BisonDBContext(options);
         SetUp(context);
 
-        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED" };
+        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, License = "LICENSED" };
         
         //Act
         var id = await _observationRepository.AddPost(observation);
@@ -138,7 +138,7 @@ public class ObservationRepositoryTest
         //Arrange
         using var context = new BisonDBContext(options);
         SetUp(context);
-        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED" };
+        var observation = new Observation { PostId = 3, Author = author1, Text = "I had a dream last night I could fly, does that make me a bird?", TimeStamp = DateTime.Now, License = "LICENSED" };
         var newObservationDTO = new ObservationDTO{PostId = observation.PostId, AuthorName = observation.Author.Name, Text = observation.Text, TimeStamp = observation.TimeStamp.ToString(), Taxon = "", License = observation.License};
         
         //Act

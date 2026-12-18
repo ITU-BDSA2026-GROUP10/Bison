@@ -27,7 +27,7 @@ public class EndToEndUtil
 
         if (process != null)
         {
-            await Task.Delay(10000); //Allows Bison to build and start (10 sec)
+            await Task.Delay(15000); //Allows Bison to build and start (10 sec)
             return process;
         }
         else

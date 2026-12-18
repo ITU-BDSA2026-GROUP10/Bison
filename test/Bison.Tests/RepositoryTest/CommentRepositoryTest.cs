@@ -114,8 +114,8 @@ public class CommentRepositoryTest
     public async Task WeCanAddCommentsAndReadTheCommentWeJustAdded()
     {
         //Arrange
-        var TestObservation = new Observation{PostId = 5, Author = author1, Text = "TEXT", TimeStamp = DateTime.Now, AuthorId = author1.AuthorId, License = "LICENSED"};
-        var newComment = new Comment{PostId = 6, Author = author1, Text = "idk I'd give it like a 3/10", AuthorId = author2.AuthorId, Observation = TestObservation};
+        var TestObservation = new Observation{PostId = 5, Author = author1, Text = "TEXT", TimeStamp = DateTime.Now, License = "LICENSED"};
+        var newComment = new Comment{PostId = 6, Author = author1, Text = "idk I'd give it like a 3/10", Observation = TestObservation, TimeStamp = DateTime.Now};
         var newCommentDTO = new CommentDTO{PostId = newComment.PostId, AuthorName = newComment.Author.Name, Text = newComment.Text, TimeStamp = newComment.TimeStamp.ToString()};
         using var context = new BisonDBContext(options);
         SetUp(context);
@@ -172,7 +172,7 @@ public class CommentRepositoryTest
     {
         //Arrange
         var postid = 6;
-        var commentToDelete = new Comment{PostId = postid, Author = author1, Text = "I can't see resemblance...", AuthorId = author2.AuthorId, Observation = observation1};
+        var commentToDelete = new Comment{PostId = postid, Author = author1, Text = "I can't see resemblance...", Observation = observation1, TimeStamp = DateTime.Now};
         using var context = new BisonDBContext(options);
         SetUp(context);
         await _commentRepository.AddComments(commentToDelete);
@@ -190,7 +190,7 @@ public class CommentRepositoryTest
     {
         //Arrange
         var NewAuthor = new Author{AuthorId = 3, Name = "Beauty Rose", Email = "email@hotmail.com"};
-        var commentToDelete = new Comment{PostId = 10, Author = NewAuthor, Text = "Please post something more relevant...", AuthorId = author2.AuthorId, Observation = observation1};
+        var commentToDelete = new Comment{PostId = 10, Author = NewAuthor, Text = "Please post something more relevant...", Observation = observation1, TimeStamp = DateTime.Now};
         using var context = new BisonDBContext(options);
         SetUp(context);
         await _commentRepository.AddComments(commentToDelete);
