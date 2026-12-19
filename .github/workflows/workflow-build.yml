@@ -47,3 +47,4 @@ jobs:
           export authentication__github__clientId="${{ secrets.GITHUBCLIENTID }}"
           export authentication__github__clientSecret="${{ secrets.GITHUBCLIENTSECRET }}"
           dotnet test
+      working-directory: Bison/
