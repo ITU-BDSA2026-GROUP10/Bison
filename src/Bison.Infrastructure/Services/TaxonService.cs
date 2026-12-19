@@ -26,6 +26,12 @@ public class TaxonService : PostService, ITaxonService
         this.observationRepository = observationRepository;
     }
 
+    /// <summary>
+    /// Calls the taxon repository and receives all posts of a certain taxon or a subtaxon
+    /// </summary>
+    /// <param name="id">The taxon getting filtered by</param>
+    /// <param name="page">Used for pagination</param>
+    /// <returns>Observation view models for each filtered post</returns>
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
         page = ValidPageNumber(page);
@@ -37,6 +43,12 @@ public class TaxonService : PostService, ITaxonService
         return GetObservationViewModels(filteredObservations); 
     }
     
+    /// <summary>
+    /// Calls taxonRepository to add taxon to an existing observation
+    /// </summary>
+    /// <param name="id">The observation ID of the observation getting a taxon</param>
+    /// <param name="taxon">The DWC name or vernacular name of the taxon getting added</param>
+    /// <returns></returns>
     public async Task AddTaxonToObservation(int id, string taxon) {
         Taxon tax;
         if(taxon.Contains(':')) {
@@ -48,6 +60,10 @@ public class TaxonService : PostService, ITaxonService
         await taxonRepository.AddTaxonToObservation(ob, tax);
     }
 
+    /// <summary>
+    /// Gets all taxons from taxonRepository
+    /// </summary>
+    /// <returns>A list of DTOs of all taxons</returns>
     public async Task<List<TaxonDTO>> GetAllTaxons ()
     {
         List<TaxonDTO> taxonDTOs = await taxonRepository.GetAllTaxons();

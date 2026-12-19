@@ -47,11 +47,12 @@ public class ForgetMeModel : PageModel
     }
 
    /// <summary>
-   /// Sets the relevant posts field isDeleted to true.
+   /// Gets all the authors posts which is observations, comments and proposals and call the service methods for setting their values
+   /// After posts are "deleted" the authors values are also set to deleted
    /// </summary>
-   /// <param name="author">this persons email (unique)</param>
-   /// <param name="page">the page number for pagination</param>
-   /// <returns>new page</returns>
+   /// <param name="author">This persons email (unique)</param>
+   /// <param name="page">The page number for pagination</param>
+   /// <returns>New public page if they are authorized and authenticated otherwise a forbid page</returns>
     public async Task<IActionResult> OnPostForgetAll([FromRoute] string author, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
@@ -86,6 +87,12 @@ public class ForgetMeModel : PageModel
         }
 
     }
+    /// <summary>
+    /// Gets the author and updates their name to "DeletedUser" by calling service anonymize author.
+    /// The authors posts will stay but their real username won't show up
+    /// </summary>
+    /// <param name="author"> The authors unique email</param>
+    /// <returns> The Public Page If the author is authenticated and authorized otherwise a forbid page</returns>
     public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author)
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
@@ -104,7 +111,12 @@ public class ForgetMeModel : PageModel
 
     }
 
-
+/// <summary>
+/// Authorizes the user and returns all their posts
+/// </summary>
+/// <param name="author">The authors unique email</param>
+/// <param name="page"> The pagination page number</param>
+/// <returns> This page </returns>
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
         if (author != User.Identity.Name)
