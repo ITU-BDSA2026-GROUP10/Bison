@@ -23,7 +23,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     }
 
     /// <summary>
-    /// Queries the database and returns DTOs with all observations of a certain taxon
+    /// Queries the database and returns DTOs with all observations of a certain taxon or a subtaxon
     /// </summary>
     /// <param name="page">Used for pagination</param>
     /// <param name="TaxonId">The taxon we're filtering by</param>
