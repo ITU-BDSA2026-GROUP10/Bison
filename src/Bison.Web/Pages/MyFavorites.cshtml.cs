@@ -26,6 +26,9 @@ public class MyFavoritesModel : PageModel
         _postService = postService;
     }
     
+    /// <summary>
+    /// OnGet displays a user's "My Favorites" Page
+    /// </summary>
     public async Task<ActionResult> OnGet([FromQuery] int page, [FromRoute] string author)
     {
         if (author != User.Identity.Name)
@@ -49,12 +52,16 @@ public class MyFavoritesModel : PageModel
         return Page();
     }
 
+    /// <summary>
+    /// OnPostDisLike calls the service to remove a post from the user's favorites
+    /// </summary>
+    ///<param name="id">The id of the post to remove from favorites</param>
     public async Task<ActionResult> OnPostDisLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
         var parts = email.Split('@');
         string name = parts[0];
-        var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now due to uniqueness
+        var auth = await _postService.GetAuthor(name, email);
         await _observationService.RemoveFavorites(auth, id);
         return RedirectToPage("MyFavorites");
     }
