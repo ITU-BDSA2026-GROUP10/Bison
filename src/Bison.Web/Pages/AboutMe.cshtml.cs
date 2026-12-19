@@ -39,7 +39,7 @@ public class AboutMeModel : PageModel
     /// Adds an observation to the author's favorites list
     /// </summary>
     /// <param name="id">The id of the observation</param>
-    /// <returns>Redirects to the About Me page</returns>
+    /// <returns>A redirect to the About Me page</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -55,7 +55,7 @@ public class AboutMeModel : PageModel
     /// Removes an observation from the author's favorites list
     /// </summary>
     /// <param name="id">The id of the observation</param>
-    /// <returns>Redirects to the About Me page</returns>
+    /// <returns>A redirect to the About Me page</returns>
     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;

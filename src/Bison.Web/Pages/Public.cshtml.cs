@@ -33,10 +33,21 @@ public class PublicModel : PageModel
         _taxonService = taxonService;
     }
 
+    /// <summary>
+    /// Filters observations by taxon
+    /// </summary>
+    /// <param name="TaxonId">The id of the taxon</param>
+    /// <returns>A redirect to the filtered Public page</returns>
     public async Task<ActionResult> OnPostFilter([FromForm] string TaxonId)
     {
-        return RedirectToPage("Filter", new {taxonid = TaxonId});
+        return RedirectToPage("Filter", new { taxonid = TaxonId });
     }
+
+    /// <summary>
+    /// Adds an observation to the author's favorites list 
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <returns>A redirect to the Public page or forbid if the author is deleted</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -53,7 +64,12 @@ public class PublicModel : PageModel
         return RedirectToPage("Public");
     }
 
-     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+    /// <summary>
+    /// Removes an observation from the author's favorites list
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <returns>A redirect to the Public page or forbid if the author is deleted</returns>
+    public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;
         var parts = email.Split('@');
@@ -65,9 +81,14 @@ public class PublicModel : PageModel
         }
         await _observationService.RemoveFavorites(auth, id);
         likedPosts.Remove(id);
-        Console.WriteLine("------------------------DISLIKED FROM PUBLIC----------------------");
         return RedirectToPage("Public");
     }
+
+    /// <summary>
+    /// Shows the observations from all authors on the Public page
+    /// </summary>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>The Public Page</returns>
     public async Task<ActionResult> OnGet([FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
