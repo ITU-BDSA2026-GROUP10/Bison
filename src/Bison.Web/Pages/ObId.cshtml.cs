@@ -33,7 +33,13 @@ public class ObIdModel : PageModel
         _proposalService = proposalService;
         _observationService = observationService;
     }
-
+    
+    /// <summary>
+    /// Posts a comment to an observation
+    /// </summary>
+    /// <param name="comment">The text for the comment</param>
+    /// <param name="id">The id of the observation the comment is for</param>
+    /// <returns>If user is authenticated it returns the ObId page with the new comment, else it returns forbid</returns>
     public async Task<IActionResult> OnPostComment([FromForm] string comment, [FromQuery] int id)
     {  
         if (User.Identity.IsAuthenticated)
@@ -42,7 +48,7 @@ public class ObIdModel : PageModel
             var parts = email.Split('@');
             string name = parts[0];
         
-            var auth = await _postService.GetAuthor(name, email); //supposed to be name and then email, but both are email right now
+            var auth = await _postService.GetAuthor(name, email);
             if (auth.Name == "DeletedUser")
             {
                 return RedirectToPage("/ObId", new { id = id });
@@ -56,6 +62,13 @@ public class ObIdModel : PageModel
         }
     }
 
+    /// <summary>
+    /// Posts a proposal to an observation
+    /// </summary>
+    /// <param name="proposal">The text for the proposal</param>
+    /// <param name="id">The id of the observation the comment is for</param>
+    /// <param name="taxonId">The id of the taxon being proposed</param>
+    /// <returns></returns>
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
         if (User.Identity.IsAuthenticated)
@@ -78,6 +91,11 @@ public class ObIdModel : PageModel
         }
     }
 
+    /// <summary>
+    /// Adds a new post to an author's favorite's list
+    /// </summary>
+    /// <param name="id">The id of the liked observation</param>
+    /// <returns>Redirects to the observation detail page</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -92,7 +110,12 @@ public class ObIdModel : PageModel
         likedPosts.Add(id);
         return RedirectToPage("ObId", new { id = id });
     }
-
+    
+    /// <summary>
+    /// Removes a liked post from an author's favorite's list
+    /// </summary>
+    /// <param name="id">The id of the unliked observation</param>
+    /// <returns>Redirects to the observation detail page</returns>
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -108,6 +131,12 @@ public class ObIdModel : PageModel
         return RedirectToPage("ObId", new { id = id });
     }
 
+    /// <summary>
+    /// Gets the observation details page of a given observation, containing all comments and proposals for the observation
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <param name="page">Used for pagination</param>
+    /// <returns>Returns the observation details page</returns>
     public async Task<ActionResult> OnGetAsync ([FromQuery] int id, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
@@ -132,5 +161,4 @@ public class ObIdModel : PageModel
         }
         return Page();
     }
-
 }

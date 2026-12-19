@@ -21,6 +21,13 @@ public class FilterModel : PageModel
         _postService = postService;
         _observationService = observationService;
     }
+    
+    /// <summary>
+    /// Adds a new post to an author's favorite's list
+    /// </summary>
+    /// <param name="taxonid">The taxon getting filtered by</param>
+    /// <param name="id">The id of the liked observation</param>
+    /// <returns>Redirects to the page of observations filtered by the taxonId</returns>
     public async Task<ActionResult> OnPostLike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -36,6 +43,12 @@ public class FilterModel : PageModel
         return RedirectToPage("Filter", new {taxonid = taxonid});
     }
 
+    /// <summary>
+    /// Removes a liked post from an author's favorite's list
+    /// </summary>
+    /// <param name="taxonid">The taxon getting filtered by</param>
+    /// <param name="id">The id of the unliked observation</param>
+    /// <returns>Redirects to the page of observations filtered by the taxonId</returns>
      public async Task<ActionResult> OnPostDislike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -51,6 +64,12 @@ public class FilterModel : PageModel
         return RedirectToPage("Filter");
     }
 
+    /// <summary>
+    /// Displays the observations of a specific taxon or a subtaxon
+    /// </summary>
+    /// <param name="taxonid">The id of the taxon used for filtering</param>
+    /// <param name="page">The page number</param>
+    /// <returns>The page with filtered observations</returns>
     public async Task<ActionResult> OnGet([FromRoute] string taxonid, [FromQuery] int page)
     {
         CurrentPage = _postService.ValidPageNumber(page);
