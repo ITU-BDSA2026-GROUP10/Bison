@@ -30,6 +30,9 @@ public class ObservationService : PostService, IObservationService
         this.postRepository = postRepository;
     }
 
+    ///<summary>
+    /// Calls the observationRepository to receive all the posts on the given page
+    ///</summary>
     public async Task<List<ObservationViewModel>> GetObservations(int page)
     {
         page = ValidPageNumber(page);
@@ -37,6 +40,9 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     } 
 
+    ///<summary>
+    /// Calls the observationRepository to receive all the posts on the given page from a specific author
+    ///</summary>
     public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
     {
         page = ValidPageNumber(page);
@@ -45,7 +51,9 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
-
+    ///<summary>
+    /// Calls the observationRepository to receive the post with a given id on the given page
+    ///</summary>
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
     {
 
@@ -60,12 +68,20 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs); 
     }
 
+    ///<summary>
+    /// Converts a unix time stamp to a date time string
+    ///</summary>
     public static string UnixTimeStampToDateTimeString(double unixTimeStamp)
     {
         DateTime dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
         dateTime = dateTime.AddSeconds(unixTimeStamp);
         return dateTime.ToString("G", System.Globalization.DateTimeFormatInfo.InvariantInfo);
     }
+
+    ///<summary>
+    /// Creates an observation it gives as an argument to the method in the observationRepository 
+    /// that adds it to the database 
+    ///</summary>
     public int AddObservationPost(Author author, string text)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -80,6 +96,10 @@ public class ObservationService : PostService, IObservationService
         observationRepository.AddPost(obs);
         return postid;
     }
+    ///<summary>
+    /// Creates an observation that includes the license for a picture of the created observation 
+    /// which it gives as an argument to the method in the observationRepository that adds it to the database 
+    ///</summary>
     public int AddObservationPostWithPicture(Author author, string text, string license)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -96,15 +116,24 @@ public class ObservationService : PostService, IObservationService
         return postid;
     }
 
+    ///<summary>
+    /// Calls the observationRepository method to add the id of an observation to the Author's FavoritePosts list
+    ///</summary>
     public async Task AddFavorites(Author author, int id)
     {
         await observationRepository.AddFavorites(author, id);
     }
-
+    ///<summary>
+    /// Calls the observationRepository method to remove the id of an observation from the Author's FavoritePosts list
+    ///</summary>
     public async Task RemoveFavorites(Author author, int id)
     {
         await observationRepository.RemoveFavorites(author, id);
     }
+
+    ///<summary>
+    /// Calls the observationRepository method to receive the observations from an author's FavoritePosts list
+    ///</summary>
     public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page)
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
@@ -115,6 +144,9 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
+    ///<summary>
+    /// Calls the observationRepository method to delete observations by an author
+    ///</summary>
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
         await observationRepository.DeleteObservationsByAuthor(author, page);
