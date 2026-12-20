@@ -34,6 +34,14 @@ public class UserTimelineModel : PageModel
         _taxonService = taxonService;
     }
     
+    /// <summary>
+    /// Used to save posts, whenever a user clicks on save button
+    /// </summary>
+    /// <param name="id"> The id of the post </param>
+    /// <returns> 
+    /// Forbid, if the user is deleted
+    /// Or redirect to usertimeline page
+    /// </returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -49,6 +57,14 @@ public class UserTimelineModel : PageModel
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
     }
 
+    /// <summary>
+    /// Used to unsave posts, whenever a user clicks the unsave button
+    /// </summary>
+    /// <param name="id"> The id of the post</param>
+    /// <returns>
+    /// Forbid if the user is deleted
+    /// Or redirects to the usertimeline page
+    /// </returns>
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -64,6 +80,18 @@ public class UserTimelineModel : PageModel
         return RedirectToPage("UserTimeline", new { authorId = auth.AuthorId });
     }
 
+    /// <summary>
+    /// Used for creating observations, whenever a user clicks post my observation
+    /// </summary>
+    /// <param name="observation"> The observation </param>
+    /// <param name="photo"> The photo uploaded by user </param>
+    /// <param name="license"> The license choosen </param>
+    /// <param name="TaxonId"> The taxon_Id chosen </param>
+    /// <param name="author"> The author of the observation </param>
+    /// <returns>
+    /// Redirects to publictimeline if user is deleted
+    /// Or redirects to usertimeline
+    /// </returns>
     public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromForm] string TaxonId, [FromRoute] string author)
     {
         Text = observation;
@@ -110,6 +138,15 @@ public class UserTimelineModel : PageModel
         }
     }
 
+    /// <summary>
+    /// Loads posts for usertimeline
+    /// </summary>
+    /// <param name="author"> The author </param>
+    /// <param name="page"> The page </param>
+    /// <returns>
+    /// Not found, if user is deleted or making this request on another user
+    /// Returns the usertimeline page
+    /// </returns>
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
         if(User.Identity.IsAuthenticated) {

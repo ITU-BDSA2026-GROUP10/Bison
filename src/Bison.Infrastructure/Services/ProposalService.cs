@@ -26,6 +26,14 @@ public class ProposalService : PostService, IProposalService
         this.observationRepository = observationRepository;
     }
 
+    /// <summary>
+    /// Creates a proposal, so the repository pattern can add it to the database
+    /// </summary>
+    /// <param name="author"> The author object </param>
+    /// <param name="text"> The text of the proposal</param>
+    /// <param name="obId"> The id of the observation being proposed </param>
+    /// <param name="taxonName"> The vernacular name of the taxon</param>
+    /// <returns> A task </returns>
     public async Task AddProposalPost (Author author, string? text, int obId, string taxonName)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -51,12 +59,26 @@ public class ProposalService : PostService, IProposalService
         
         await proposalRepository.AddProposals(p);
     }
+
+    /// <summary>
+    /// Constructs a page and uses repository pattern to find proposals by author in the database
+    /// </summary>
+    /// <param name="author"> The author </param>
+    /// <param name="page"> The pagenumber, we're at </param>
+    /// <returns> A list of ObservationViewModel objects </returns>
     public async Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page)
     {
         page = ValidPageNumber(page);
         var proposalDTOs = await proposalRepository.ReadProposalsByAuthor(author, page);
         return GetObservationViewModels(proposalDTOs);
     }
+
+    /// <summary>
+    /// Uses repository pattern to find proposals made to a certain observation id
+    /// </summary>
+    /// <param name="id"> The id </param>
+    /// <param name="page"> The page </param>
+    /// <returns> A List of observation view model objects </returns>
     public async Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page)
     {
 
@@ -71,6 +93,12 @@ public class ProposalService : PostService, IProposalService
         return GetObservationViewModels(proposalDTOs);
     }
 
+    /// <summary>
+    /// Deletes proposal by an author
+    /// </summary>
+    /// <param name="author"> The author </param>
+    /// <param name="page"> The page </param>
+    /// <returns> A task </returns>
     public async Task DeleteProposalsByAuthor(string author, int page)
     {
         await proposalRepository.DeleteProposalsByAuthor(author, page);
