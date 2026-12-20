@@ -37,11 +37,8 @@ public class UserTimelineModel : PageModel
     /// <summary>
     /// Used to save posts, whenever a user clicks on save button
     /// </summary>
-    /// <param name="id"> The id of the post </param>
-    /// <returns> 
-    /// Forbid, if the user is deleted
-    /// Or redirect to usertimeline page
-    /// </returns>
+    /// <param name="id">The id of the post</param>
+    /// <returns>Forbid, if the user is deleted, or redirect to usertimeline page</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -60,11 +57,8 @@ public class UserTimelineModel : PageModel
     /// <summary>
     /// Used to unsave posts, whenever a user clicks the unsave button
     /// </summary>
-    /// <param name="id"> The id of the post</param>
-    /// <returns>
-    /// Forbid if the user is deleted
-    /// Or redirects to the usertimeline page
-    /// </returns>
+    /// <param name="id">The id of the post</param>
+    /// <returns>Forbid if the user is deleted, or redirects to the usertimeline page</returns>
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -83,14 +77,14 @@ public class UserTimelineModel : PageModel
     /// <summary>
     /// Used for creating observations, whenever a user clicks post my observation
     /// </summary>
-    /// <param name="observation"> The observation </param>
-    /// <param name="photo"> The photo uploaded by user </param>
-    /// <param name="license"> The license choosen </param>
-    /// <param name="TaxonId"> The taxon_Id chosen </param>
-    /// <param name="author"> The author of the observation </param>
+    /// <param name="observation">The text for the observation</param>
+    /// <param name="photo">The photo uploaded by user</param>
+    /// <param name="license">The license choosen</param>
+    /// <param name="TaxonId">The taxon_Id chosen</param>
+    /// <param name="author">The author of the observation</param>
     /// <returns>
-    /// Redirects to publictimeline if user is deleted
-    /// Or redirects to usertimeline
+    /// Redirects to public timeline if user is deleted, or redirects to usertimeline, 
+    /// if user is unauthenticated it returns forbid
     /// </returns>
     public async Task<IActionResult> OnPost([FromForm] string observation, [FromForm] IFormFile photo, [FromForm] string license, [FromForm] string TaxonId, [FromRoute] string author)
     {
@@ -141,8 +135,8 @@ public class UserTimelineModel : PageModel
     /// <summary>
     /// Loads posts for usertimeline
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <param name="page"> The page </param>
+    /// <param name="author">The author who's timeline is accessed</param>
+    /// <param name="page">The page number used for pagination</param>
     /// <returns>
     /// Not found, if user is deleted or making this request on another user
     /// Returns the usertimeline page

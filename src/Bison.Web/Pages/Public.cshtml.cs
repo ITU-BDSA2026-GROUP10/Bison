@@ -111,6 +111,4 @@ public class PublicModel : PageModel
         Taxons = await _taxonService.GetAllTaxons();
         return Page();
     }
-    
 }
-

@@ -68,7 +68,7 @@ public class ObIdModel : PageModel
     /// <param name="proposal">The text for the proposal</param>
     /// <param name="id">The id of the observation the comment is for</param>
     /// <param name="taxonId">The id of the taxon being proposed</param>
-    /// <returns></returns>
+    /// <returns>If user is authenticated it returns the ObId page with the new proposal, else it returns forbid</returns>
     public async Task<ActionResult> OnPostProposal([FromForm] string? proposal, [FromQuery] int id, [FromForm] string taxonId)
     {
         if (User.Identity.IsAuthenticated)
@@ -92,10 +92,10 @@ public class ObIdModel : PageModel
     }
 
     /// <summary>
-    /// Adds a new post to an author's favorite's list
+    /// Adds a new post to an author's favorites list
     /// </summary>
     /// <param name="id">The id of the liked observation</param>
-    /// <returns>Redirects to the observation detail page</returns>
+    /// <returns>Redirects to the observation detail page if user is not deleted, otherwise it returns forbid</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -112,10 +112,10 @@ public class ObIdModel : PageModel
     }
     
     /// <summary>
-    /// Removes a liked post from an author's favorite's list
+    /// Removes a liked post from an author's favorites list
     /// </summary>
     /// <param name="id">The id of the unliked observation</param>
-    /// <returns>Redirects to the observation detail page</returns>
+    /// <returns>Redirects to the observation detail page if user is not deleted, otherwise it returns forbid</returns>
      public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;

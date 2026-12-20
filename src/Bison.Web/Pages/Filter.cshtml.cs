@@ -27,7 +27,10 @@ public class FilterModel : PageModel
     /// </summary>
     /// <param name="taxonid">The taxon getting filtered by</param>
     /// <param name="id">The id of the liked observation</param>
-    /// <returns>Redirects to the page of observations filtered by the taxonId</returns>
+    /// <returns>
+    /// Redirects to the page of observations filtered by the taxonId if the author is not deleted,
+    /// otherwise it returns a forbid page
+    /// </returns>
     public async Task<ActionResult> OnPostLike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -48,7 +51,10 @@ public class FilterModel : PageModel
     /// </summary>
     /// <param name="taxonid">The taxon getting filtered by</param>
     /// <param name="id">The id of the unliked observation</param>
-    /// <returns>Redirects to the page of observations filtered by the taxonId</returns>
+    /// <returns>
+    /// Redirects to the page of observations filtered by the taxonId if the author is not deleted, 
+    /// otherwise it returns a forbid page
+    /// </returns>
      public async Task<ActionResult> OnPostDislike([FromRoute] string taxonid, [FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -68,7 +74,7 @@ public class FilterModel : PageModel
     /// Displays the observations of a specific taxon or a subtaxon
     /// </summary>
     /// <param name="taxonid">The id of the taxon used for filtering</param>
-    /// <param name="page">The page number</param>
+    /// <param name="page">The page number used for pagination</param>
     /// <returns>The page with filtered observations</returns>
     public async Task<ActionResult> OnGet([FromRoute] string taxonid, [FromQuery] int page)
     {

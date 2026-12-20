@@ -85,14 +85,14 @@ public class ForgetMeModel : PageModel
         {
             return Forbid();
         }
-
     }
+    
     /// <summary>
     /// Gets the author and updates their name to "DeletedUser" by calling service anonymize author.
     /// The authors posts will stay but their real username won't show up
     /// </summary>
-    /// <param name="author"> The authors unique email</param>
-    /// <returns> The Public Page If the author is authenticated and authorized otherwise a forbid page</returns>
+    /// <param name="author">The authors unique email</param>
+    /// <returns>The Public Page if the author is authenticated and authorized otherwise a forbid page</returns>
     public async Task<IActionResult> OnPostForgetAuthor([FromRoute] string author)
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
@@ -108,15 +108,14 @@ public class ForgetMeModel : PageModel
         {
             return Forbid();
         }
-
     }
 
-/// <summary>
-/// Authorizes the user and returns all their posts
-/// </summary>
-/// <param name="author">The authors unique email</param>
-/// <param name="page"> The pagination page number</param>
-/// <returns> This page </returns>
+    /// <summary>
+    /// Authorizes the user and returns all their posts
+    /// </summary>
+    /// <param name="author">The authors unique email</param>
+    /// <param name="page">The page number for pagination</param>
+    /// <returns>The forgetMe page if access is allowed otherwise not found</returns>
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
         if (author != User.Identity.Name)

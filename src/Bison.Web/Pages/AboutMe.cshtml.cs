@@ -82,7 +82,6 @@ public class AboutMeModel : PageModel
         {
             return Forbid();
         }
-
     }
 
     /// <summary>
