@@ -30,7 +30,7 @@ public class TaxonService : PostService, ITaxonService
     /// Calls the taxon repository and receives all posts of a certain taxon or a subtaxon
     /// </summary>
     /// <param name="id">The taxon getting filtered by</param>
-    /// <param name="page">Used for pagination</param>
+    /// <param name="page">The page number used for pagination</param>
     /// <returns>Observation view models for each filtered post</returns>
     public async Task<List<ObservationViewModel>> GetObservationsFromTaxonID(string id, int page)
     {
@@ -47,7 +47,7 @@ public class TaxonService : PostService, ITaxonService
     /// Calls taxonRepository to add taxon to an existing observation
     /// </summary>
     /// <param name="id">The observation ID of the observation getting a taxon</param>
-    /// <param name="taxon">The DWC name or vernacular name of the taxon getting added</param>
+    /// <param name="taxon">The dwc_TaxonID or vernacular name of the taxon getting added</param>
     /// <returns></returns>
     public async Task AddTaxonToObservation(int id, string taxon) {
         Taxon tax;

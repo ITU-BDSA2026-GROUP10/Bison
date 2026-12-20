@@ -30,9 +30,11 @@ public class ObservationService : PostService, IObservationService
         this.postRepository = postRepository;
     }
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository to receive all the posts on the given page
-    ///</summary>
+    /// </summary>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationViewModels for the observations</returns>
     public async Task<List<ObservationViewModel>> GetObservations(int page)
     {
         page = ValidPageNumber(page);
@@ -40,9 +42,12 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     } 
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository to receive all the posts on the given page from a specific author
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author of the observations</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationViewModels for the observations</returns>
     public async Task<List<ObservationViewModel>> GetObservationsFromAuthor(string author, int page) 
     {
         page = ValidPageNumber(page);
@@ -51,9 +56,12 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository to receive the post with a given id on the given page
-    ///</summary>
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationViewModels for the observations</returns>
     public async Task<List<ObservationViewModel>> GetObservationFromID(int id, int page)
     {
 
@@ -68,9 +76,11 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs); 
     }
 
-    ///<summary>
+    /// <summary>
     /// Converts a unix time stamp to a date time string
-    ///</summary>
+    /// </summary>
+    /// <param name="unixTimeStamp">The timestamp to be converted</param>
+    /// <returns>The converted timestamp</returns>
     public static string UnixTimeStampToDateTimeString(double unixTimeStamp)
     {
         DateTime dateTime = new DateTime(1970, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc);
@@ -78,10 +88,12 @@ public class ObservationService : PostService, IObservationService
         return dateTime.ToString("G", System.Globalization.DateTimeFormatInfo.InvariantInfo);
     }
 
-    ///<summary>
-    /// Creates an observation it gives as an argument to the method in the observationRepository 
-    /// that adds it to the database 
-    ///</summary>
+    /// <summary>
+    /// Creates an observation it gives as an argument to the method in the observationRepository that adds it to the database 
+    /// </summary>
+    /// <param name="author">The author of the observations</param>
+    /// <param name="text">The text of the observation</param>
+    /// <returns>The id of the added observation</returns>
     public int AddObservationPost(Author author, string text)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -96,10 +108,15 @@ public class ObservationService : PostService, IObservationService
         observationRepository.AddPost(obs);
         return postid;
     }
-    ///<summary>
+
+    /// <summary>
     /// Creates an observation that includes the license for a picture of the created observation 
     /// which it gives as an argument to the method in the observationRepository that adds it to the database 
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author of the observations</param>
+    /// <param name="text">The text of the observation</param>
+    /// <param name="license">The chosen license for the picture observation</param>
+    /// <returns>The id of the added observation</returns>
     public int AddObservationPostWithPicture(Author author, string text, string license)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -116,24 +133,32 @@ public class ObservationService : PostService, IObservationService
         return postid;
     }
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository method to add the id of an observation to the Author's FavoritePosts list
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author adding a post to their favorites list</param>
+    /// <param name="id">The id of the post to be added to the favorites list</param>
     public async Task AddFavorites(Author author, int id)
     {
         await observationRepository.AddFavorites(author, id);
     }
-    ///<summary>
+
+    /// <summary>
     /// Calls the observationRepository method to remove the id of an observation from the Author's FavoritePosts list
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author removing a post from their favorites list</param>
+    /// <param name="id">The id of the post to be removed from the favorites list</param>
     public async Task RemoveFavorites(Author author, int id)
     {
         await observationRepository.RemoveFavorites(author, id);
     }
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository method to receive the observations from an author's FavoritePosts list
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author with favorite posts</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationViewModels representing the author's favorite posts</returns>
     public async Task<List<ObservationViewModel>> GetFavoritesFromAuthor(Author author, int page)
     {
         List<ObservationViewModel> observations = new List<ObservationViewModel>();
@@ -144,9 +169,11 @@ public class ObservationService : PostService, IObservationService
         return GetObservationViewModels(observationDTOs);
     }
 
-    ///<summary>
+    /// <summary>
     /// Calls the observationRepository method to delete observations by an author
-    ///</summary>
+    /// </summary>
+    /// <param name="author">The author getting their observations deleted</param>
+    /// <param name="page">The page number used for pagination</param>
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
         await observationRepository.DeleteObservationsByAuthor(author, page);

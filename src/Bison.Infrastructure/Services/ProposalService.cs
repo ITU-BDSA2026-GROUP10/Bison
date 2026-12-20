@@ -29,11 +29,10 @@ public class ProposalService : PostService, IProposalService
     /// <summary>
     /// Creates a proposal, so the repository pattern can add it to the database
     /// </summary>
-    /// <param name="author"> The author object </param>
-    /// <param name="text"> The text of the proposal</param>
-    /// <param name="obId"> The id of the observation being proposed </param>
-    /// <param name="taxonName"> The vernacular name of the taxon</param>
-    /// <returns> A task </returns>
+    /// <param name="author">The author of the proposal</param>
+    /// <param name="text">The text of the proposal</param>
+    /// <param name="obId">The id of the observation being proposed to</param>
+    /// <param name="taxonName">The id of the taxon, which can either be a vernacular name or a dwc_TaxonID</param>
     public async Task AddProposalPost (Author author, string? text, int obId, string taxonName)
     {
         int postid = postRepository.GetMaxPostId() + 1;
@@ -63,9 +62,9 @@ public class ProposalService : PostService, IProposalService
     /// <summary>
     /// Constructs a page and uses repository pattern to find proposals by author in the database
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <param name="page"> The pagenumber, we're at </param>
-    /// <returns> A list of ObservationViewModel objects </returns>
+    /// <param name="author">The author of the proposals</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationViewModel objects</returns>
     public async Task<List<ObservationViewModel>> GetProposalsFromAuthor(string author, int page)
     {
         page = ValidPageNumber(page);
@@ -76,12 +75,11 @@ public class ProposalService : PostService, IProposalService
     /// <summary>
     /// Uses repository pattern to find proposals made to a certain observation id
     /// </summary>
-    /// <param name="id"> The id </param>
-    /// <param name="page"> The page </param>
-    /// <returns> A List of observation view model objects </returns>
+    /// <param name="id">The observation id</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A List of ObservationViewModel objects</returns>
     public async Task<List<ObservationViewModel>> GetProposalsFromObID(int id, int page)
     {
-
         if (id == 0) 
         {
             id = 1;
@@ -96,12 +94,10 @@ public class ProposalService : PostService, IProposalService
     /// <summary>
     /// Deletes proposal by an author
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <param name="page"> The page </param>
-    /// <returns> A task </returns>
+    /// <param name="author">The author who's getting their proposals deleted</param>
+    /// <param name="page">The page number used for pagination</param>
     public async Task DeleteProposalsByAuthor(string author, int page)
     {
         await proposalRepository.DeleteProposalsByAuthor(author, page);
     }
-
 }
