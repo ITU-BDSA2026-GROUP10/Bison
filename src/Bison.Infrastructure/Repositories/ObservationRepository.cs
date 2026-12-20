@@ -28,9 +28,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         _context = context;
     }
 
-    ///<summary>
+    /// <summary>
     /// Adds a post to the database
     /// </summary>
+    /// <param name="obs">The observation to add</param>
+    /// <returns>The postId of the added observation</returns>
     public async Task<int> AddPost (Observation obs)
     {
         await _context.Observations.AddAsync(obs);
@@ -38,9 +40,12 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return obs.PostId;
     } 
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to recieve posts made by a specific author on a given page
     /// </summary>
+    /// <param name="author">The author the observations are from</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationDTOs for the specified author</returns>
     public async Task<List<ObservationDTO>> ReadPostsByAuthor(string author, int page)
     {
         int numberOfObs = 32;
@@ -56,9 +61,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return GetObservationDTOs(result);
     }
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to recieve all posts on a specific page
     /// </summary>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationDTOs for the specified page</returns>
     public async Task<List<ObservationDTO>> ReadPosts(int page)
     {
         int numberOfObs = 32;
@@ -75,9 +82,10 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return GetObservationDTOs(result);
     }
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to recieve all posts
     /// </summary>
+    /// <returns>A list of ObservationDTOs</returns>
     public async Task<List<ObservationDTO>> ReadPosts()
     {
         var query = _context.Observations
@@ -91,9 +99,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return GetObservationDTOs(result);
     }
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to recieve posts with a specific id
     /// </summary>
+    /// <param name="ID">The ID of the observation</param>
+    /// <returns>A list of ObservationDTOs for the specified observation</returns>
     public async Task<List<ObservationDTO>> ReadPostWithID(int ID)
     {
         var observationQuery = _context.Observations
@@ -106,9 +116,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return GetObservationDTOs(result);
     }
 
-    ///<summary>
+    /// <summary>
     /// Converts one Observation to an ObservationDTO
     /// </summary>
+    /// <param name="obs">The observation to convert</param>
+    /// <returns>The DTO representing the observation</returns>
     public ObservationDTO GetObservationsFromId(Observation obs)
     {
         if (obs == null)
@@ -116,16 +128,16 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
             return null;
         }
         string t = "";
-            if (obs.Taxon != null)
+        if (obs.Taxon != null)
+        {
+            if(obs.Taxon.VernacularName != null)
             {
-                if(obs.Taxon.VernacularName != null)
-                {
-                    t = obs.Taxon.VernacularName;
-                } else
-                {
-                    t = obs.Taxon.dwc_TaxonID;
-                }
+                t = obs.Taxon.VernacularName;
+            } else
+            {
+                t = obs.Taxon.dwc_TaxonID;
             }
+        }
         var posts = new ObservationDTO
             {
                 PostId = obs.PostId,
@@ -139,9 +151,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return posts;
     }
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to receive the post with a specific id
     /// </summary>
+    /// <param name="ID">The ID of the observation</param>
+    /// <returns>The ObservationDTO for the observation</returns>
     public async Task<ObservationDTO> ReadOnePostWithID(int ID)
     {
         var observationQuery = _context.Observations
@@ -154,9 +168,12 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return GetObservationsFromId(result.FirstOrDefault());
     }
 
-    ///<summary>
+    /// <summary>
     /// Adds the id of an Observation to an Author's FavoritePosts list
     /// </summary>
+    /// <param name="author">The author to which a new favorite post is added</param>
+    /// <param name="ID">The ID of the observation</param>
+    /// <returns>The id of the observation added to the favorite list</returns>
     public async Task<int> AddFavorites(Author author, int id)
     {
         if(author.FavoritePosts == null)
@@ -172,9 +189,12 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
        return id;
     }
 
-    ///<summary>
+    /// <summary>
     /// Removes the id of an Observation from an Author's FavoritePosts list
     /// </summary>
+    /// <param name="author">The author to which a favorite post is removed</param>
+    /// <param name="ID">The ID of the observation</param>
+    /// <returns>The id of the observation removed from the favorite list</returns>
     public async Task<int> RemoveFavorites(Author author, int id){
         if (author.FavoritePosts.Contains(id))
         {
@@ -185,9 +205,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
        return id;
     }
     
-    ///<summary>
+    /// <summary>
     /// Queries the database to receive the observation with a specific id. 
     /// </summary>
+    /// <param name="ID">The ID of the observation</param>
+    /// <returns>The received observation</returns>
     public Observation ReadObservationWithID(int ID)
     {
         var observationQuery = _context.Observations
@@ -201,9 +223,11 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         return obs;
     }
 
-    ///<summary>
+    /// <summary>
     /// Sets an author's post to "IsDeleted" which makes them not show up when other methods query the database 
     /// </summary>
+    /// <param name="author">The author getting their posts deleted</param>
+    /// <param name="page">The page number used for pagination</param>
     public async Task DeleteObservationsByAuthor(string author, int page)
     {
         var observations = await ReadPostsByAuthor(author, page);
@@ -221,17 +245,20 @@ public class ObservationRepositoryClass : PostRepositoryClass, IObservationRepos
         await _context.SaveChangesAsync();
     }
 
-    ///<summary>
+    /// <summary>
     /// Queries the database to receive the observations an author has added to their FavoritePosts list
     /// </summary>
+    /// <param name="author">The author with favorite posts</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of ObservationDTOs representing the author's favorite posts</returns>
     public async Task<List<ObservationDTO>> ReadFavoriteObservationsFromAuthor(Author author, int page) {
         int numberOfObs = 32;
 
         var query = _context.Observations
-        .Include(observation => observation.Author)
-        .Where(observation => author.FavoritePosts.Contains(observation.PostId) && observation.IsDeleted != true)
-        .OrderByDescending(observation => observation.TimeStamp)
-        .Skip((page-1) * numberOfObs).Take(numberOfObs);
+            .Include(observation => observation.Author)
+            .Where(observation => author.FavoritePosts.Contains(observation.PostId) && observation.IsDeleted != true)
+            .OrderByDescending(observation => observation.TimeStamp)
+            .Skip((page-1) * numberOfObs).Take(numberOfObs);
 
         var result = query.ToList();
         return GetObservationDTOs(result);

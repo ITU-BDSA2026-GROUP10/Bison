@@ -25,8 +25,7 @@ public class CommentRepositoryClass : PostRepositoryClass, ICommentRepository
     }
 
     /// <summary>
-    /// Adds comment to a authors post and a existing observation
-    /// and updates the database
+    /// Adds comment to a authors post and a existing observation and updates the database
     /// </summary>
     /// <param name="comment">The comment to add</param>
     /// <returns>The postId of the added comment</returns>

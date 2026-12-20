@@ -25,7 +25,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     /// <summary>
     /// Queries the database and returns DTOs with all observations of a certain taxon or a subtaxon
     /// </summary>
-    /// <param name="page">Used for pagination</param>
+    /// <param name="page">The page number used for pagination</param>
     /// <param name="TaxonId">The taxon we're filtering by</param>
     /// <returns>Returns DTOs for filtered observations</returns>
     public async Task<List<ObservationDTO>> FilterByTaxon(int page, string TaxonId)
@@ -68,7 +68,7 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     /// <summary>
     /// Queries the database and receives all taxons
     /// </summary>
-    /// <returns>Returns a list of TaxonDTOs</returns>
+    /// <returns>A list of all TaxonDTOs</returns>
     public async Task<List<TaxonDTO>> GetAllTaxons ()
     {
         var query = _context.Taxons;
@@ -116,10 +116,10 @@ public class TaxonRepositoryClass : PostRepositoryClass, ITaxonRepository
     }
 
     /// <summary>
-    /// Queries the database and receives the taxon of a certain dwc id 
+    /// Queries the database and receives the taxon of a certain dwc_TaxonID 
     /// </summary>
-    /// <param name="TaxonDWC">The DWC id used for filtering</param>
-    /// <returns>The taxon with the specified DWC id</returns>
+    /// <param name="TaxonDWC">The dwc_TaxonID used for filtering</param>
+    /// <returns>The taxon with the specified dwc_TaxonID</returns>
     public Taxon ReadTaxFromDWCName(string TaxonDWC)
     {
         var taxonQuery = _context.Taxons

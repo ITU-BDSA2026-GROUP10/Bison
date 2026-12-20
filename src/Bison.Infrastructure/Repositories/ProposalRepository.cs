@@ -28,8 +28,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Adds a proposal to the database
     /// </summary>
-    /// <param name="proposal"> The proposal thats gonna be added </param>
-    /// <returns> The postid of the added proposal</returns>
+    /// <param name="proposal">The proposal thats gonna be added</param>
+    /// <returns>The postid of the added proposal</returns>
     public async Task<int> AddProposals(Proposal proposal)
     {
         proposal.Observation.Proposals?.Add(proposal);
@@ -40,13 +40,12 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     } 
 
     /// <summary>
-    /// Finds the taxon based on it's dwc_TaxonID
+    /// Finds the taxon based on its dwc_TaxonID
     /// </summary>
-    /// <param name="TaxonDWC"> The dwc_TaxonID used to find a taxon</param>
-    /// <returns> The Taxon that matches the dwc_TaxonID </returns>
+    /// <param name="TaxonDWC">The dwc_TaxonID used to find a taxon</param>
+    /// <returns>The Taxon that matches the dwc_TaxonID</returns>
     public Taxon ReadTaxFromDWCName(string TaxonDWC)
     {
-
         var taxonQuery = _context.Taxons
            .Where(taxon => taxon.dwc_TaxonID == TaxonDWC);
 
@@ -59,11 +58,10 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Finds a Taxon based on a Vernacular Name
     /// </summary>
-    /// <param name="VernacularName"> The vernacular name, needed to find a specific Taxon </param>
-    /// <returns> The taxon that matches the Vernacular Name </returns>
+    /// <param name="VernacularName">The vernacular name needed to find a specific Taxon</param>
+    /// <returns>The taxon that matches the Vernacular Name</returns>
     public Taxon ReadTaxFromVernacularName(string VernacularName)
     {
-
         var taxonQuery = _context.Taxons
            .Where(taxon => taxon.VernacularName == VernacularName);
 
@@ -76,9 +74,9 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Finds all proposals made by a certain author
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <param name="page"> The page we are placed at </param>
-    /// <returns> List of all Proposals that have a certain Author </returns>
+    /// <param name="author">The author the proposals are from</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>List of ProposalDTOs made by a certain Author</returns>
     public async Task<List<ProposalDTO>> ReadProposalsByAuthor(string author, int page)
     {
         int numberOfObs = 32;
@@ -99,8 +97,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Finds all proposals with a certain id
     /// </summary>
-    /// <param name="ID"> The id, we're using to find proposals </param>
-    /// <returns> A list of all proposals with a certain id </returns>
+    /// <param name="ID">The id we're using to find proposals</param>
+    /// <returns>A list of all ProposalDTOs with a certain id</returns>
      public async Task<List<ProposalDTO>> ReadProposalsWithID(int ID)
     {
         var proposalQuery = _context.Proposals
@@ -116,9 +114,9 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// This sets an Authors isDeleted value to true and their name to "DeletedUser" so these values can be used in filtering other queries
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <returns> A Task </returns>
-    /// <exception cref="Exception"> Throws exception if the author doens't exist </exception>
+    /// <param name="author">The author the proposals are from</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <exception cref="Exception">Throws exception if the author doesn't exist</exception>
     public async Task DeleteProposalsByAuthor(string author, int page)
     {
         var proposals = await GetProposalsByAuthor(author, page);
@@ -139,9 +137,9 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Finds all proposals by an author
     /// </summary>
-    /// <param name="author"> The author </param>
-    /// <param name="page"> The page </param>
-    /// <returns> A list of all proposals made by that author</returns>
+    /// <param name="author">The author the proposals are from</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>A list of all proposalDTOs made by that author</returns>
     private async Task<List<Proposal>> GetProposalsByAuthor(string author, int page)
     {
         int numberOfObs = 32;
@@ -162,8 +160,8 @@ public class ProposalRepositoryClass : PostRepositoryClass, IProposalRepository
     /// <summary>
     /// Transform a list of Proposal models to a DTO
     /// </summary>
-    /// <param name="queryResult"> The list of Proposal models</param>
-    /// <returns> List of Proposal DTOs </returns>
+    /// <param name="queryResult">The list of Proposal models</param>
+    /// <returns>List of Proposal DTOs </returns>
     public List<ProposalDTO> GetProposalDTOs(List<Proposal> queryResult)
     {
         var proposals = new List<ProposalDTO>();
