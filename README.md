@@ -2,26 +2,13 @@
 
 # This project is an app for Ornithology posts
 
-For dafny:
-
-'dotnet new tool-manifest'
-
-'dotnet tool install dafny'
-
-## Azure site
+# Azure site
 Link: https://bdsagroup10bison2026.azurewebsites.net/
 
 ## How to run on localhost
-in the terminal
+in the terminal run either 
 > dotnet run
-
+in from Bison.Web or run 
 > dotnet run --project src/Bison.Web 
+from Bison
 
-after opening the localhost address write in your http address:
->/obs
-
->/ob?id=<no.>
-
->/obs?page=<no.>
-
->/obs/<firstname%20lastname>?page=<no.>
