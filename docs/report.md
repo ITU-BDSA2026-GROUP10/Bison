@@ -1,21 +1,17 @@
-::: titlepage
-**Bison Project Report**
+---
+title: _Bison_ Project Report
+subtitle: ITU BDSA 2026 Group `10`
+author: 
+- "Louise Binau | lobi@itu.dk | github:Lobi-itu"
+- "Raamin Raza | rraz@itu.dk | github:raamin0003"
+- "Signe Byskov de Laurent Schramm | sibs@itu.dk | github:signe1408"
+- "Sofie Lentz Helt | lesh@itu.dk | github:lesh-itu"
+- "Tekla Svane | tesv@itu.dk | github:tklsvn"
+link: https://bdsagroup10bison2026.azurewebsites.net
+numbersections: true
+date: 21 December 2026
+---
 
-------------------------------------------------------------------------
-
-**ITU BDSA 2026 Group 10**
-
-Louise Binau \| lobi@itu.dk \| github:Lobi-itu\
-Raamin Raza \| rraz@itu.dk \| github:raamin0003\
-Signe Byskov de Laurent Schramm \| sibs@itu.dk \| github:signe1408\
-Sofie Lentz Helt \| lesh@itu.dk \| github:lesh-itu\
-Tekla Svane \| tesv@itu.dk \| github:tklsvn
-
-[[Bison - Azure Website
-Link]{.underline}](https://bdsagroup10bison2026.azurewebsites.net/)
-
-21 December 2026
-:::
 
 # Introduction
 
@@ -37,7 +33,7 @@ the system, as well as the technologies used in our .NET project.
 <figure id="fig:domain" data-latex-placement="H">
 <img src="./images/DomainDiagramPackageClass.png"
 style="width:100.0%" />
-<figcaption>Domain Model Diagram showing Bison.Core Models and Identity
+<figcaption>1: Domain Model Diagram showing Bison.Core Models and Identity
 from ASP.NET</figcaption>
 </figure>
 
@@ -53,12 +49,11 @@ database. It includes modeling a user as an Author, who can post
 different types of Post models such as an Observation, Comment, and
 Proposal. The Observations and Proposals can include a Taxon model which
 represents different species of birds. The ASP.NET Core IdentityUser is
-a model which our ApplicationUser inherits from as described in
-[2.1.3](#sec:identity){reference-type="ref+label"
-reference="sec:identity"}. See details on domain model in
-[1](#fig:domain){reference-type="ref+label" reference="fig:domain"}.
+a model which our ApplicationUser inherits from as described in the 
+*ASP.NET Identity* section. See details on domain model in
+[1](#fig:domain).
 
-### Entity Framework Core {#sec:efcore}
+### Entity Framework Core
 
 When interacting with a database, you have to write SQL statements, have
 a connection to the application, and handle the result of the SQL
@@ -86,7 +81,7 @@ applied. These migrations hold information about attributes, entities,
 and constraints, so the schema holds the expected entities in the data
 model[^3].
 
-### ASP.NET Identity {#sec:identity}
+### ASP.NET Identity
 
 ASP.NET Core Identity is used to handle user registration,
 authentication, and authorization. Our `ApplicationUser` entity inherits
@@ -94,7 +89,7 @@ from `IdentityUser` while our `Author` entity represents the user within
 our domain. They are associated through the email where the email from
 `ApplicationUser` is used to retrieve the corresponding `Author` entity.
 
-## Architecture - In the small {#sec:onion}
+## Architecture - In the small
 
 Our program was modeled after the Onion Architecture. The Onion
 Architecture is a software architecture that values loose coupling and
@@ -150,12 +145,12 @@ made testing easier, since the database could be traded for an in-memory
 testing database, and repositories could be switched for mock
 repositories used only for testing.
 
-<figure id="fig:onion:)" data-latex-placement="H">
+<figure id="fig:onion" data-latex-placement="H">
 <img src="./images/OnionArchitecture.png" style="width:100.0%" />
-<figcaption>Onion Architecture</figcaption>
+<figcaption>2: Onion Architecture</figcaption>
 </figure>
 
-[2](#fig:onion:)){reference-type="ref+label" reference="fig:onion:)"}
+[2](#fig:onion)
 shows how our architecture works and communicate within each layer.
 
 ## Architecture of deployed application
@@ -165,12 +160,11 @@ send by clients requesting access to the Web Server, which then answers
 the request while querying the database. The client can also be
 redirected to GitHub's OAuth page, if they choose to login with GitHub.
 See the deployment diagram in
-[3](#fig:deployToAzure){reference-type="ref+label"
-reference="fig:deployToAzure"} for details.
+[3](#fig:deployToAzure) for details.
 
 <figure id="fig:deployToAzure" data-latex-placement="H">
 <img src="./images/DeploymentDiagram.png" style="width:100.0%" />
-<figcaption>Deployment diagram</figcaption>
+<figcaption>3: Deployment diagram</figcaption>
 </figure>
 
 ## User Activities
@@ -197,7 +191,7 @@ comments and proposals to the observation.
 
 <figure id="fig:usecaseauth" data-latex-placement="H">
 <img src="./images/Use case.png" style="width:100.0%" />
-<figcaption>Use case diagram for unauthenticated and authenticated
+<figcaption>4: Use case diagram for unauthenticated and authenticated
 users</figcaption>
 </figure>
 
@@ -223,8 +217,7 @@ attributes needed for the action are present[^9].
 
 The Identity package from ASP.NET provides templates for the register,
 login, and logout features. As described in
-[2.1.3](#sec:identity){reference-type="ref+label"
-reference="sec:identity"} it is used to handle authentication and
+the *ASP.NET Identity* section, it is used to handle authentication and
 authorization.
 
 ***OAuth***
@@ -241,46 +234,42 @@ specific observations when clicking `Save` on an observation. This is
 not a download feature and instead will make the observation show up on
 a different page, `My Favorites`, for the user to come back to, or the
 user can click `Unsave` to remove it again. See more on this feature in
-[2.6](#sec:ownfeature){reference-type="ref+label"
-reference="sec:ownfeature"}.
+the *Own Feature* section.
 
-### Forgetting a user {#sec:forgetme}
+### Forgetting a user
 
 <figure id="fig:activityforgetme" data-latex-placement="H">
 <img src="./images/UserLoggingInAndDeletingProfileActivityDiagram.png"
 style="width:100.0%" />
-<figcaption>Activity diagram for user logging in and deleting their
+<figcaption>5: Activity diagram for user logging in and deleting their
 profile</figcaption>
 </figure>
 
 <figure id="fig:forgetmeanonym" data-latex-placement="H">
 <img src="./images/sequenceDiagramForgetMeAnonym.png"
 style="width:90.0%" />
-<figcaption>Sequence Diagram showing an authorized user that will
+<figcaption>6: Sequence Diagram showing an authorized user that will
 anonymize all their posts</figcaption>
 </figure>
 
 <figure id="fig:deleteall" data-latex-placement="H">
 <img src="./images/sequenceDiagramForgetMeDeleteAll.png"
 style="width:100.0%" />
-<figcaption>Sequence diagram showing an authorized user deleting all
+<figcaption>7: Sequence diagram showing an authorized user deleting all
 their posts</figcaption>
 </figure>
 
-As shown in [5](#fig:activityforgetme){reference-type="ref+label"
-reference="fig:activityforgetme"} a user can choose to be forgotten from
+As shown in [5](#fig:activityforgetme) a user can choose to be forgotten from
 our application in one of two ways. Either they choose to anonymize
 their posts so that they cannot be traced back to them. See
-[6](#fig:forgetmeanonym){reference-type="ref+label"
-reference="fig:forgetmeanonym"}. This changes their username to
+[6](#fig:forgetmeanonym). This changes their username to
 `DeletedUser`, but keeps their observations, comments, and proposals up
 for others to see. Or they can choose to remove their posts from our
 application, so they will not show up for anyone to see. This also
 changes their username, and while their posts are not technically
 deleted from the database, their posts are set to deleted so all LINQ
 queries getting posts from the database filters those posts out. See
-[7](#fig:deleteall){reference-type="ref+label"
-reference="fig:deleteall"}.
+[7](#fig:deleteall).
 
 Preferably a user would be logged out of the application after they
 chose 'forget me', however, due to trouble with scaffolding ASP.NET Core
@@ -290,13 +279,12 @@ authorized user. This means that while the links for navigating to other
 pages such as `My observations` are still in the header, the user will
 only see a client error page and their only viable option to become a
 functioning user again is to logout and register themselves again. See
-[8](#fig:deleteduser){reference-type="ref+label"
-reference="fig:deleteduser"}.
+[8](#fig:deleteduser).
 
 <figure id="fig:deleteduser" data-latex-placement="H">
 <img src="./images/DeletedUserSequenceDiagram.png"
 style="width:60.0%" />
-<figcaption>Diagram showing what happens for a deleted user tries to
+<figcaption>8: Diagram showing what happens for a deleted user tries to
 access each page in the application</figcaption>
 </figure>
 
@@ -305,7 +293,7 @@ access each page in the application</figcaption>
 <figure id="fig:unauthuser" data-latex-placement="H">
 <img src="./images/SequenceDiagramForUnathorizedUser.png"
 style="width:100.0%" />
-<figcaption>Sequence diagram for unauthorized user on the public
+<figcaption>9: Sequence diagram for unauthorized user on the public
 timeline</figcaption>
 </figure>
 
@@ -314,8 +302,7 @@ submitted are handled as `HTTP requests`, these request get handled
 throughout the Onion Architecture. That is, when a user sends an
 `OnGet()` request, this will trigger calls throughout the entire
 application, in both service layer and repository pattern. The diagram
-in [9](#fig:unauthuser){reference-type="ref+label"
-reference="fig:unauthuser"} shows the scenario of an unauthorized user
+in [9](#fig:unauthuser) shows the scenario of an unauthorized user
 sending a HTTP request to Bison where the public page is returned to the
 user.
 
@@ -342,10 +329,9 @@ informed about whether a request is executed as expected[^11].
 
 When a user creates a post on Bison the data is passed through multiple
 layers in our Onion Architecture as described in
-[2.2](#sec:onion){reference-type="ref+label" reference="sec:onion"}. The
+the *Architecture - In the small* section. The
 responsibility of writing and saving user-created data is done through
-EF Core as introduced in [2.1.1](#sec:efcore){reference-type="ref+label"
-reference="sec:efcore"}. EF Core can save to the database through
+EF Core as introduced in the *Entity Framework Core* section. EF Core can save to the database through
 `DBContext` class. The methods can write an object to the database, and
 `_context.SaveChanges()` saves changes applied to the database. Our
 Repository Pattern has the responsibility to write user-created data to
@@ -358,30 +344,27 @@ authenticated users to add any observation they like, including their
 own observations, to their personal `My Favorites` page. This allows
 users to access posts they might want to revisit later more easily. Once
 the user clicks the `Save` button, see
-[10](#fig:savebutton){reference-type="ref+label"
-reference="fig:savebutton"}, it will change to `Unsave`, see
-[11](#fig:unsavebutton){reference-type="ref+label"
-reference="fig:unsavebutton"}. If the user clicks the `Unsave` button,
+[10](#fig:savebutton), it will change to `Unsave`, see
+[11](#fig:unsavebutton). If the user clicks the `Unsave` button,
 the observation is removed from the `My Favorites` page.
 
 <figure id="fig:savebutton" data-latex-placement="H">
 <img src="./images/SaveButtonPNG.png" style="width:80.0%" />
-<figcaption>Save button on observation</figcaption>
+<figcaption>10: Save button on observation</figcaption>
 </figure>
 
 <figure id="fig:unsavebutton" data-latex-placement="H">
 <img src="./images/UnsaveButtonPNG.png" style="width:80.0%" />
-<figcaption>Unsave button on observation</figcaption>
+<figcaption>11: Unsave button on observation</figcaption>
 </figure>
 
 This means a post can be in one of two states: a saved state where the
 post is in the user's favorites list, or an unsaved state where it is
-not. See [12](#fig:statefavorites){reference-type="ref+label"
-reference="fig:statefavorites"}.
+not. See [12](#fig:statefavorites).
 
 <figure id="fig:statefavorites" data-latex-placement="H">
 <img src="./images/StateMachineFavoritePosts.png" style="width:70.0%" />
-<figcaption>State machine diagram for saving and unsaving
+<figcaption>12: State machine diagram for saving and unsaving
 posts</figcaption>
 </figure>
 
@@ -398,8 +381,7 @@ to add or remove favorite observations, while the `OnGet` handler on the
 `My Favorites` page gets the user's saved observations through the
 service layer.
 
-The diagram in [13](#fig:myfavoritesSequence){reference-type="ref+label"
-reference="fig:myfavoritesSequence"} shows how different actions related
+The diagram in [13](#fig:myfavoritesSequence) shows how different actions related
 to a user's favorite observations are executed, if checks like
 authorization are successful. Here, the user is placed on public
 timeline and saves a post. If a user were to be placed on user timeline,
@@ -409,7 +391,7 @@ is that the page returned is public timeline instead of user timeline.
 <figure id="fig:myfavoritesSequence" data-latex-placement="H">
 <img src="./images/SequenceDiagramForMyFavorites.png"
 style="width:100.0%" />
-<figcaption>Sequence Diagram of <em>My Favorites</em></figcaption>
+<figcaption>13: Sequence Diagram of <em>My Favorites</em></figcaption>
 </figure>
 
 Throughout the development process, we used GitHub Actions workflows to
@@ -472,12 +454,11 @@ screen-readers better understand the functionality of it.[^17]
 <figure id="fig:buildandtestworkflow" data-latex-placement="H">
 <img src="./images/activityDiagramBuildAndTestWorkflowGit.png"
 style="width:70.0%" />
-<figcaption>Activity diagram of build and test workflow</figcaption>
+<figcaption>14: Activity diagram of build and test workflow</figcaption>
 </figure>
 
 Tests are automated through workflows; see diagram in
-[14](#fig:buildandtestworkflow){reference-type="ref+label"
-reference="fig:buildandtestworkflow"} to see a UML activity diagram of
+[14](#fig:buildandtestworkflow) to see a UML activity diagram of
 how our Bison applications is built and tested. The singular job running
 in the workflow includes several steps to set up dotnet, dafny, and
 playwright. Hereafter, dependencies are restored before the steps to
@@ -487,15 +468,14 @@ and returns an error message.
 <figure id="fig:releaseworkflow" data-latex-placement="H">
 <img src="./images/ReleaseWorkflowUMLDiagramActivity.png"
 style="width:70.0%" />
-<figcaption>Activity diagram of release workflow</figcaption>
+<figcaption>15: Activity diagram of release workflow</figcaption>
 </figure>
 
 Releasing versions of the applications is automated with a workflow
 which accepts versioning tags that include a 'v' and 3 characters
 separated by '.', see the activity diagram of the workflow showing how
 the application is released in
-[15](#fig:releaseworkflow){reference-type="ref+label"
-reference="fig:releaseworkflow"}. The job includes several steps which
+[15](#fig:releaseworkflow). The job includes several steps which
 build, tests, and publish the application version. If the workflow
 passes, a zip file of the version of the application will be included in
 the release.
@@ -503,12 +483,11 @@ the release.
 <figure id="fig:publishanddeploy" data-latex-placement="H">
 <img src="./images/publishAndDeployUMLActivityDiagramWorkflow.png"
 style="width:80.0%" />
-<figcaption>Activity diagram of publish and deploy workflow</figcaption>
+<figcaption>16: Activity diagram of publish and deploy workflow</figcaption>
 </figure>
 
 Deploying to Azure is automated in a workflow as seen in the activity
-diagram in [16](#fig:publishanddeploy){reference-type="ref+label"
-reference="fig:publishanddeploy"} illustrating how the application is
+diagram in [16](#fig:publishanddeploy) illustrating how the application is
 built and deployed to Azure. The job 'deploy' depends on the job 'build'
 in order to run, so if build fails, the deploy job will not run. If the
 'deploy' job runs and passes, the provided Azure website is updated with
@@ -532,8 +511,7 @@ mitigated any possible issues we might have had with deploying to the
 Azure website. In this way, we only deployed a few times instead of
 every time we merged with main due to a workflow we had set to deploy
 automatically for each merge with main as seen in
-[16](#fig:publishanddeploy){reference-type="ref+label"
-reference="fig:publishanddeploy"}.
+[16](#fig:publishanddeploy).
 
 The reason for this approach was that our group had exceeded our
 deployment quota twice in a short time span, in the hope that it would
@@ -549,13 +527,12 @@ used the trunk based branching technique on this branch.
 
 <figure id="fig:workflowofdeployment" data-latex-placement="H">
 <img src="./images/WorkflowOfDeployment.png" style="width:100.0%" />
-<figcaption>Deployment illustrated in activity diagram of
+<figcaption>17: Deployment illustrated in activity diagram of
 Workflow</figcaption>
 </figure>
 
 The illustration in
-[17](#fig:workflowofdeployment){reference-type="ref+label"
-reference="fig:workflowofdeployment"} shows how our development process
+[17](#fig:workflowofdeployment) shows how our development process
 worked. This is from creating an issue to the final deployed
 application.
 
@@ -565,10 +542,8 @@ requests and issues. The writing of the issues was often done together
 as pairs or mobs on one computer.
 
 As can be seen in the project board in
-[18](#fig:projectboard){reference-type="ref+label"
-reference="fig:projectboard"}, and as mentioned in
-[2.4.3](#sec:forgetme){reference-type="ref+label"
-reference="sec:forgetme"}, the functionality of the Forget Me feature is
+[18](#fig:projectboard), and as mentioned in
+the *Forgetting a User* section, the functionality of the Forget Me feature is
 a little incomplete as a user does not get logged out of the application
 when pressing the Forget Me button. However, when the button is pressed,
 a user will not be able to do anything that an authenticated user can
@@ -577,7 +552,7 @@ do, e.g. posting observations, comments, proposals or accessing the
 
 <figure id="fig:projectboard" data-latex-placement="H">
 <img src="./images/ProjectBoard.png" style="width:100.0%" />
-<figcaption>Project Board</figcaption>
+<figcaption>18: Project Board</figcaption>
 </figure>
 
 ## How to make Bison work locally
@@ -663,7 +638,7 @@ in the same test: which makes the test delete the file by itself.
 ### Type of test
 
 Throughout the application we use different types of testing concepts,
-as mentioned earlier (*see section 3.1*):
+as mentioned earlier (*see section Build, test, release, and deployment*):
 
 - *Regression testing*
 
@@ -695,7 +670,7 @@ application runs correctly.
 Playwright tests give the ability to create a sequence of actions on the
 user interface and check if it works as expected. These tests have also
 given us insight in some points where the user experience needed to be
-more accessible (*mentioned in section 3.1*).
+more accessible (*mentioned in section Build, test, release, and deployment*).
 
 # Ethics
 
