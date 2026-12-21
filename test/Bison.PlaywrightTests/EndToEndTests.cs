@@ -93,6 +93,6 @@ public class EndToEndTests : PageTest
         await Expect(Page.Locator("li").Filter(new() { HasText = "test this is a test observation" })).ToBeVisibleAsync();
         Console.WriteLine(Directory.GetCurrentDirectory());
 
-        File.Delete("../../../../../src/Bison.Web/mybison.db");
+        //File.Delete("../../../../../src/Bison.Web/mybison.db");
     }
 }

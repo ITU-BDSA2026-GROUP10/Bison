@@ -13,6 +13,7 @@ public class FormModel : PageModel
     
     [BindProperty]
     public InputModel Input {get; set;} = new();
+
     public FormModel(IObservationService service)
     {
         _service = service;

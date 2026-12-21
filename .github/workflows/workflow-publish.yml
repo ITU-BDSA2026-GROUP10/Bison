@@ -8,7 +8,7 @@ on:
      - '*'
 
 jobs:
-  deploy:
+  build_test_publish_release:
     runs-on: ubuntu-latest
     permissions:
       packages: write
