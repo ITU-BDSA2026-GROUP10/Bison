@@ -7,13 +7,12 @@ on:
   push:
     branches:
       - main
-      - beforeDeployment
       - dafnyWorkflow
   pull_request:
-    branches: [ "beforeDeployment" ]
+    branches: [ "main" ]
 
 jobs:
-  build_and_test:
+  setup_restore_build_test:
 
     runs-on: ubuntu-latest
 
@@ -28,20 +27,18 @@ jobs:
       uses: dafny-lang/setup-dafny-action@v1
       with:
         dafny-version: "4.11.0"
-
     - name: Compile dafny to c#
       run: dafny translate cs --include-runtime filter1.dfy
       working-directory: dafny/
-      
+
     - name: Restore dependencies
-      run: dotnet restore
-      
+      run: dotnet restore   
     - name: Build
       run: dotnet build --no-restore
 
     - name: Install Playwright browsers
       run: pwsh test/Bison.PlaywrightTests/bin/Debug/net8.0/playwright.ps1 install --with-deps
-      
+
     - name: Test
       run: |
           export authentication__github__clientId="${{ secrets.GITHUBCLIENTID }}"

@@ -34,6 +34,12 @@ public class AboutMeModel : PageModel
         _commentService = commentService;
         _proposalService = proposalService;
     }
+
+    /// <summary>
+    /// Adds an observation to the author's favorites list
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <returns>A redirect to the About Me page</returns>
     public async Task<ActionResult> OnPostLike([FromQuery] int id)
     {
         string email = User.Identity.Name;
@@ -45,7 +51,12 @@ public class AboutMeModel : PageModel
         return RedirectToPage("AboutMe");
     }
 
-     public async Task<ActionResult> OnPostDislike([FromQuery] int id)
+    /// <summary>
+    /// Removes an observation from the author's favorites list
+    /// </summary>
+    /// <param name="id">The id of the observation</param>
+    /// <returns>A redirect to the About Me page</returns>
+    public async Task<ActionResult> OnPostDislike([FromQuery] int id)
     {
         string email = User.Identity.Name;
         var parts = email.Split('@');
@@ -56,11 +67,11 @@ public class AboutMeModel : PageModel
         return RedirectToPage("AboutMe");
     }
 
-/// <summary>
-/// This returns to a different page where you can choose different options for forgetting
-/// </summary>
-/// <param name="author"></param>
-/// <returns>page</returns>
+    /// <summary>
+    /// This returns to the Forget Me page, where the author can choose how to delete their posts 
+    /// </summary>
+    /// <param name="author">The author of the posts</param>
+    /// <returns>A redirect if access is allowed otherwise forbid</returns>
     public async Task<IActionResult> OnPostForget([FromRoute] string author)
     {
         if (User.Identity.IsAuthenticated && User.Identity.Name == author)
@@ -71,10 +82,14 @@ public class AboutMeModel : PageModel
         {
             return Forbid();
         }
-
     }
 
-
+    /// <summary>
+    /// Shows the About Me page with the author's observations, comments and proposals 
+    /// </summary>
+    /// <param name="author">The author of the posts</param>
+    /// <param name="page">The page number used for pagination</param>
+    /// <returns>The About Me page if access is allowed otherwise not found</returns>
     public async Task<ActionResult> OnGet([FromRoute] string author, [FromQuery] int page)
     {
         if (author != User.Identity.Name)

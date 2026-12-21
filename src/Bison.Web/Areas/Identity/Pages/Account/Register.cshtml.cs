@@ -22,6 +22,9 @@ using Microsoft.Extensions.Logging;
 
 namespace Bison.Web.Areas.Identity.Pages.Account
 {
+    /// <summary>
+    /// A scaffolded register page from microsoft ASP.NET core identity package for the ability to register and login/logout
+    /// </summary>
     public class RegisterModel : PageModel
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
@@ -79,7 +82,10 @@ namespace Bison.Web.Areas.Identity.Pages.Account
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
         }
-
+/// <summary>
+/// We set the email to be both their email and their username.
+/// And you are required to confirm your email
+/// </summary>
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)
         {
             returnUrl ??= Url.Content("~/");
