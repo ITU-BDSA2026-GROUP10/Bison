@@ -28,7 +28,10 @@ jobs:
         name: Install Playwright browsers
       - run: pwsh test/Bison.PlaywrightTests/bin/Debug/net8.0/playwright.ps1 install --with-deps
         name: Test
-      - run: dotnet test --no-build --verbosity normal
+      - run: |
+          export authentication__github__clientId="${{ secrets.GITHUBCLIENTID }}"
+          export authentication__github__clientSecret="${{ secrets.GITHUBCLIENTSECRET }}"
+          dotnet test --no-build --verbosity normal
         name: Releases
       - run : dotnet publish --runtime win-x64 --self-contained false
       - run : dotnet publish --runtime osx-x64 --self-contained false
